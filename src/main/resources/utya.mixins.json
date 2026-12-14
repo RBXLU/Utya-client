@@ -19,6 +19,7 @@
 		"EditBoxMixin",
 		"EntityHitboxDebugRendererMixin",
 		"EntityRendererMixin",
+		"FirstPersonHandsAndItemsMixin",
 		"FocusableTextWidgetMixin",
 		"GameRendererMixin",
 		"GuiMixin",

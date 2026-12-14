@@ -16,7 +16,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -31,26 +31,26 @@ public class TargetEsp extends Module {
 	private int age;
 
 	public TargetEsp() {
-		super("Метка цели", "Души, кольцо или маркер на игроке, с которым дерёшься. Сквозь стены не видно", Category.COMBAT, Icons.GHOST);
+		super("Метка цели", "Души, кольцо или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно", Category.COMBAT, Icons.GHOST);
 	}
 
-	private @Nullable Avatar target() {
-		Avatar t = Target.get();
+	private @Nullable LivingEntity target() {
+		LivingEntity t = Target.fight();
 		return enabled && t != null && mc.player != null && Target.fresh() && !t.isDeadOrDying() && !t.isInvisibleTo(mc.player) ? t : null;
 	}
 
-	private int rgb(Avatar t, float offset) {
+	private int rgb(LivingEntity t, float offset) {
 		if (health.on()) return Mth.hsvToRgb(Math.clamp(TargetWidget.health(t) / Math.max(t.getMaxHealth(), 1), 0, 1) / 3, 0.65f, 1);
 		return rainbow.on() ? Fx.rainbow(offset) : color.rgb();
 	}
 
 	@Override
 	public void tick() {
-		Avatar t = target();
+		LivingEntity t = target();
 		if (t == null || style.is("Маркер")) return;
 		age++;
 		Vec3 p = t.position();
-		float h = t.getBbHeight(), r = 0.6f * size.f(), s = speed.f();
+		float h = t.getBbHeight(), r = (t.getBbWidth() / 2 + 0.3f) * size.f(), s = speed.f();
 		if (style.is("Кольцо")) {
 			float y = (Mth.sin(age * 0.1f * s) + 1) / 2 * h;
 			for (int i = 0; i < 36; i++) {
@@ -67,7 +67,7 @@ public class TargetEsp extends Module {
 
 	@Override
 	public void hud(GuiGraphicsExtractor g) {
-		Avatar t = target();
+		LivingEntity t = target();
 		if (t == null || !style.is("Маркер") || !mc.player.hasLineOfSight(t)) return;
 		Vec3 pos = t.getPosition(mc.getDeltaTracker().getGameTimeDeltaPartialTick(true));
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f, h = t.getBbHeight();

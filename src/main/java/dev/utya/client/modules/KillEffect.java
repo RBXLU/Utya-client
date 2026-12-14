@@ -13,10 +13,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -26,18 +26,18 @@ public class KillEffect extends Module {
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final BoolSetting sound = add(new BoolSetting("Звук", true));
 	private final RandomSource random = RandomSource.create();
-	private @Nullable Avatar tracked;
+	private @Nullable LivingEntity tracked;
 	private Vec3 last = Vec3.ZERO;
 	private boolean done;
 	private int bolts = Integer.MIN_VALUE;
 
 	public KillEffect() {
-		super("Эффект убийства", "Молния, души или взрыв частиц, когда побеждаешь игрока", Category.COMBAT, Icons.STORM);
+		super("Эффект убийства", "Молния, души или взрыв частиц, когда побеждаешь игрока или моба", Category.COMBAT, Icons.STORM);
 	}
 
 	@Override
 	public void tick() {
-		Avatar t = Target.get();
+		LivingEntity t = Target.fight();
 		if (t != tracked) {
 			tracked = t;
 			done = false;

@@ -15,6 +15,7 @@ public class HitAnimation extends Module {
 	private final NumSetting speed = add(new NumSetting("Длительность взмаха", 1, 0.5, 3, 0.1, "x"));
 	private final NumSetting power = add(new NumSetting("Сила взмаха", 1, 0, 2, 0.05, "x"));
 	private final BoolSetting steady = add(new BoolSetting("Спешка не ускоряет взмах", false));
+	public final BoolSetting noDip = add(new BoolSetting("Не опускать предмет после удара", true));
 	public final BoolSetting noEquip = add(new BoolSetting("Без анимации смены предмета", false));
 
 	public HitAnimation() {

@@ -56,7 +56,7 @@ public class UtyaClient implements ClientModInitializer {
 		ClientHotbarScrollEvents.ALLOW.register((inventory, from, to, x, y) -> !Modules.ZOOM.onScroll(y));
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (level.isClientSide() && entity instanceof LivingEntity) {
-				Target.interact(entity);
+				Target.attack(entity);
 				Modules.HIT_SOUND.onHit();
 				Modules.HIT_PARTICLES.onHit(entity);
 				Modules.HITMARKER.onHit();

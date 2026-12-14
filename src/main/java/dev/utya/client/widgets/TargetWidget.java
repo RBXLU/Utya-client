@@ -20,6 +20,7 @@ import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
@@ -130,7 +131,7 @@ public class TargetWidget extends Widget {
 		return mc.player != null ? mc.player.getSkin() : DefaultPlayerSkin.getDefaultSkin();
 	}
 
-	public static float health(Avatar p) {
+	public static float health(LivingEntity p) {
 		Scoreboard board = p.level().getScoreboard();
 		Objective below = board.getDisplayObjective(DisplaySlot.BELOW_NAME);
 		if (below != null && (below.getRenderType() == ObjectiveCriteria.RenderType.HEARTS || below.getDisplayName().getString().contains("❤"))) {
