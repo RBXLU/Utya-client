@@ -7,6 +7,7 @@ import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Toasts;
@@ -144,7 +145,7 @@ public class IslandPointer extends Module {
 		for (Island island : islands) {
 			if (!island.alive || !island.team.named(word)) continue;
 			island.kill();
-			if (bed && notify.on() && island != own) Toasts.push(Utya.LIKE, "Кровать сломана", island.team.title + " больше не возродятся");
+			if (bed && notify.on() && island != own) Toasts.push(Utya.LIKE, "Кровать сломана", Lang.tr("%s больше не возродятся").formatted(Lang.tr(island.team.title)));
 		}
 	}
 
@@ -175,7 +176,7 @@ public class IslandPointer extends Module {
 	}
 
 	private void label(GuiGraphicsExtractor g, Island island, float x, float y, int distance) {
-		String dist = distance + " м";
+		String dist = Lang.tr("%d м").formatted(distance);
 		float nw = Font2D.BOLD.width(island.team.title, 7), w = nw + Font2D.MEDIUM.width(dist, 7) + 21, h = 14;
 		float lx = Math.clamp(x - w / 2, 2, g.guiWidth() - w - 2), ly = Math.min(y < 24 ? y + 7 : y - 21, g.guiHeight() - h - 2);
 		for (int i = 0; i < placed.size(); i++) {

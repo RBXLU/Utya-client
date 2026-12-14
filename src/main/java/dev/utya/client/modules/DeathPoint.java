@@ -4,6 +4,7 @@ import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Toasts;
@@ -45,7 +46,7 @@ public class DeathPoint extends Module {
 		float[] d = Render2D.project(point.add(0, 1, 0), cx, cy);
 		float k = Math.min(1, Math.min((cx - 40) / Math.max(Math.abs(d[0]), 1e-3f), (cy - 30) / Math.max(Math.abs(d[1]), 1e-3f)));
 		float x = cx + d[0] * k, y = cy + d[1] * k;
-		String dist = (int) Math.sqrt(mc.player.distanceToSqr(point)) + " м";
+		String dist = Lang.tr("%d м").formatted((int) Math.sqrt(mc.player.distanceToSqr(point)));
 		float w = Font2D.MEDIUM.width(dist, 7) + 26, h = 15;
 		Render2D.shadow(g, x - w / 2, y - h / 2 + 1, w, h, 4, 0x4D000000);
 		Render2D.roundRect(g, x - w / 2, y - h / 2, w, h, h / 2, Theme.WIDGET);

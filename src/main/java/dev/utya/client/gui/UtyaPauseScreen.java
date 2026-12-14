@@ -2,6 +2,7 @@ package dev.utya.client.gui;
 
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Utya;
@@ -76,7 +77,7 @@ public class UtyaPauseScreen extends UiScreen {
 		if (minecraft.player == null || minecraft.hasSingleplayerServer()) return;
 		var info = minecraft.player.connection.getPlayerInfo(minecraft.player.getUUID());
 		if (info == null) return;
-		String ping = info.getLatency() + " мс";
+		String ping = Lang.tr("%d мс").formatted(info.getLatency());
 		float pw = Font2D.MEDIUM.width(ping, 7) + 22, px = x + w - pw;
 		int color = info.getLatency() < 80 ? Theme.GOOD : info.getLatency() < 160 ? Theme.ACCENT : Theme.BAD;
 		Render2D.roundRect(g, px, y + 6, pw, 16, 8, Render2D.alpha(color, 0.12f));

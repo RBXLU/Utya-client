@@ -2,9 +2,11 @@ package dev.utya.client.module;
 
 import com.google.gson.JsonObject;
 import dev.utya.client.setting.Setting;
+import dev.utya.client.util.Lang;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
@@ -54,8 +56,8 @@ public abstract class Module {
 	}
 
 	private boolean find(String q) {
-		return name.toLowerCase(Locale.ROOT).contains(q) || description.toLowerCase(Locale.ROOT).contains(q)
-			|| settings.stream().anyMatch(s -> !s.hidden && s.name.toLowerCase(Locale.ROOT).contains(q));
+		return Stream.of(name, description, Lang.tr(name), Lang.tr(description)).anyMatch(s -> s.toLowerCase(Locale.ROOT).contains(q))
+			|| settings.stream().anyMatch(s -> !s.hidden && Stream.of(s.name, Lang.tr(s.name)).anyMatch(n -> n.toLowerCase(Locale.ROOT).contains(q)));
 	}
 
 	public void tick() {

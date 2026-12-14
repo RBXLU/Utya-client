@@ -5,6 +5,7 @@ import dev.utya.client.gui.ClickGui;
 import dev.utya.client.gui.HudEditor;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
+import dev.utya.client.modules.Cosmetics;
 import dev.utya.client.modules.Zoom;
 import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
@@ -16,12 +17,14 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.event.client.player.ClientHotbarScrollEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -61,6 +64,9 @@ public class UtyaClient implements ClientModInitializer {
 			if (level.isClientSide()) Target.interact(entity);
 			return InteractionResult.PASS;
 		});
+		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new Cosmetics.Layer(avatar));
+		});
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(ID, "hud"), g -> {
 			boolean editor = Minecraft.getInstance().gui.screen() instanceof HudEditor;
 			for (Module m : Modules.ALL) {
@@ -81,6 +87,7 @@ public class UtyaClient implements ClientModInitializer {
 		Modules.ALL.forEach(Module::tick);
 		Target.tick(mc);
 		Profiles.tick(mc);
+		Online.tick(mc);
 		while (menu.consumeClick()) if (mc.gui.screen() == null) mc.gui.setScreen(new ClickGui(null));
 		if (mc.gui.screen() != null) return;
 		for (Module m : Modules.ALL) {

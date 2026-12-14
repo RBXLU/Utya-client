@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Toasts;
 import dev.utya.client.util.Utya;
 import java.io.ByteArrayInputStream;
@@ -66,7 +67,7 @@ public final class Profiles {
 		detected = now;
 		if (auto && now != active) {
 			select(now);
-			Toasts.push(Utya.COOL, "Профиль: " + now.title, now.hint);
+			Toasts.push(Utya.COOL, Lang.tr("Профиль: %s").formatted(Lang.tr(now.title)), now.hint);
 		}
 	}
 

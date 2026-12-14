@@ -5,6 +5,7 @@ import dev.utya.client.setting.BoolSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
@@ -101,7 +102,7 @@ public class TargetWidget extends Widget {
 		}
 		if (info.on()) {
 			PlayerInfo net = p == null || mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(p.getUUID());
-			String text = String.format(Locale.ROOT, "%.1f м", p == null ? 3.4f : Target.distance()) + (net == null && p != null ? "" : " · " + (net == null ? 42 : net.getLatency()) + " мс");
+			String text = String.format(Locale.ROOT, Lang.tr("%.1f м"), p == null ? 3.4f : Target.distance()) + (net == null && p != null ? "" : " · " + Lang.tr("%d мс").formatted(net == null ? 42 : net.getLatency()));
 			Font2D.MEDIUM.drawRight(g, text, w - PAD, row + 6, 6.5f, Theme.MUTED);
 		}
 	}

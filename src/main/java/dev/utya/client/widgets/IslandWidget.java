@@ -5,6 +5,7 @@ import dev.utya.client.setting.BoolSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
@@ -73,8 +74,8 @@ public class IslandWidget extends Widget {
 		if (fps.on()) list.add(new Segment(Icons.GAUGE, mc.getFps() + " fps"));
 		if (tps.on()) list.add(new Segment(Icons.SERVER, String.format(Locale.ROOT, "%.1f tps", Tps.get())));
 		PlayerInfo info = mc.player == null || mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(mc.player.getUUID());
-		if (ping.on() && (info != null || preview)) list.add(new Segment(Icons.WIFI, (info == null ? 42 : info.getLatency()) + " мс"));
-		if (target.on() && (Target.get() != null || preview)) list.add(new Segment(Icons.RULER, String.format(Locale.ROOT, "%.1f м", Target.get() == null ? 4.2f : Target.distance())));
+		if (ping.on() && (info != null || preview)) list.add(new Segment(Icons.WIFI, Lang.tr("%d мс").formatted(info == null ? 42 : info.getLatency())));
+		if (target.on() && (Target.get() != null || preview)) list.add(new Segment(Icons.RULER, String.format(Locale.ROOT, Lang.tr("%.1f м"), Target.get() == null ? 4.2f : Target.distance())));
 		if (coords.on() && mc.player != null) list.add(new Segment(Icons.PIN, mc.player.getBlockX() + " " + mc.player.getBlockY() + " " + mc.player.getBlockZ()));
 		return list;
 	}

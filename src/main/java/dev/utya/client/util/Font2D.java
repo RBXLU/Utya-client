@@ -43,6 +43,7 @@ public enum Font2D {
 	}
 
 	public float width(String text, float size) {
+		text = Lang.tr(text);
 		float w = 0;
 		for (int i = 0; i < text.length(); i += Character.charCount(text.codePointAt(i))) w += advance(text.codePointAt(i));
 		return w * size;
@@ -50,6 +51,7 @@ public enum Font2D {
 
 	public void draw(GuiGraphicsExtractor g, String text, float x, float cy, float size, int color) {
 		int c = Render2D.tint(color);
+		text = Lang.tr(text);
 		if (text.isEmpty() || ARGB.alpha(c) == 0) return;
 		float k = Render2D.enter(g);
 		Atlas atlas = atlas(size * k);
@@ -83,6 +85,7 @@ public enum Font2D {
 	}
 
 	public String ellipsis(String text, float size, float max) {
+		text = Lang.tr(text);
 		if (width(text, size) <= max) return text;
 		int end = text.length();
 		while (end > 0 && width(text.substring(0, end) + "…", size) > max) end--;

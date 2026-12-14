@@ -7,6 +7,7 @@ import dev.utya.client.setting.ModeSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -53,7 +54,7 @@ public class BreakWidget extends Widget {
 	}
 
 	private String time() {
-		return speed <= 0 ? "Не ломается" : speed >= 1 ? "Мгновенно" : String.format("%.1f с", Math.ceil((1 - done) / speed) / 20);
+		return speed <= 0 ? "Не ломается" : speed >= 1 ? "Мгновенно" : String.format(Lang.tr("%.1f с"), Math.ceil((1 - done) / speed) / 20);
 	}
 
 	@Override

@@ -5,8 +5,10 @@ import dev.utya.client.module.Widget;
 import dev.utya.client.modules.Ambient;
 import dev.utya.client.modules.AspectRatio;
 import dev.utya.client.modules.Aura;
+import dev.utya.client.modules.Badge;
 import dev.utya.client.modules.BlockOutline;
 import dev.utya.client.modules.Cape;
+import dev.utya.client.modules.Cosmetics;
 import dev.utya.client.modules.Crosshair;
 import dev.utya.client.modules.DeathPoint;
 import dev.utya.client.modules.Fullbright;
@@ -52,6 +54,8 @@ public final class Modules {
 	public static final AspectRatio ASPECT = new AspectRatio();
 	public static final Hand HAND = new Hand();
 	public static final Cape CAPE = new Cape();
+	public static final Cosmetics COSMETICS = new Cosmetics();
+	public static final Badge BADGE = new Badge();
 	public static final Aura AURA = new Aura();
 	public static final Trails TRAILS = new Trails();
 	public static final JumpCircles JUMP = new JumpCircles();
@@ -82,5 +86,5 @@ public final class Modules {
 	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR,
-		ASPECT, HAND, CAPE, AURA, TRAILS, JUMP, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, DEATH), WIDGETS.stream()).toList();
+		ASPECT, HAND, CAPE, COSMETICS, BADGE, AURA, TRAILS, JUMP, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, DEATH), WIDGETS.stream()).toList();
 }

@@ -8,6 +8,7 @@ import dev.utya.client.Profiles;
 import dev.utya.client.module.Widget;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public class HudEditor extends Screen {
 			Render2D.border(g, w.left - 2.5f, w.top - 2.5f, w.width + 5, w.height + 5, 9, Render2D.alpha(Theme.ACCENT, 0.2f + 0.7f * t));
 			if (t > 0.01f) label(g, w, t);
 		}
-		pill(g, "Профиль «" + Profiles.active.title + "»  ·  " + HINT, width / 2f, layout().values().stream().map(p -> p[1]).reduce(Float::min).orElse((float) height) - 26);
+		pill(g, Lang.tr("Профиль «%s»").formatted(Lang.tr(Profiles.active.title)) + "  ·  " + Lang.tr(HINT), width / 2f, layout().values().stream().map(p -> p[1]).reduce(Float::min).orElse((float) height) - 26);
 		chips(g, mx, my);
 		Render2D.pop();
 		if (hovered != null || chipAt(mx, my) != null) g.requestCursor(drag.dragging != null ? CursorTypes.RESIZE_ALL : CursorTypes.POINTING_HAND);

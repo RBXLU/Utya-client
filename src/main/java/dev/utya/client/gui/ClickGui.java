@@ -19,6 +19,7 @@ import dev.utya.client.setting.Setting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Utya;
@@ -227,7 +228,7 @@ public class ClickGui extends Screen {
 		long on = shown.stream().filter(m -> m.enabled).count();
 		boolean page = looks && query.isEmpty();
 		String title = !query.isEmpty() ? "Поиск" : page ? "Оформление" : selected == null ? "Все модули" : selected.title;
-		String sub = !query.isEmpty() ? "Найдено: " + shown.size() : page ? "Тема, плащ и готовые конфиги" : shown.size() + " " + plural(shown.size()) + " · включено " + on;
+		String sub = !query.isEmpty() ? Lang.tr("Найдено: %d").formatted(shown.size()) : page ? "Тема, плащ и готовые конфиги" : Lang.tr("%d %s · включено %d").formatted(shown.size(), Lang.plural(shown.size(), "модуль|модуля|модулей"), on);
 		Font2D.BOLD.draw(g, title, x, y + 24, 12.5f, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, sub, x, y + 37, 7, Theme.DIM);
 		float sw = 158, sh = 24, sx = x + w - sw, sy = y + 18, cy = sy + sh / 2;
@@ -540,11 +541,6 @@ public class ClickGui extends Screen {
 
 	private boolean inside(float x, float y, float w, float h) {
 		return mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
-	}
-
-	private static String plural(int n) {
-		int a = n % 100, b = n % 10;
-		return a / 10 == 1 || b == 0 || b >= 5 ? "модулей" : b == 1 ? "модуль" : "модуля";
 	}
 
 	@Override

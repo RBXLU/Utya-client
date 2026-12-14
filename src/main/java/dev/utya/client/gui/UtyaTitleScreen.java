@@ -3,6 +3,7 @@ package dev.utya.client.gui;
 import dev.utya.client.modules.HitSound;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Utya;
@@ -27,6 +28,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.network.EventLoopGroupHolder;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 
 public class UtyaTitleScreen extends UiScreen {
 	private static final List<Server> SERVERS = List.of(
@@ -40,7 +42,6 @@ public class UtyaTitleScreen extends UiScreen {
 
 	public UtyaTitleScreen() {
 		super(Component.translatable("narrator.screen.title"), 420, 240);
-		minecraft.gameRenderer.panorama().startSpin();
 	}
 
 	@Override
@@ -86,8 +87,11 @@ public class UtyaTitleScreen extends UiScreen {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g) {
 		extractPanorama(g);
-		extractBlurredBackground(g);
-		g.fill(0, 0, width, height, 0x7A08090C);
+		g.fill(0, 0, width, height, 0x5008090C);
+		g.pose().pushMatrix();
+		g.pose().translate(0, height).rotate(-Mth.HALF_PI);
+		g.fillGradient(0, 0, height, width * 3 / 5, 0xB8050608, 0);
+		g.pose().popMatrix();
 		g.fillGradient(0, height / 2, width, height, 0, 0x8C050608);
 	}
 
@@ -115,7 +119,7 @@ public class UtyaTitleScreen extends UiScreen {
 			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK));
 		});
 		Font2D.BOLD.draw(g, "Utya Client", x + 52, y + 19, 19, Theme.TEXT);
-		Font2D.MEDIUM.draw(g, "Визуальный клиент · Minecraft " + SharedConstants.getCurrentVersion().name(), x + 53, y + 36, 7.5f, Theme.MUTED);
+		Font2D.MEDIUM.draw(g, Lang.tr("Визуальный клиент") + " · Minecraft " + SharedConstants.getCurrentVersion().name(), x + 53, y + 36, 7.5f, Theme.MUTED);
 		Render2D.pop();
 	}
 
@@ -141,7 +145,7 @@ public class UtyaTitleScreen extends UiScreen {
 		x += (1 - a) * 16;
 		Render2D.push(a);
 		Font2D.BOLD.draw(g, "Быстрый вход", x + 2, y + 6, 9.5f, Theme.TEXT);
-		Font2D.MEDIUM.draw(g, "Подключение в один клик", x + 2, y + 18, 7, Theme.DIM);
+		Font2D.MEDIUM.draw(g, "Подключение в один клик", x + 2, y + 18, 7, Theme.MUTED);
 		float cy = y + 30;
 		for (Server s : SERVERS) {
 			card(g, s, x, cy, w, online);
@@ -164,7 +168,7 @@ public class UtyaTitleScreen extends UiScreen {
 		Font2D.BOLD.draw(g, s.data.name, x + 49, y + 15, 9, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, Font2D.MEDIUM.ellipsis(s.note, 6.5f, w - 110), x + 49, y + 26, 6.5f, Theme.DIM);
 		String status = status(s.data);
-		int dot = status.contains("онлайн") ? Theme.GOOD : status.equals("Нет связи") ? Theme.BAD : Theme.MUTED;
+		int dot = s.data.players != null ? Theme.GOOD : status.equals("Нет связи") ? Theme.BAD : Theme.MUTED;
 		Render2D.circle(g, x + 51.5f, y + 37.5f, 2, dot);
 		Font2D.MEDIUM.draw(g, status, x + 57, y + 37.5f, 6.5f, Theme.MUTED);
 		float bw = 46, bx = x + w - bw - 10, by = y + h / 2 - 10;
@@ -174,7 +178,7 @@ public class UtyaTitleScreen extends UiScreen {
 	}
 
 	private static String status(ServerData data) {
-		if (data.players != null) return String.format(Locale.ROOT, "%,d онлайн · %d мс", data.players.online(), data.ping).replace(',', ' ');
+		if (data.players != null) return String.format(Locale.ROOT, Lang.tr("%,d онлайн · %d мс"), data.players.online(), data.ping).replace(',', ' ');
 		boolean late = System.currentTimeMillis() - PINGED.getOrDefault(data, 0L) > 6000;
 		return data.state() == ServerData.State.UNREACHABLE || late ? "Нет связи" : "Проверяю…";
 	}

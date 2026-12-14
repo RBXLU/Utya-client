@@ -7,6 +7,7 @@ import dev.utya.client.modules.IslandPointer.Island;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.Comparator;
@@ -37,7 +38,7 @@ public class BedsWidget extends Widget {
 		List<Island> live = Modules.ISLANDS.islands();
 		rows = (live.isEmpty() && preview ? SAMPLE : live).stream().sorted(Comparator.comparing(i -> i.team)).toList();
 		float w = Font2D.BOLD.width("Кровати", TEXT) + 44;
-		for (Island i : rows) w = Math.max(w, Font2D.MEDIUM.width(i.team.title + (Modules.ISLANDS.isOwn(i) ? "  ты" : ""), TEXT) + 36);
+		for (Island i : rows) w = Math.max(w, Font2D.MEDIUM.width(Lang.tr(i.team.title) + (Modules.ISLANDS.isOwn(i) ? "  " + Lang.tr("ты") : ""), TEXT) + 36);
 		return w;
 	}
 

@@ -1,0 +1,11 @@
+name = "utya-client"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "utya-client"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[triggers]
+crons = ["17 * * * *"]

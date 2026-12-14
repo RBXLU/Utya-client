@@ -35,6 +35,7 @@
 		"OptionInstanceAccessor",
 		"OverlayTextureMixin",
 		"ParticleEngineMixin",
+		"PlayerTabOverlayMixin",
 		"ScreenEffectRendererMixin",
 		"ScreenMixin",
 		"ScreenRectangleMixin"
