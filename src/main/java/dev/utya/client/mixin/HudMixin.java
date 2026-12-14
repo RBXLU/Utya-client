@@ -1,0 +1,34 @@
+package dev.utya.client.mixin;
+
+import dev.utya.client.Modules;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.Hud;
+import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Hud.class)
+public abstract class HudMixin {
+	@Redirect(method = "extractCrosshair", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 0))
+	private void utya$crosshair(GuiGraphicsExtractor g, GuiPipeline pipeline, Identifier sprite, int x, int y, int w, int h) {
+		if (Modules.CROSSHAIR.enabled) Modules.CROSSHAIR.draw(g);
+		else g.blitSprite(pipeline, sprite, x, y, w, h);
+	}
+
+	@Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V", ordinal = 1))
+	private void utya$slot(GuiGraphicsExtractor g, GuiPipeline pipeline, Identifier sprite, int x, int y, int w, int h) {
+		g.pose().pushMatrix();
+		g.pose().translate(Modules.UI_ANIM.slot(x) - x, 0);
+		g.blitSprite(pipeline, sprite, x, y, w, h);
+		g.pose().popMatrix();
+	}
+
+	@Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
+	private void utya$effects(GuiGraphicsExtractor g, CallbackInfo ci) {
+		if (Modules.EFFECTS.hidesVanilla()) ci.cancel();
+	}
+}

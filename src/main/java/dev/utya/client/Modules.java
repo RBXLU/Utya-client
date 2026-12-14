@@ -1,0 +1,86 @@
+package dev.utya.client;
+
+import dev.utya.client.module.Module;
+import dev.utya.client.module.Widget;
+import dev.utya.client.modules.Ambient;
+import dev.utya.client.modules.AspectRatio;
+import dev.utya.client.modules.Aura;
+import dev.utya.client.modules.BlockOutline;
+import dev.utya.client.modules.Cape;
+import dev.utya.client.modules.Crosshair;
+import dev.utya.client.modules.DeathPoint;
+import dev.utya.client.modules.Fullbright;
+import dev.utya.client.modules.Hand;
+import dev.utya.client.modules.HitAnimation;
+import dev.utya.client.modules.HitColor;
+import dev.utya.client.modules.HitParticles;
+import dev.utya.client.modules.HitSound;
+import dev.utya.client.modules.Hitboxes;
+import dev.utya.client.modules.Hitmarker;
+import dev.utya.client.modules.Interface;
+import dev.utya.client.modules.IslandPointer;
+import dev.utya.client.modules.JumpCircles;
+import dev.utya.client.modules.LowFire;
+import dev.utya.client.modules.SkyColor;
+import dev.utya.client.modules.TeamHighlight;
+import dev.utya.client.modules.TimeChanger;
+import dev.utya.client.modules.Trails;
+import dev.utya.client.modules.UiAnimations;
+import dev.utya.client.modules.Weather;
+import dev.utya.client.modules.Zoom;
+import dev.utya.client.widgets.ArmorWidget;
+import dev.utya.client.widgets.BedsWidget;
+import dev.utya.client.widgets.BreakWidget;
+import dev.utya.client.widgets.CompassWidget;
+import dev.utya.client.widgets.EffectsWidget;
+import dev.utya.client.widgets.InfoWidget;
+import dev.utya.client.widgets.IslandWidget;
+import dev.utya.client.widgets.KeysWidget;
+import dev.utya.client.widgets.ResourcesWidget;
+import dev.utya.client.widgets.TargetWidget;
+import java.util.List;
+import java.util.stream.Stream;
+
+public final class Modules {
+	public static final IslandPointer ISLANDS = new IslandPointer();
+	public static final TeamHighlight TEAM = new TeamHighlight();
+	public static final HitAnimation HIT_ANIMATION = new HitAnimation();
+	public static final HitSound HIT_SOUND = new HitSound();
+	public static final HitParticles HIT_PARTICLES = new HitParticles();
+	public static final Hitmarker HITMARKER = new Hitmarker();
+	public static final HitColor HIT_COLOR = new HitColor();
+	public static final AspectRatio ASPECT = new AspectRatio();
+	public static final Hand HAND = new Hand();
+	public static final Cape CAPE = new Cape();
+	public static final Aura AURA = new Aura();
+	public static final Trails TRAILS = new Trails();
+	public static final JumpCircles JUMP = new JumpCircles();
+	public static final Fullbright FULLBRIGHT = new Fullbright();
+	public static final Zoom ZOOM = new Zoom();
+	public static final Crosshair CROSSHAIR = new Crosshair();
+	public static final BlockOutline OUTLINE = new BlockOutline();
+	public static final Hitboxes HITBOXES = new Hitboxes();
+	public static final LowFire LOW_FIRE = new LowFire();
+	public static final Interface UI = new Interface();
+	public static final UiAnimations UI_ANIM = new UiAnimations();
+	public static final TimeChanger TIME = new TimeChanger();
+	public static final Weather WEATHER = new Weather();
+	public static final SkyColor SKY = new SkyColor();
+	public static final Ambient AMBIENT = new Ambient();
+	public static final DeathPoint DEATH = new DeathPoint();
+	public static final InfoWidget INFO = new InfoWidget();
+	public static final KeysWidget KEYS = new KeysWidget();
+	public static final ResourcesWidget RESOURCES = new ResourcesWidget();
+	public static final BedsWidget BEDS = new BedsWidget();
+	public static final ArmorWidget ARMOR = new ArmorWidget();
+	public static final EffectsWidget EFFECTS = new EffectsWidget();
+	public static final CompassWidget COMPASS = new CompassWidget();
+	public static final IslandWidget ISLAND = new IslandWidget();
+	public static final TargetWidget TARGET = new TargetWidget();
+	public static final BreakWidget BREAK = new BreakWidget();
+
+	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK);
+
+	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR,
+		ASPECT, HAND, CAPE, AURA, TRAILS, JUMP, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, DEATH), WIDGETS.stream()).toList();
+}

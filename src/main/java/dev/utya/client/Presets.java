@@ -1,0 +1,44 @@
+package dev.utya.client;
+
+import com.google.gson.JsonObject;
+import dev.utya.client.module.Module;
+import dev.utya.client.util.Icons;
+import java.util.List;
+
+import static dev.utya.client.Modules.*;
+import static dev.utya.client.Profiles.set;
+
+public final class Presets {
+	public static final List<Preset> ALL = List.of(
+		new Preset("Максимум FPS", "Без частиц, аур, следов, плаща и анимаций меню", Icons.ZAP, () -> set(false, AURA, TRAILS, JUMP, HIT_PARTICLES, AMBIENT, UI_ANIM, CAPE)),
+		new Preset("Красота", "Аура, следы, круги, частицы, цвет удара и плащ", Icons.SPARKLES, () -> set(true, AURA, TRAILS, JUMP, HIT_PARTICLES, HIT_COLOR, HIT_ANIMATION, UI_ANIM, CAPE)),
+		new Preset("Турнир", "Без эффектов: прицел, хитмаркер, клавиши и броня", Icons.TROPHY, () -> {
+			set(false, AURA, TRAILS, JUMP, HIT_PARTICLES, AMBIENT, WEATHER, SKY, TIME, CAPE);
+			set(true, CROSSHAIR, HITMARKER, KEYS, ARMOR, TARGET, LOW_FIRE);
+		}),
+		new Preset("Уютный вечер", "Закат, светлячки и тёплое небо", Icons.MOON, () -> {
+			set(true, TIME, SKY, AMBIENT);
+			load(TIME, "Время", "Закат");
+			load(SKY, "Стиль", "Закат");
+			load(AMBIENT, "Эффект", "Светлячки");
+		}),
+		new Preset("Зимняя ночь", "Снегопад, ночь и космическое небо", Icons.SNOW, () -> {
+			set(true, TIME, SKY, AMBIENT);
+			load(TIME, "Время", "Ночь");
+			load(SKY, "Стиль", "Космос");
+			load(AMBIENT, "Эффект", "Снег");
+		}));
+
+	private static void load(Module m, String setting, String value) {
+		JsonObject o = new JsonObject();
+		o.addProperty(setting, value);
+		m.loadSettings(o);
+	}
+
+	public record Preset(String title, String hint, char icon, Runnable apply) {
+		public void use() {
+			apply.run();
+			Config.save();
+		}
+	}
+}

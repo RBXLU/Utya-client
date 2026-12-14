@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "utya",
+	"version": "${version}",
+	"name": "Utya Client",
+	"description": "Visual client for Bed Wars and everyday play",
+	"authors": ["Utya Client"],
+	"license": "MIT",
+	"icon": "assets/utya/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.utya.client.UtyaClient"]
+	},
+	"mixins": ["utya.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
