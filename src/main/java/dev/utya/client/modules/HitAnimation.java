@@ -11,7 +11,7 @@ import dev.utya.client.util.Icons;
 import net.minecraft.util.Mth;
 
 public class HitAnimation extends Module {
-	private final ModeSetting style = add(new ModeSetting("Стиль", "Ванилла", "1.7", "Плавная", "Рубящая", "Вращение", "Выпад"));
+	private final ModeSetting style = add(new ModeSetting("Стиль", "Ванилла", "1.7", "Плавная", "Рубящая", "Вращение", "Выпад", "Блокхит", "Боковая", "Толчок вниз", "Кувырок", "Пружина"));
 	private final NumSetting speed = add(new NumSetting("Длительность взмаха", 1, 0.5, 3, 0.1, "x"));
 	private final NumSetting power = add(new NumSetting("Сила взмаха", 1, 0, 2, 0.05, "x"));
 	private final BoolSetting steady = add(new BoolSetting("Спешка не ускоряет взмах", false));
@@ -45,6 +45,29 @@ public class HitAnimation extends Module {
 				pose.translate(0, -0.15f, 0);
 			}
 			case "Вращение" -> pose.rotateDegrees(Axis.YP, invert * a * 360 * k);
+			case "Блокхит" -> {
+				block(pose, invert, a);
+				pose.rotateDegrees(Axis.XP, -arc * 20);
+			}
+			case "Боковая" -> {
+				pose.translate(invert * -0.3f * arc, 0, -0.3f * half);
+				pose.rotateDegrees(Axis.YP, invert * arc * 60);
+				pose.rotateDegrees(Axis.ZP, invert * arc * 50);
+			}
+			case "Толчок вниз" -> {
+				pose.translate(0, -0.3f * half, -0.1f * half);
+				block(pose, invert, a);
+				pose.rotateDegrees(Axis.XP, arc * 20);
+			}
+			case "Кувырок" -> {
+				pose.translate(0, 0.15f * half, 0);
+				pose.rotateDegrees(Axis.XP, -360 * (1 - (1 - a) * (1 - a) * (1 - a)));
+			}
+			case "Пружина" -> {
+				float d = Mth.sin(a * 3 * Mth.PI) * (1 - a) * (1 - a) * k;
+				pose.translate(0, 0.05f * d, -0.25f * d);
+				pose.rotateDegrees(Axis.XP, d * -25);
+			}
 			default -> pose.translate(invert * -0.05f * arc, 0.05f * arc, -0.5f * half);
 		}
 		return true;
@@ -55,5 +78,12 @@ public class HitAnimation extends Module {
 		pose.rotateDegrees(Axis.ZP, invert * arc * -20);
 		pose.rotateDegrees(Axis.XP, arc * -80);
 		pose.rotateDegrees(Axis.YP, invert * -45);
+	}
+
+	private static void block(PoseStack pose, int invert, float a) {
+		float w = Math.min(1, Mth.sin(a * Mth.PI) * 4);
+		pose.translate(0, 0.15f * w, 0);
+		pose.rotateDegrees(Axis.ZP, invert * 80 * w);
+		pose.rotateDegrees(Axis.YP, invert * 90 * w);
 	}
 }
