@@ -15,5 +15,5 @@ public final class Icons {
 	public static final char TARGET = '\ue180', MUSIC = '\ue122', HEART = '\ue0f2', WAND = '\ue357', PHONE = '\ue163', FACE = '\ue371';
 	public static final char TIMER = '\ue1e0', RULER = '\ue14b', HAND = '\ue1d7', JUMP = '\ue4b0', DROPLET = '\ue0b4', SCAN = '\ue257';
 	public static final char COPY = '\ue09e', PASTE = '\ue3e8', PICKAXE = '\ue5c6', FLAG = '\ue0d1', MOON = '\ue11e', BRUSH = '\ue2e7', ZAP = '\ue1b4';
-	public static final char BADGE = '\ue241', CROWN = '\ue1d6';
+	public static final char BADGE = '\ue241', CROWN = '\ue1d6', GHOST = '\ue20e', CONE = '\ue523', OPEN_BOX = '\ue2cc', STORM = '\ue08c', LIST = '\ue2df';
 }

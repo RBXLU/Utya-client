@@ -30,6 +30,10 @@ public final class Target {
 		else if (mc.crosshairPickEntity == player) last = System.currentTimeMillis();
 	}
 
+	public static boolean fresh() {
+		return System.currentTimeMillis() - last < 4000;
+	}
+
 	public static @Nullable Avatar get() {
 		return player;
 	}

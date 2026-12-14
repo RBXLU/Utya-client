@@ -8,6 +8,7 @@ import dev.utya.client.modules.Aura;
 import dev.utya.client.modules.Badge;
 import dev.utya.client.modules.BlockOutline;
 import dev.utya.client.modules.Cape;
+import dev.utya.client.modules.ChinaHat;
 import dev.utya.client.modules.Cosmetics;
 import dev.utya.client.modules.Crosshair;
 import dev.utya.client.modules.DeathPoint;
@@ -20,10 +21,13 @@ import dev.utya.client.modules.HitSound;
 import dev.utya.client.modules.Hitboxes;
 import dev.utya.client.modules.Hitmarker;
 import dev.utya.client.modules.Interface;
+import dev.utya.client.modules.ItemPhysics;
 import dev.utya.client.modules.IslandPointer;
 import dev.utya.client.modules.JumpCircles;
+import dev.utya.client.modules.KillEffect;
 import dev.utya.client.modules.LowFire;
 import dev.utya.client.modules.SkyColor;
+import dev.utya.client.modules.TargetEsp;
 import dev.utya.client.modules.TeamHighlight;
 import dev.utya.client.modules.TimeChanger;
 import dev.utya.client.modules.Trails;
@@ -38,6 +42,7 @@ import dev.utya.client.widgets.EffectsWidget;
 import dev.utya.client.widgets.InfoWidget;
 import dev.utya.client.widgets.IslandWidget;
 import dev.utya.client.widgets.KeysWidget;
+import dev.utya.client.widgets.ModuleListWidget;
 import dev.utya.client.widgets.ResourcesWidget;
 import dev.utya.client.widgets.TargetWidget;
 import java.util.List;
@@ -51,14 +56,18 @@ public final class Modules {
 	public static final HitParticles HIT_PARTICLES = new HitParticles();
 	public static final Hitmarker HITMARKER = new Hitmarker();
 	public static final HitColor HIT_COLOR = new HitColor();
+	public static final TargetEsp TARGET_ESP = new TargetEsp();
+	public static final KillEffect KILL_EFFECT = new KillEffect();
 	public static final AspectRatio ASPECT = new AspectRatio();
 	public static final Hand HAND = new Hand();
 	public static final Cape CAPE = new Cape();
 	public static final Cosmetics COSMETICS = new Cosmetics();
+	public static final ChinaHat CHINA_HAT = new ChinaHat();
 	public static final Badge BADGE = new Badge();
 	public static final Aura AURA = new Aura();
 	public static final Trails TRAILS = new Trails();
 	public static final JumpCircles JUMP = new JumpCircles();
+	public static final ItemPhysics ITEM_PHYSICS = new ItemPhysics();
 	public static final Fullbright FULLBRIGHT = new Fullbright();
 	public static final Zoom ZOOM = new Zoom();
 	public static final Crosshair CROSSHAIR = new Crosshair();
@@ -82,9 +91,10 @@ public final class Modules {
 	public static final IslandWidget ISLAND = new IslandWidget();
 	public static final TargetWidget TARGET = new TargetWidget();
 	public static final BreakWidget BREAK = new BreakWidget();
+	public static final ModuleListWidget MODULE_LIST = new ModuleListWidget();
 
-	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK);
+	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, MODULE_LIST);
 
-	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR,
-		ASPECT, HAND, CAPE, COSMETICS, BADGE, AURA, TRAILS, JUMP, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, DEATH), WIDGETS.stream()).toList();
+	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT,
+		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, DEATH), WIDGETS.stream()).toList();
 }

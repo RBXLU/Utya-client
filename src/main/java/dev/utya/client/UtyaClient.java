@@ -5,6 +5,7 @@ import dev.utya.client.gui.ClickGui;
 import dev.utya.client.gui.HudEditor;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
+import dev.utya.client.modules.ChinaHat;
 import dev.utya.client.modules.Cosmetics;
 import dev.utya.client.modules.Zoom;
 import dev.utya.client.util.Target;
@@ -48,7 +49,9 @@ public class UtyaClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(UtyaClient::tick);
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> Config.save());
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
-			if (!overlay) Modules.ISLANDS.onChat(message.getString());
+			if (overlay) return;
+			Modules.ISLANDS.onChat(message.getString());
+			Modules.KILL_EFFECT.onChat(message.getString());
 		});
 		ClientHotbarScrollEvents.ALLOW.register((inventory, from, to, x, y) -> !Modules.ZOOM.onScroll(y));
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
@@ -65,7 +68,9 @@ public class UtyaClient implements ClientModInitializer {
 			return InteractionResult.PASS;
 		});
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
-			if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new Cosmetics.Layer(avatar));
+			if (!(renderer instanceof AvatarRenderer<?> avatar)) return;
+			helper.register(new Cosmetics.Layer(avatar));
+			helper.register(new ChinaHat.Layer(avatar));
 		});
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(ID, "hud"), g -> {
 			boolean editor = Minecraft.getInstance().gui.screen() instanceof HudEditor;

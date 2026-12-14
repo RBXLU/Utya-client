@@ -386,3 +386,23 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Ясно	Clear	Ясно	Klar	Despejado	Limpo	Pogodnie
 модуль|модуля|модулей	module|modules	модуль|модулі|модулів	Modul|Module	módulo|módulos	módulo|módulos	moduł|moduły|modułów
 ты	you	ти	du	tú	você	ty
+Метка цели	Target marker	Мітка цілі	Zielmarkierung	Marcador de objetivo	Marcador de alvo	Znacznik celu
+Души, кольцо или маркер на игроке, с которым дерёшься. Сквозь стены не видно	Souls, a ring or a marker on the player you're fighting. Not visible through walls	Душі, кільце або маркер на гравці, з яким б'єшся. Крізь стіни не видно	Seelen, ein Ring oder eine Markierung am Spieler, gegen den du kämpfst. Nicht durch Wände sichtbar	Almas, un anillo o un marcador sobre el jugador con el que peleas. No se ve a través de paredes	Almas, um anel ou um marcador no jogador com quem você luta. Não aparece através de paredes	Dusze, pierścień lub znacznik na graczu, z którym walczysz. Nie widać go przez ściany
+Китайская шляпа	China hat	Китайський капелюх	China-Hut	Sombrero chino	Chapéu chinês	Chiński kapelusz
+Полупрозрачный конус над головой, видишь только ты	A see-through cone above your head, only you can see it	Напівпрозорий конус над головою, бачиш лише ти	Ein halbtransparenter Kegel über dem Kopf, nur für dich sichtbar	Un cono semitransparente sobre la cabeza, solo lo ves tú	Um cone semitransparente sobre a cabeça, só você vê	Półprzezroczysty stożek nad głową, widzisz go tylko ty
+Физика предметов	Item physics	Фізика предметів	Item-Physik	Física de objetos	Física dos itens	Fizyka przedmiotów
+Выброшенные предметы кувыркаются в падении и лежат на земле плашмя	Dropped items tumble as they fall and lie flat on the ground	Викинуті предмети перекидаються в падінні й лежать на землі пласко	Fallengelassene Items überschlagen sich im Fall und liegen flach auf dem Boden	Los objetos tirados giran al caer y quedan planos en el suelo	Itens jogados giram ao cair e ficam deitados no chão	Wyrzucone przedmioty koziołkują w locie i leżą płasko na ziemi
+Эффект убийства	Kill effect	Ефект вбивства	Kill-Effekt	Efecto de muerte	Efeito de abate	Efekt zabójstwa
+Молния, души или взрыв частиц, когда побеждаешь игрока	Lightning, souls or a burst of particles when you defeat a player	Блискавка, душі або вибух частинок, коли перемагаєш гравця	Blitz, Seelen oder ein Partikelausbruch, wenn du einen Spieler besiegst	Rayo, almas o una explosión de partículas cuando derrotas a un jugador	Raio, almas ou uma explosão de partículas quando você derrota um jogador	Piorun, dusze lub wybuch cząsteczek, gdy pokonasz gracza
+Список модулей	Module list	Список модулів	Modulliste	Lista de módulos	Lista de módulos	Lista modułów
+Включённые модули столбиком с плавным появлением	Enabled modules in a column that slide in smoothly	Увімкнені модулі стовпчиком із плавною появою	Aktive Module als Spalte, die sanft einblenden	Módulos activos en columna con aparición suave	Módulos ativos em coluna com entrada suave	Włączone moduły w kolumnie z płynnym pojawianiem się
+Цвет по здоровью	Color by health	Колір за здоров'ям	Farbe nach Leben	Color según la vida	Cor pela vida	Kolor według zdrowia
+Прозрачность	Transparency	Прозорість	Transparenz	Transparencia	Transparência	Przezroczystość
+Скорость вращения	Spin speed	Швидкість обертання	Drehgeschwindigkeit	Velocidad de giro	Velocidade de giro	Prędkość obrotu
+Фон	Background	Фон	Hintergrund	Fondo	Fundo	Tło
+Полоска	Stripe	Смужка	Streifen	Franja	Faixa	Pasek
+Души	Souls	Душі	Seelen	Almas	Almas	Dusze
+Маркер	Marker	Маркер	Markierung	Marcador	Marcador	Znacznik
+Молния	Lightning	Блискавка	Blitz	Rayo	Raio	Piorun
+Взрыв	Burst	Вибух	Explosion	Explosión	Explosão	Wybuch
+Белый	White	Білий	Weiß	Blanco	Branco	Biały

@@ -130,7 +130,7 @@ public class TargetWidget extends Widget {
 		return mc.player != null ? mc.player.getSkin() : DefaultPlayerSkin.getDefaultSkin();
 	}
 
-	private static float health(Avatar p) {
+	public static float health(Avatar p) {
 		Scoreboard board = p.level().getScoreboard();
 		Objective below = board.getDisplayObjective(DisplaySlot.BELOW_NAME);
 		if (below != null && (below.getRenderType() == ObjectiveCriteria.RenderType.HEARTS || below.getDisplayName().getString().contains("❤"))) {
