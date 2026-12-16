@@ -3,6 +3,8 @@ package dev.utya.client;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
 import dev.utya.client.modules.Ambient;
+import dev.utya.client.modules.Chat;
+import dev.utya.client.modules.DamageNumbers;
 import dev.utya.client.modules.Explosions;
 import dev.utya.client.modules.FallingLeaves;
 import dev.utya.client.modules.RainRipples;
@@ -64,6 +66,7 @@ public final class Modules {
 	public static final HitColor HIT_COLOR = new HitColor();
 	public static final TargetEsp TARGET_ESP = new TargetEsp();
 	public static final KillEffect KILL_EFFECT = new KillEffect();
+	public static final DamageNumbers DAMAGE_NUMBERS = new DamageNumbers();
 	public static final AspectRatio ASPECT = new AspectRatio();
 	public static final Hand HAND = new Hand();
 	public static final Cape CAPE = new Cape();
@@ -73,6 +76,7 @@ public final class Modules {
 	public static final Aura AURA = new Aura();
 	public static final Trails TRAILS = new Trails();
 	public static final JumpCircles JUMP = new JumpCircles();
+	public static final Chat CHAT = new Chat();
 	public static final StepArrows STEP_ARROWS = new StepArrows();
 	public static final ItemPhysics ITEM_PHYSICS = new ItemPhysics();
 	public static final Fullbright FULLBRIGHT = new Fullbright();
@@ -107,6 +111,6 @@ public final class Modules {
 
 	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, MODULE_LIST);
 
-	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT,
-		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH), WIDGETS.stream()).toList();
+	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
+		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH), WIDGETS.stream()).toList();
 }

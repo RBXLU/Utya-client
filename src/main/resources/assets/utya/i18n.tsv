@@ -217,7 +217,7 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Пинг	Ping	Пінг	Ping	Ping	Ping	Ping
 Плавная	Smooth	Плавна	Sanft	Suave	Suave	Płynna
 Плавная камера	Smooth camera	Плавна камера	Sanfte Kamera	Cámara suave	Câmera suave	Płynna kamera
-Плавное появление окон и инвентаря, выбор слота, новые сообщения в чате	Smooth windows and inventory, slot selection, new chat messages	Плавна поява вікон та інвентарю, вибір слота, нові повідомлення в чаті	Sanftes Einblenden von Fenstern und Inventar, Slotwahl, neue Chatnachrichten	Ventanas e inventario suaves, selección de ranura, mensajes nuevos en el chat	Janelas e inventário suaves, seleção de slot, novas mensagens no chat	Płynne okna i ekwipunek, wybór slotu, nowe wiadomości na czacie
+Плавное появление окон и инвентаря, выбор слота, таб и новые сообщения в чате	Smooth windows and inventory, slot selection, tab list and new chat messages	Плавна поява вікон та інвентаря, вибір слота, таб і нові повідомлення в чаті	Sanft einblendende Fenster und Inventar, Slotauswahl, Tab-Liste und neue Chatnachrichten	Ventanas e inventario suaves, selección de ranura, tabulador y nuevos mensajes del chat	Janelas e inventário suaves, seleção de slot, lista do tab e novas mensagens no chat	Płynne okna i ekwipunek, wybór slotu, tab i nowe wiadomości na czacie
 Плавный выбор слота	Smooth slot selection	Плавний вибір слота	Sanfte Slotwahl	Selección de ranura suave	Seleção de slot suave	Płynny wybór slotu
 Плавный чат	Smooth chat	Плавний чат	Sanfter Chat	Chat suave	Chat suave	Płynny czat
 Пламя	Flame	Полум'я	Flamme	Llama	Chama	Płomień
@@ -429,3 +429,10 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Гриб из дыма	Mushroom cloud	Гриб із диму	Rauchpilz	Hongo de humo	Cogumelo de fumaça	Grzyb z dymu
 Круги на воде	Rain ripples	Кола на воді	Regenkreise	Ondas en el agua	Ondas na água	Kręgi na wodzie
 В дождь по воде вокруг расходятся круги от капель	In the rain, ripples from raindrops spread across the water around you	У дощ по воді навколо розходяться кола від крапель	Bei Regen breiten sich Tropfenkreise auf dem Wasser um dich aus	Con lluvia, las gotas dejan ondas en el agua a tu alrededor	Na chuva, as gotas formam ondas na água ao seu redor	W deszczu po wodzie wokół rozchodzą się kręgi od kropel
+Числа урона	Damage numbers	Числа шкоди	Schadenszahlen	Números de daño	Números de dano	Liczby obrażeń
+Сколько урона получил моб или игрок, всплывает над ним. Сквозь стены не видно	How much damage a mob or player took pops up above them. Not visible through walls	Скільки шкоди отримав моб чи гравець, спливає над ним. Крізь стіни не видно	Wie viel Schaden ein Mob oder Spieler erlitten hat, erscheint über ihm. Nicht durch Wände sichtbar	El daño que recibe un mob o jugador aparece sobre él. No se ve a través de paredes	O dano que um mob ou jogador recebeu aparece acima dele. Não aparece através de paredes	Ile obrażeń dostał mob lub gracz, wyskakuje nad nim. Nie widać przez ściany
+Лечение	Healing	Лікування	Heilung	Curación	Cura	Leczenie
+Время у сообщений, а одинаковые сообщения подряд склеиваются в одно со счётчиком	Timestamps on messages, and identical messages in a row merge into one with a counter	Час біля повідомлень, а однакові повідомлення поспіль зливаються в одне з лічильником	Uhrzeit an Nachrichten, gleiche Nachrichten hintereinander werden mit Zähler zusammengefasst	Hora en los mensajes, y los mensajes iguales seguidos se unen en uno con contador	Horário nas mensagens, e mensagens iguais seguidas viram uma só com contador	Godzina przy wiadomościach, a identyczne wiadomości z rzędu łączą się w jedną z licznikiem
+Время сообщений	Message time	Час повідомлень	Nachrichtenzeit	Hora de los mensajes	Horário das mensagens	Godzina wiadomości
+Склеивать повторы	Merge repeats	Зливати повтори	Wiederholungen zusammenfassen	Unir repeticiones	Juntar repetições	Łącz powtórzenia
+Плавный таб	Smooth tab list	Плавний таб	Sanfte Tab-Liste	Tabulador suave	Tab suave	Płynny tab

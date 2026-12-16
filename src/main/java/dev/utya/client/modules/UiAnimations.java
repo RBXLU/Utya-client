@@ -17,12 +17,13 @@ public class UiAnimations extends Module {
 	private final BoolSetting screens = add(new BoolSetting("Появление окон", true));
 	private final BoolSetting hotbar = add(new BoolSetting("Плавный выбор слота", true));
 	private final BoolSetting chat = add(new BoolSetting("Плавный чат", true));
+	private final BoolSetting tab = add(new BoolSetting("Плавный таб", true));
 	private final NumSetting speed = add(new NumSetting("Скорость", 1, 0.5, 2, 0.1, "x"));
 	private final Anim slot = new Anim(-1);
-	private long message;
+	private long message, tabOpened;
 
 	public UiAnimations() {
-		super("Анимации интерфейса", "Плавное появление окон и инвентаря, выбор слота, новые сообщения в чате", Category.VISUAL, Icons.WAND);
+		super("Анимации интерфейса", "Плавное появление окон и инвентаря, выбор слота, таб и новые сообщения в чате", Category.VISUAL, Icons.WAND);
 		enabled = true;
 	}
 
@@ -45,6 +46,18 @@ public class UiAnimations extends Module {
 
 	public void onMessage() {
 		message = System.currentTimeMillis();
+	}
+
+	public void onTab() {
+		tabOpened = System.currentTimeMillis();
+	}
+
+	public void tab(GuiGraphicsExtractor g) {
+		if (!enabled || !tab.on()) return;
+		float e = Anim.ease(progress(tabOpened, 240)), s = 0.9f + 0.1f * e;
+		g.pose().translate(g.guiWidth() / 2f, 10 - (1 - e) * 14);
+		g.pose().scale(s, s);
+		g.pose().translate(-g.guiWidth() / 2f, -10);
 	}
 
 	public float chatOffset() {

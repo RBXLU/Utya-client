@@ -38,7 +38,8 @@ public abstract class Widget extends Module {
 	protected abstract void render(GuiGraphicsExtractor g, float w, float h, boolean preview);
 
 	public void draw(GuiGraphicsExtractor g, boolean preview) {
-		float a = appear.update(enabled && (preview || visible() && mc.player != null) ? 1 : 0, 0.16f);
+		boolean underTab = !preview && mc.options.keyPlayerList.isDown() && top < g.guiHeight() * 0.4f && Math.abs(left + width / 2 - g.guiWidth() / 2f) < g.guiWidth() * 0.3f;
+		float a = appear.update(enabled && !underTab && (preview || visible() && mc.player != null) ? 1 : 0, 0.16f);
 		if (a < 0.01f) return;
 		float s = size.f(), w = w(preview), h = h(preview);
 		width = w * s;
