@@ -41,9 +41,8 @@ import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 public class ClickGui extends Screen {
-	private static final float W = 500, H = 326, SIDE = 134, ROW = 40, TAB = 22, PAD = 16;
+	private static final float W = 500, H = 326, SIDE = 134, ROW = 40, TAB = 22, PAD = 16, CHIP = 13;
 	private static final Map<Object, Anim> ANIMS = new HashMap<>();
-	private static final Map<ModeSetting, Change> CHANGES = new HashMap<>();
 	private static final Set<Module> EXPANDED = new HashSet<>();
 	private static @Nullable Category selected;
 	private static boolean looks;
@@ -388,7 +387,7 @@ public class ClickGui extends Screen {
 
 	private float card(GuiGraphicsExtractor g, Module m, float x, float y, float w) {
 		float ex = anim(m.id + "#e").update(EXPANDED.contains(m) ? 1 : 0, 0.22f), on = anim(m.id + "#s").update(m.enabled ? 1 : 0, 0.25f);
-		float h = ROW + settingsHeight(m) * ex;
+		float h = ROW + settingsHeight(m, w - 28) * ex;
 		boolean hover = !closing && inside(x, y, w, ROW) && mouseY >= listTop && mouseY < listBottom;
 		float hv = anim(m.id + "#h").update(hover ? 1 : 0, 0.3f);
 		Render2D.roundRect(g, x, y, w, h, 10, ARGB.srgbLerp(hv, Theme.CARD, Theme.CARD_HOVER));
@@ -425,12 +424,17 @@ public class ClickGui extends Screen {
 		return h;
 	}
 
-	private float settingsHeight(Module m) {
-		return 5 + m.settings.stream().filter(s -> !s.hidden).mapToInt(s -> s instanceof NumSetting || s instanceof ColorSetting ? 30 : 20).sum() + 20 + 7;
+	private float settingsHeight(Module m, float w) {
+		return 5 + (float) m.settings.stream().filter(s -> !s.hidden).mapToDouble(s -> height(s, w)).sum() + 20 + 7;
 	}
 
-	private int setting(GuiGraphicsExtractor g, Setting<?> s, float x, float y, float w, boolean active) {
-		int h = s instanceof NumSetting || s instanceof ColorSetting ? 30 : 20;
+	private float height(Setting<?> s, float w) {
+		if (s instanceof ModeSetting mode && !segmented(mode, w)) return 25 + chips(null, mode, 0, 0, w, false);
+		return s instanceof NumSetting || s instanceof ColorSetting ? 30 : 20;
+	}
+
+	private float setting(GuiGraphicsExtractor g, Setting<?> s, float x, float y, float w, boolean active) {
+		float h = height(s, w);
 		float hv = anim(s).update(active && inside(x - 4, y, w + 8, h) ? 1 : 0, 0.3f);
 		Font2D.MEDIUM.draw(g, s.name, x, y + 10, 7.5f, ARGB.srgbLerp(hv, Theme.MUTED, Theme.TEXT));
 		switch (s) {
@@ -465,41 +469,52 @@ public class ClickGui extends Screen {
 		return h;
 	}
 
-	private void mode(GuiGraphicsExtractor g, ModeSetting mode, float x, float y, float w, boolean active) {
-		List<String> modes = mode.modes;
+	private static float segment(ModeSetting mode) {
 		float seg = 0;
-		for (String s : modes) seg = Math.max(seg, Font2D.MEDIUM.width(s, 6.5f) + 14);
-		float sy = y + 3, sh = 14;
-		if (modes.size() <= 3 && seg * modes.size() <= w * 0.6f) {
-			float total = seg * modes.size(), sx = x + w - total, pos = anim("m" + System.identityHashCode(mode)).update(mode.index(), 0.3f);
-			Render2D.roundRect(g, sx, sy, total, sh, 7, Theme.FIELD);
-			Render2D.roundRect(g, sx + 1.5f + pos * seg, sy + 1.5f, seg - 3, sh - 3, 5.5f, Theme.ELEVATED);
-			for (int i = 0; i < modes.size(); i++) {
-				String value = modes.get(i);
-				Font2D.MEDIUM.drawCentered(g, value, sx + seg * i + seg / 2, sy + sh / 2, 6.5f, ARGB.srgbLerp(Math.clamp(1 - Math.abs(pos - i), 0, 1), Theme.MUTED, Theme.TEXT));
-				if (active) areas.add(new Area(sx + seg * i, sy, seg, sh, true, () -> mode.set(value), null));
-			}
+		for (String s : mode.modes) seg = Math.max(seg, Font2D.MEDIUM.width(s, 6.5f) + 14);
+		return seg;
+	}
+
+	private static boolean segmented(ModeSetting mode, float w) {
+		return mode.modes.size() <= 3 && segment(mode) * mode.modes.size() <= w * 0.6f;
+	}
+
+	private void mode(GuiGraphicsExtractor g, ModeSetting mode, float x, float y, float w, boolean active) {
+		if (!segmented(mode, w)) {
+			chips(g, mode, x, y + 21, w, active);
 			return;
 		}
-		float vw = seg + 22, sx = x + w - vw, cx = sx + vw / 2;
-		Change ch = CHANGES.get(mode);
-		float t = ch == null ? 1 : Anim.since(ch.at, 240);
-		Render2D.roundRect(g, sx, sy, vw, sh, 7, Theme.FIELD);
-		Font2D.ICON.icon(g, Icons.CHEVRON, sx + 8, sy + sh / 2, 7, Mth.PI, Theme.DIM);
-		Font2D.ICON.icon(g, Icons.CHEVRON, sx + vw - 8, sy + sh / 2, 7, 0, Theme.DIM);
-		g.enableScissor((int) sx + 14, (int) sy, (int) (sx + vw - 14), (int) (sy + sh));
-		if (t < 1) Font2D.MEDIUM.drawCentered(g, ch.from, cx - ch.dir * 10 * t, sy + sh / 2, 6.5f, Render2D.alpha(Theme.TEXT, 1 - t));
-		Font2D.MEDIUM.drawCentered(g, mode.get(), cx + (ch == null ? 0 : ch.dir) * 10 * (1 - t), sy + sh / 2, 6.5f, Render2D.alpha(Theme.TEXT, t));
-		g.disableScissor();
-		if (active) {
-			areas.add(new Area(sx, sy, vw / 2, sh, true, () -> cycle(mode, -1), () -> cycle(mode, 1)));
-			areas.add(new Area(cx, sy, vw / 2, sh, true, () -> cycle(mode, 1), () -> cycle(mode, -1)));
+		List<String> modes = mode.modes;
+		float seg = segment(mode), sy = y + 3, sh = 14, total = seg * modes.size(), sx = x + w - total, pos = anim("m" + System.identityHashCode(mode)).update(mode.index(), 0.3f);
+		Render2D.roundRect(g, sx, sy, total, sh, 7, Theme.FIELD);
+		Render2D.roundRect(g, sx + 1.5f + pos * seg, sy + 1.5f, seg - 3, sh - 3, 5.5f, Theme.ELEVATED);
+		for (int i = 0; i < modes.size(); i++) {
+			String value = modes.get(i);
+			Font2D.MEDIUM.drawCentered(g, value, sx + seg * i + seg / 2, sy + sh / 2, 6.5f, ARGB.srgbLerp(Math.clamp(1 - Math.abs(pos - i), 0, 1), Theme.MUTED, Theme.TEXT));
+			if (active) areas.add(new Area(sx + seg * i, sy, seg, sh, true, () -> mode.set(value), null));
 		}
 	}
 
-	private void cycle(ModeSetting mode, int dir) {
-		CHANGES.put(mode, new Change(mode.get(), dir, System.currentTimeMillis()));
-		mode.cycle(dir);
+	private float chips(@Nullable GuiGraphicsExtractor g, ModeSetting mode, float x, float y, float w, boolean active) {
+		float cx = 0, cy = 0;
+		for (int i = 0; i < mode.modes.size(); i++) {
+			String value = mode.modes.get(i);
+			float cw = Font2D.MEDIUM.width(value, 6.5f) + 14;
+			if (cx > 0 && cx + cw > w) {
+				cx = 0;
+				cy += CHIP + 4;
+			}
+			if (g != null) {
+				float sel = anim("c" + i + System.identityHashCode(mode)).update(mode.index() == i ? 1 : 0, 0.3f);
+				float hv = anim("h" + i + System.identityHashCode(mode)).update(active && inside(x + cx, y + cy, cw, CHIP) ? 1 : 0, 0.3f);
+				Render2D.roundRect(g, x + cx, y + cy, cw, CHIP, CHIP / 2, ARGB.srgbLerp(hv, Theme.FIELD, Theme.ELEVATED));
+				Render2D.roundRect(g, x + cx, y + cy, cw, CHIP, CHIP / 2, Render2D.alpha(Theme.ACCENT, sel * 0.2f));
+				Font2D.MEDIUM.drawCentered(g, value, x + cx + cw / 2, y + cy + CHIP / 2, 6.5f, ARGB.srgbLerp(sel, ARGB.srgbLerp(hv, Theme.MUTED, Theme.TEXT), Theme.ACCENT));
+				if (active) areas.add(new Area(x + cx, y + cy, cw, CHIP, true, () -> mode.set(value), null));
+			}
+			cx += cw + 4;
+		}
+		return cy + CHIP;
 	}
 
 	private void bind(GuiGraphicsExtractor g, Module m, float x, float y, float w, boolean active) {
@@ -622,6 +637,4 @@ public class ClickGui extends Screen {
 		}
 	}
 
-	private record Change(String from, int dir, long at) {
-	}
 }

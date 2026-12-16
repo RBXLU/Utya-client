@@ -44,7 +44,7 @@ public final class Fx {
 
 	public static class P extends SingleQuadParticle {
 		private final float size, phase;
-		private boolean grow, flat;
+		private boolean grow, flat, lit;
 		private float spin, sway, twinkle;
 
 		P(ClientLevel level, double x, double y, double z, Shape shape, float size, int life) {
@@ -89,6 +89,11 @@ public final class Fx {
 		public P flat() {
 			grow = flat = true;
 			roll = oRoll = 0;
+			return this;
+		}
+
+		public P lit() {
+			lit = true;
 			return this;
 		}
 
@@ -138,7 +143,7 @@ public final class Fx {
 
 		@Override
 		protected int getLightCoords(float a) {
-			return 0xF000F0;
+			return lit ? super.getLightCoords(a) : 0xF000F0;
 		}
 	}
 }

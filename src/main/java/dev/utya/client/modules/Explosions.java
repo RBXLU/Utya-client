@@ -43,7 +43,7 @@ public class Explosions extends Module {
 	private void puff(Vec3 c, float dx, float dy, float dz, float power) {
 		for (int i = 0; i < 4; i++)
 			Fx.spawn(Fx.Shape.GLOW, c.x, c.y + 0.3, c.z, SMOKE[random.nextInt(SMOKE.length)], power * 0.22f * (0.8f + random.nextFloat() * 0.4f), 50 + random.nextInt(20))
-				.velocity(dx * (0.7 + random.nextDouble() * 0.6), dy * (0.7 + random.nextDouble() * 0.6), dz * (0.7 + random.nextDouble() * 0.6)).gravity(-0.01f, 0.9f).grow();
+				.velocity(dx * (0.7 + random.nextDouble() * 0.6), dy * (0.7 + random.nextDouble() * 0.6), dz * (0.7 + random.nextDouble() * 0.6)).gravity(-0.01f, 0.9f).grow().lit();
 	}
 
 	private Vec3 direction(double speed) {
