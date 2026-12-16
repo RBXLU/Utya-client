@@ -34,13 +34,17 @@ public class Ambient extends Module {
 				case "Пепел" -> drift(Fx.spawn(Fx.Shape.GLOW, x, y, z, 0xB9B4AE, 0.05f * s, 120), -0.015);
 				case "Светлячки" -> drift(Fx.spawn(Fx.Shape.GLOW, x, y - 2, z, 0xD4FF70, 0.09f * s, 100), 0).twinkle(0.8f).sway(0.004f);
 				case "Звёздная пыль" -> drift(Fx.spawn(Fx.Shape.SPARKLE, x, y, z, 0xD9CCFF, 0.07f * s, 90), 0.01).twinkle(0.9f).spin(0.03f);
-				default -> drift(Fx.spawn(Fx.Shape.SNOW, x, y, z, 0xF4F8FF, 0.09f * s, 120), -0.04).spin(0.03f);
+				default -> snow(x, y, z, s);
 			}
 		}
 	}
 
 	private Fx.P leaf(double x, double y, double z, int[] colors, float s) {
 		return drift(Fx.spawn(Fx.Shape.PETAL, x, y, z, colors[random.nextInt(colors.length)], 0.1f * s, 140), -0.03).spin(0.08f);
+	}
+
+	public static Fx.P snow(double x, double y, double z, float s) {
+		return drift(Fx.spawn(Fx.Shape.SNOW, x, y, z, 0xF4F8FF, 0.09f * s, 120), -0.04).spin(0.03f);
 	}
 
 	private static Fx.P drift(Fx.P fx, double fall) {

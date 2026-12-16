@@ -3,6 +3,8 @@ package dev.utya.client;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
 import dev.utya.client.modules.Ambient;
+import dev.utya.client.modules.StepArrows;
+import dev.utya.client.modules.Winter;
 import dev.utya.client.modules.AspectRatio;
 import dev.utya.client.modules.Aura;
 import dev.utya.client.modules.Badge;
@@ -42,6 +44,7 @@ import dev.utya.client.widgets.EffectsWidget;
 import dev.utya.client.widgets.InfoWidget;
 import dev.utya.client.widgets.IslandWidget;
 import dev.utya.client.widgets.KeysWidget;
+import dev.utya.client.widgets.CooldownsWidget;
 import dev.utya.client.widgets.ModuleListWidget;
 import dev.utya.client.widgets.ResourcesWidget;
 import dev.utya.client.widgets.TargetWidget;
@@ -67,6 +70,7 @@ public final class Modules {
 	public static final Aura AURA = new Aura();
 	public static final Trails TRAILS = new Trails();
 	public static final JumpCircles JUMP = new JumpCircles();
+	public static final StepArrows STEP_ARROWS = new StepArrows();
 	public static final ItemPhysics ITEM_PHYSICS = new ItemPhysics();
 	public static final Fullbright FULLBRIGHT = new Fullbright();
 	public static final Zoom ZOOM = new Zoom();
@@ -80,6 +84,7 @@ public final class Modules {
 	public static final Weather WEATHER = new Weather();
 	public static final SkyColor SKY = new SkyColor();
 	public static final Ambient AMBIENT = new Ambient();
+	public static final Winter WINTER = new Winter();
 	public static final DeathPoint DEATH = new DeathPoint();
 	public static final InfoWidget INFO = new InfoWidget();
 	public static final KeysWidget KEYS = new KeysWidget();
@@ -92,9 +97,10 @@ public final class Modules {
 	public static final TargetWidget TARGET = new TargetWidget();
 	public static final BreakWidget BREAK = new BreakWidget();
 	public static final ModuleListWidget MODULE_LIST = new ModuleListWidget();
+	public static final CooldownsWidget COOLDOWNS = new CooldownsWidget();
 
-	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, MODULE_LIST);
+	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT,
-		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, DEATH), WIDGETS.stream()).toList();
+		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, TIME, WEATHER, SKY, AMBIENT, WINTER, DEATH), WIDGETS.stream()).toList();
 }

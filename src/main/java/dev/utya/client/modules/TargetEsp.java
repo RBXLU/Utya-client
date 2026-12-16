@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 
 public class TargetEsp extends Module {
 	private static final Identifier GLOW = Identifier.fromNamespaceAndPath(UtyaClient.ID, "textures/particle/glow.png");
-	private final ModeSetting style = add(new ModeSetting("Стиль", "Души", "Кольцо", "Маркер"));
+	private final ModeSetting style = add(new ModeSetting("Стиль", "Души", "Кометы", "Кольцо", "Маркер"));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.13f));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final BoolSetting health = add(new BoolSetting("Цвет по здоровью", false));
@@ -31,7 +31,7 @@ public class TargetEsp extends Module {
 	private int age;
 
 	public TargetEsp() {
-		super("Метка цели", "Души, кольцо или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно", Category.COMBAT, Icons.GHOST);
+		super("Метка цели", "Души, кометы, кольцо или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно", Category.COMBAT, Icons.GHOST);
 	}
 
 	private @Nullable LivingEntity target() {
@@ -56,6 +56,15 @@ public class TargetEsp extends Module {
 			for (int i = 0; i < 36; i++) {
 				float a = i * Mth.TWO_PI / 36;
 				Fx.spawn(Fx.Shape.GLOW, p.x + Mth.cos(a) * r, p.y + y, p.z + Mth.sin(a) * r, rgb(t, i / 36f), 0.12f * size.f(), 6);
+			}
+			return;
+		}
+		if (style.is("Кометы")) {
+			for (int k = 0; k < 2; k++) for (int j = 0; j < 4; j++) {
+				float a = (age + j / 4f) * 0.22f * s + k * Mth.PI;
+				double x = p.x + Mth.cos(a) * r, y = p.y + h * (0.5f + 0.35f * Mth.sin(a * 0.5f + k * Mth.PI)), z = p.z + Mth.sin(a) * r;
+				Fx.spawn(Fx.Shape.GLOW, x, y, z, rgb(t, k / 2f), 0.3f * size.f(), 14);
+				if (j == 3) Fx.spawn(Fx.Shape.GLOW, x, y, z, rgb(t, k / 2f), 0.6f * size.f(), 2);
 			}
 			return;
 		}

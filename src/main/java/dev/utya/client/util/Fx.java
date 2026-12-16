@@ -14,7 +14,7 @@ public final class Fx {
 	public static final String[] NAMES = {"Свечение", "Искры", "Звёзды", "Сердца", "Снежинки", "Лепестки"};
 
 	public enum Shape {
-		GLOW, SPARKLE, STAR, HEART, SNOW, PETAL, RING;
+		GLOW, SPARKLE, STAR, HEART, SNOW, PETAL, RING, CHEVRON;
 
 		final Identifier id = Identifier.fromNamespaceAndPath("utya", name().toLowerCase());
 	}
@@ -89,6 +89,12 @@ public final class Fx {
 		public P flat() {
 			grow = flat = true;
 			roll = oRoll = 0;
+			return this;
+		}
+
+		public P ground(float yaw) {
+			flat = true;
+			roll = oRoll = yaw;
 			return this;
 		}
 

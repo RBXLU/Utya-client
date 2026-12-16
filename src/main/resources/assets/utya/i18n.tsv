@@ -308,7 +308,7 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Скрыть стандартные значки	Hide vanilla icons	Сховати стандартні значки	Standardsymbole ausblenden	Ocultar iconos estándar	Ocultar ícones padrão	Ukryj domyślne ikony
 Снег	Snow	Сніг	Schnee	Nieve	Neve	Śnieg
 Снег, лепестки или светлячки в воздухе вокруг	Snow, petals or fireflies in the air around you	Сніг, пелюстки або світлячки в повітрі довкола	Schnee, Blüten oder Glühwürmchen in der Luft um dich	Nieve, pétalos o luciérnagas en el aire a tu alrededor	Neve, pétalas ou vaga-lumes no ar ao seu redor	Śnieg, płatki lub świetliki w powietrzu wokół
-Снегопад, ночь и космическое небо	Snowfall, night and a space sky	Снігопад, ніч і космічне небо	Schneefall, Nacht und Weltraumhimmel	Nevada, noche y cielo espacial	Nevasca, noite e céu espacial	Śnieżyca, noc i kosmiczne niebo
+Снегопад, иней, ночь и космическое небо	Snowfall, frost, night and a space sky	Снігопад, іній, ніч і космічне небо	Schneefall, Raureif, Nacht und Weltraumhimmel	Nevada, escarcha, noche y cielo espacial	Nevasca, geada, noite e céu espacial	Śnieżyca, szron, noc i kosmiczne niebo
 Снежинки	Snowflakes	Сніжинки	Schneeflocken	Copos de nieve	Flocos de neve	Płatki śniegu
 Соотношение сторон	Aspect ratio	Співвідношення сторін	Seitenverhältnis	Relación de aspecto	Proporção da tela	Proporcje obrazu
 Спешка не ускоряет взмах	Haste doesn't speed up the swing	Квапливість не прискорює замах	Eile beschleunigt den Schwung nicht	Prisa no acelera el golpe	Pressa não acelera o golpe	Pośpiech nie przyspiesza zamachu
@@ -387,7 +387,7 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 модуль|модуля|модулей	module|modules	модуль|модулі|модулів	Modul|Module	módulo|módulos	módulo|módulos	moduł|moduły|modułów
 ты	you	ти	du	tú	você	ty
 Метка цели	Target marker	Мітка цілі	Zielmarkierung	Marcador de objetivo	Marcador de alvo	Znacznik celu
-Души, кольцо или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно	Souls, a ring or a marker on the player or mob you're fighting. Not visible through walls	Душі, кільце або маркер на гравці чи мобі, з яким б'єшся. Крізь стіни не видно	Seelen, ein Ring oder eine Markierung am Spieler oder Mob, gegen den du kämpfst. Nicht durch Wände sichtbar	Almas, un anillo o un marcador sobre el jugador o mob con el que peleas. No se ve a través de paredes	Almas, um anel ou um marcador no jogador ou mob com quem você luta. Não aparece através de paredes	Dusze, pierścień lub znacznik na graczu lub mobie, z którym walczysz. Nie widać go przez ściany
+Души, кометы, кольцо или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно	Souls, comets, a ring or a marker on the player or mob you're fighting. Not visible through walls	Душі, комети, кільце або маркер на гравці чи мобі, з яким б'єшся. Крізь стіни не видно	Seelen, Kometen, ein Ring oder eine Markierung am Spieler oder Mob, gegen den du kämpfst. Nicht durch Wände sichtbar	Almas, cometas, un anillo o un marcador sobre el jugador o mob con el que peleas. No se ve a través de paredes	Almas, cometas, um anel ou um marcador no jogador ou mob com quem você luta. Não aparece através de paredes	Dusze, komety, pierścień lub znacznik na graczu lub mobie, z którym walczysz. Nie widać go przez ściany
 Китайская шляпа	China hat	Китайський капелюх	China-Hut	Sombrero chino	Chapéu chinês	Chiński kapelusz
 Полупрозрачный конус над головой, видишь только ты	A see-through cone above your head, only you can see it	Напівпрозорий конус над головою, бачиш лише ти	Ein halbtransparenter Kegel über dem Kopf, nur für dich sichtbar	Un cono semitransparente sobre la cabeza, solo lo ves tú	Um cone semitransparente sobre a cabeça, só você vê	Półprzezroczysty stożek nad głową, widzisz go tylko ty
 Физика предметов	Item physics	Фізика предметів	Item-Physik	Física de objetos	Física dos itens	Fizyka przedmiotów
@@ -412,3 +412,12 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Кувырок	Flip	Перекид	Salto	Voltereta	Cambalhota	Salto
 Пружина	Spring	Пружина	Feder	Resorte	Mola	Sprężyna
 Не опускать предмет после удара	Keep item raised after a hit	Не опускати предмет після удару	Gegenstand nach dem Schlag nicht senken	No bajar el objeto tras golpear	Não abaixar o item após o golpe	Nie opuszczaj przedmiotu po uderzeniu
+Стрелки шагов	Step arrows	Стрілки кроків	Schrittpfeile	Flechas de pasos	Setas de passos	Strzałki kroków
+Светящиеся стрелки на земле показывают, куда ты идёшь	Glowing arrows on the ground show where you're going	Світні стрілки на землі показують, куди ти йдеш	Leuchtende Pfeile am Boden zeigen, wohin du gehst	Flechas brillantes en el suelo muestran hacia dónde vas	Setas brilhantes no chão mostram para onde você vai	Świecące strzałki na ziemi pokazują, dokąd idziesz
+Зима	Winter	Зима	Winter	Invierno	Inverno	Zima
+Иней на траве и листве и снегопад вокруг	Frost on grass and leaves, plus snowfall around you	Іній на траві й листі та снігопад навколо	Raureif auf Gras und Laub und Schneefall ringsum	Escarcha en la hierba y las hojas y nevada alrededor	Geada na grama e nas folhas e neve caindo ao redor	Szron na trawie i liściach oraz śnieg dookoła
+Иней	Frost	Іній	Raureif	Escarcha	Geada	Szron
+Снегопад	Snowfall	Снігопад	Schneefall	Nevada	Nevasca	Śnieżyca
+Кометы	Comets	Комети	Kometen	Cometas	Cometas	Komety
+Перезарядки	Cooldowns	Перезарядки	Abklingzeiten	Recargas	Recargas	Odnowienia
+Предметы на перезарядке и сколько им осталось	Items on cooldown and how long is left	Предмети на перезарядці й скільки їм лишилося	Gegenstände mit Abklingzeit und wie lange sie noch dauert	Objetos en recarga y cuánto les queda	Itens em recarga e quanto falta	Przedmioty z odnowieniem i ile im zostało
