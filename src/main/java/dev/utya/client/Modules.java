@@ -3,6 +3,7 @@ package dev.utya.client;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
 import dev.utya.client.modules.Ambient;
+import dev.utya.client.modules.Marks;
 import dev.utya.client.modules.Chat;
 import dev.utya.client.modules.DamageNumbers;
 import dev.utya.client.modules.Explosions;
@@ -95,6 +96,7 @@ public final class Modules {
 	public static final FallingLeaves FALLING_LEAVES = new FallingLeaves();
 	public static final RainRipples RAIN_RIPPLES = new RainRipples();
 	public static final Explosions EXPLOSIONS = new Explosions();
+	public static final Marks MARKS = new Marks();
 	public static final DeathPoint DEATH = new DeathPoint();
 	public static final InfoWidget INFO = new InfoWidget();
 	public static final KeysWidget KEYS = new KeysWidget();
@@ -112,5 +114,5 @@ public final class Modules {
 	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
-		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH), WIDGETS.stream()).toList();
+		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
 }

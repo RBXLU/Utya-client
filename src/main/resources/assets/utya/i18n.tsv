@@ -437,3 +437,12 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Склеивать повторы	Merge repeats	Зливати повтори	Wiederholungen zusammenfassen	Unir repeticiones	Juntar repetições	Łącz powtórzenia
 Плавный таб	Smooth tab list	Плавний таб	Sanfte Tab-Liste	Tabulador suave	Tab suave	Płynny tab
 Хотбар в стиле клиента	Client-style hotbar	Хотбар у стилі клієнта	Hotbar im Client-Stil	Barra rápida con estilo del cliente	Hotbar no estilo do cliente	Hotbar w stylu klienta
+Метки	Waypoints	Мітки	Wegpunkte	Marcadores	Marcadores	Znaczniki
+Свои точки в мире с названием и расстоянием. B ставит метку, /mark управляет ими	Your own points in the world with a name and distance. B places a waypoint, /mark manages them	Свої точки у світі з назвою та відстанню. B ставить мітку, /mark керує ними	Eigene Punkte in der Welt mit Name und Entfernung. B setzt einen Wegpunkt, /mark verwaltet sie	Tus propios puntos en el mundo con nombre y distancia. B coloca un marcador, /mark los gestiona	Seus próprios pontos no mundo com nome e distância. B coloca um marcador, /mark gerencia	Własne punkty w świecie z nazwą i odległością. B stawia znacznik, /mark nimi zarządza
+Расстояние	Distance	Відстань	Entfernung	Distancia	Distância	Odległość
+Метка %d	Waypoint %d	Мітка %d	Wegpunkt %d	Marcador %d	Marcador %d	Znacznik %d
+Метка поставлена	Waypoint placed	Мітку поставлено	Wegpunkt gesetzt	Marcador colocado	Marcador colocado	Znacznik postawiony
+Метка удалена	Waypoint removed	Мітку видалено	Wegpunkt entfernt	Marcador eliminado	Marcador removido	Znacznik usunięty
+Метки удалены	Waypoints removed	Мітки видалено	Wegpunkte entfernt	Marcadores eliminados	Marcadores removidos	Znaczniki usunięte
+Метка не найдена	Waypoint not found	Мітку не знайдено	Wegpunkt nicht gefunden	Marcador no encontrado	Marcador não encontrado	Nie znaleziono znacznika
+Меток пока нет	No waypoints yet	Міток поки немає	Noch keine Wegpunkte	Aún no hay marcadores	Ainda não há marcadores	Na razie brak znaczników
