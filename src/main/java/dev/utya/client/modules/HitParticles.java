@@ -16,7 +16,7 @@ import net.minecraft.world.entity.Entity;
 
 public class HitParticles extends Module {
 	private static final Set<ParticleType<?>> VANILLA = Set.of(ParticleTypes.CRIT, ParticleTypes.ENCHANTED_HIT, ParticleTypes.DAMAGE_INDICATOR, ParticleTypes.SWEEP_ATTACK);
-	private final ModeSetting type = add(new ModeSetting("Эффект", "Искры", "Звёзды", "Сердца", "Снежинки", "Волна"));
+	private final ModeSetting type = add(new ModeSetting("Эффект", "Искры", "Звёзды", "Сердца", "Снежинки", "Волна", "Пузыри"));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.12f));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final NumSetting amount = add(new NumSetting("Количество", 12, 4, 30, 1));
@@ -31,6 +31,12 @@ public class HitParticles extends Module {
 	public void onHit(Entity target) {
 		if (!enabled) return;
 		double x = target.getX(), y = target.getY() + target.getBbHeight() * 0.55, z = target.getZ();
+		if (type.is("Пузыри")) {
+			for (int i = 0; i < amount.i() * 2 / 3; i++)
+				Fx.spawn(Fx.Shape.RING, x + random.nextGaussian() * 0.3, y + random.nextGaussian() * 0.3, z + random.nextGaussian() * 0.3, color((float) i / amount.i()), (0.14f + random.nextFloat() * 0.14f) * size.f(), 12 + random.nextInt(8))
+					.velocity(0, 0.03, 0).gravity(0, 0.9f);
+			return;
+		}
 		boolean hearts = type.is("Сердца"), wave = type.is("Волна");
 		if (wave) Fx.spawn(Fx.Shape.RING, x, y, z, color(0), 0.9f * size.f(), 9);
 		for (int i = 0; i < amount.i(); i++) {

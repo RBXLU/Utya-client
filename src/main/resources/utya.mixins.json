@@ -29,6 +29,7 @@
 		"HudMixin",
 		"KeyMappingMixin",
 		"LeavesBlockMixin",
+		"LivingEntityRendererMixin",
 		"LevelEventHandlerMixin",
 		"LevelMixin",
 		"LevelRendererMixin",

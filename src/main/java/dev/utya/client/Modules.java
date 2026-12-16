@@ -3,6 +3,7 @@ package dev.utya.client;
 import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
 import dev.utya.client.modules.Ambient;
+import dev.utya.client.modules.SelfName;
 import dev.utya.client.modules.Companion;
 import dev.utya.client.modules.Marks;
 import dev.utya.client.modules.Chat;
@@ -52,6 +53,7 @@ import dev.utya.client.widgets.InfoWidget;
 import dev.utya.client.widgets.IslandWidget;
 import dev.utya.client.widgets.KeysWidget;
 import dev.utya.client.widgets.CooldownsWidget;
+import dev.utya.client.widgets.InventoryWidget;
 import dev.utya.client.widgets.ModuleListWidget;
 import dev.utya.client.widgets.ResourcesWidget;
 import dev.utya.client.widgets.TargetWidget;
@@ -79,6 +81,7 @@ public final class Modules {
 	public static final Trails TRAILS = new Trails();
 	public static final JumpCircles JUMP = new JumpCircles();
 	public static final Companion COMPANION = new Companion();
+	public static final SelfName SELF_NAME = new SelfName();
 	public static final Chat CHAT = new Chat();
 	public static final StepArrows STEP_ARROWS = new StepArrows();
 	public static final ItemPhysics ITEM_PHYSICS = new ItemPhysics();
@@ -112,9 +115,10 @@ public final class Modules {
 	public static final BreakWidget BREAK = new BreakWidget();
 	public static final ModuleListWidget MODULE_LIST = new ModuleListWidget();
 	public static final CooldownsWidget COOLDOWNS = new CooldownsWidget();
+	public static final InventoryWidget INVENTORY = new InventoryWidget();
 
-	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, MODULE_LIST);
+	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, HIT_ANIMATION, HIT_SOUND, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
-		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
+		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, SELF_NAME, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
 }
