@@ -92,6 +92,11 @@ public final class Fx {
 			return this;
 		}
 
+		public P grow() {
+			grow = true;
+			return this;
+		}
+
 		public P ground(float yaw) {
 			flat = true;
 			roll = oRoll = yaw;

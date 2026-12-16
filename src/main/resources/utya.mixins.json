@@ -28,6 +28,7 @@
 		"HandRendererMixin",
 		"HudMixin",
 		"KeyMappingMixin",
+		"LeavesBlockMixin",
 		"LevelEventHandlerMixin",
 		"LevelMixin",
 		"LevelRendererMixin",

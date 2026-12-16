@@ -421,3 +421,11 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Кометы	Comets	Комети	Kometen	Cometas	Cometas	Komety
 Перезарядки	Cooldowns	Перезарядки	Abklingzeiten	Recargas	Recargas	Odnowienia
 Предметы на перезарядке и сколько им осталось	Items on cooldown and how long is left	Предмети на перезарядці й скільки їм лишилося	Gegenstände mit Abklingzeit und wie lange sie noch dauert	Objetos en recarga y cuánto les queda	Itens em recarga e quanto falta	Przedmioty z odnowieniem i ile im zostało
+Частота	Frequency	Частота	Häufigkeit	Frecuencia	Frequência	Częstotliwość
+Падающие листья	Falling leaves	Падаюче листя	Fallende Blätter	Hojas que caen	Folhas caindo	Spadające liście
+С деревьев кружась падают листья в цвет листвы	Leaves matching the foliage color drift down from trees	З дерев кружляючи падає листя кольору крони	Blätter in der Farbe des Laubs segeln von den Bäumen	Hojas del color del follaje caen girando de los árboles	Folhas da cor da copa caem girando das árvores	Z drzew wirując spadają liście w kolorze korony
+Взрывы	Explosions	Вибухи	Explosionen	Explosiones	Explosões	Eksplozje
+Огненный шар, ударная волна, искры и клубы дыма вместо стандартного взрыва	A fireball, shockwave, sparks and smoke clouds instead of the default explosion	Вогняна куля, ударна хвиля, іскри й клуби диму замість стандартного вибуху	Feuerball, Druckwelle, Funken und Rauchwolken statt der normalen Explosion	Bola de fuego, onda expansiva, chispas y nubes de humo en lugar de la explosión normal	Bola de fogo, onda de choque, faíscas e nuvens de fumaça no lugar da explosão padrão	Kula ognia, fala uderzeniowa, iskry i kłęby dymu zamiast zwykłej eksplozji
+Гриб из дыма	Mushroom cloud	Гриб із диму	Rauchpilz	Hongo de humo	Cogumelo de fumaça	Grzyb z dymu
+Круги на воде	Rain ripples	Кола на воді	Regenkreise	Ondas en el agua	Ondas na água	Kręgi na wodzie
+В дождь по воде вокруг расходятся круги от капель	In the rain, ripples from raindrops spread across the water around you	У дощ по воді навколо розходяться кола від крапель	Bei Regen breiten sich Tropfenkreise auf dem Wasser um dich aus	Con lluvia, las gotas dejan ondas en el agua a tu alrededor	Na chuva, as gotas formam ondas na água ao seu redor	W deszczu po wodzie wokół rozchodzą się kręgi od kropel
