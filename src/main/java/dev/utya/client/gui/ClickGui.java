@@ -241,7 +241,7 @@ public class ClickGui extends Screen {
 			String text = query;
 			while (Font2D.MEDIUM.width(text, 7.5f) > sw - 50) text = text.substring(1);
 			Font2D.MEDIUM.draw(g, text, sx + 25, cy, 7.5f, Theme.TEXT);
-			float blink = Math.clamp(Mth.cos(System.currentTimeMillis() / 320f) * 1.5f + 0.5f, 0, 1);
+			float blink = Math.clamp(Mth.cos(System.currentTimeMillis() % 100_000 / 320f) * 1.5f + 0.5f, 0, 1);
 			Render2D.rect(g, sx + 25.5f + Font2D.MEDIUM.width(text, 7.5f), sy + 7, 0.8f, sh - 14, Render2D.alpha(Theme.ACCENT, blink));
 			areas.add(new Area(sx + sw - 22, sy, 22, sh, false, () -> query = "", null));
 		}
@@ -522,7 +522,7 @@ public class ClickGui extends Screen {
 		Font2D.MEDIUM.draw(g, "Клавиша", x, y + 10, 7.5f, Theme.MUTED);
 		String v = listen ? "Нажми клавишу" : m.key == -1 ? "Нет" : InputConstants.Type.KEYBOARD.getOrCreate(m.key).getDisplayName().getString();
 		float vw = Font2D.MEDIUM.width(v, 6.5f) + 24, sx = x + w - vw, sy = y + 3;
-		float pulse = listen ? 0.5f + 0.5f * Mth.sin(System.currentTimeMillis() / 150f) : 0;
+		float pulse = listen ? 0.5f + 0.5f * Mth.sin(System.currentTimeMillis() % 100_000 / 150f) : 0;
 		Render2D.roundRect(g, sx, sy, vw, 14, 7, Theme.FIELD);
 		Render2D.border(g, sx, sy, vw, 14, 7, listen ? Render2D.alpha(Theme.ACCENT, 0.35f + 0.65f * pulse) : Theme.BORDER);
 		Font2D.ICON.icon(g, Icons.KEYBOARD, sx + 9.5f, sy + 7, 7.5f, 0, listen ? Theme.ACCENT : Theme.DIM);

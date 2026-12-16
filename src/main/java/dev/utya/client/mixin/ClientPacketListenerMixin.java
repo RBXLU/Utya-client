@@ -34,6 +34,11 @@ abstract class ClientPacketListenerMixin {
 		if (level != null) Target.damage(level.getEntity(packet.entityId()), level.getEntity(packet.sourceCauseId()));
 	}
 
+	@Inject(method = "handleExplosion", at = @At("TAIL"))
+	private void utya$surprise(ClientboundExplodePacket packet, CallbackInfo ci) {
+		Modules.COMPANION.explosion(packet.center());
+	}
+
 	@WrapOperation(method = "handleExplosion", at = @At(value = "INVOKE", target = "Ljava/util/Optional;ifPresent(Ljava/util/function/Consumer;)V", ordinal = 1))
 	private void utya$explosionParticle(Optional<?> particle, Consumer<?> spawn, Operation<Void> original, @Local(argsOnly = true) ClientboundExplodePacket packet) {
 		if (!Modules.EXPLOSIONS.replaces(packet)) original.call(particle, spawn);

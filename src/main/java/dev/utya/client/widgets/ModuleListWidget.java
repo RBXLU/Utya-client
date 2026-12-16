@@ -69,6 +69,6 @@ public class ModuleListWidget extends Widget {
 
 	private int color(int i) {
 		if (paint.is("Радуга")) return ARGB.opaque(Fx.rainbow(i * 0.04f));
-		return ARGB.srgbLerp(0.15f + 0.15f * Mth.sin(System.currentTimeMillis() / 400f - i * 0.5f), Theme.ACCENT, 0xFFFFFFFF);
+		return ARGB.srgbLerp(0.15f + 0.15f * Mth.sin(System.currentTimeMillis() % 100_000 / 400f - i * 0.5f), Theme.ACCENT, 0xFFFFFFFF);
 	}
 }

@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -55,6 +56,7 @@ public class KillEffect extends Module {
 
 	private void play(Vec3 p) {
 		done = true;
+		Modules.COMPANION.celebrate();
 		if (!enabled || mc.level == null) return;
 		int rgb = rainbow.on() ? Fx.rainbow(0) : color.rgb();
 		switch (style.get()) {
