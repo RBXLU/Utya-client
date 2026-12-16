@@ -5,9 +5,11 @@ import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
 import dev.utya.client.setting.ModeSetting;
 import dev.utya.client.setting.NumSetting;
+import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
+import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Utya;
 import net.minecraft.client.Camera;
@@ -24,6 +26,8 @@ public class Companion extends Module {
 	private final BoolSetting firstPerson = add(new BoolSetting("В первом лице", true));
 	private final BoolSetting phrases = add(new BoolSetting("Реплики", true));
 	private final BoolSetting quack = add(new BoolSetting("Кряканье", true));
+	private final BoolSetting hideInFight = add(new BoolSetting("Прятаться в бою", true));
+	private final Anim shown = new Anim(1);
 	private @Nullable Vec3 pos;
 	private Utya mood = Utya.COOL;
 	private String phrase = "";
@@ -85,6 +89,8 @@ public class Companion extends Module {
 			pos = null;
 			return;
 		}
+		float a = shown.update(hideInFight.on() && (Target.fresh() || mc.player.hurtTime > 0) ? 0 : 1, 0.12f);
+		if (a < 0.01f) return;
 		long now = System.currentTimeMillis();
 		float dt = Math.min((now - frame) / 1000f, 0.1f), dir = side.is("Слева") ? -1 : 1, s = size.f();
 		frame = now;
@@ -107,15 +113,15 @@ public class Companion extends Module {
 		tilt = Mth.lerp(0.15f, tilt, Math.clamp((x - lastX) * 0.03f, -0.35f, 0.35f));
 		lastX = x;
 		float pop = 1 + 0.22f * Mth.sin(Math.clamp((now - changed) / 350f, 0, 1) * Mth.PI);
-		mood.draw(g, x, y, half * 2 * pop, tilt, 1);
+		mood.draw(g, x, y, half * 2 * pop, tilt, a);
 		if (asleep) for (int i = 0; i < 3; i++) {
 			float t = (time / 1.4f + i / 3f) % 1;
-			Font2D.BOLD.draw(g, "z", x + half * (0.5f + t * 0.6f), y - half * (0.6f + t * 1.1f), 6 + t * 5, Render2D.alpha(Theme.TEXT, Mth.sin(t * Mth.PI)));
+			Font2D.BOLD.draw(g, "z", x + half * (0.5f + t * 0.6f), y - half * (0.6f + t * 1.1f), 6 + t * 5, Render2D.alpha(Theme.TEXT, a * Mth.sin(t * Mth.PI)));
 		}
-		float shown = (now - phraseAt) / 1800f;
-		if (!phrases.on() || phrase.isEmpty() || shown >= 1) return;
-		float a = Math.min(1, Math.min(shown * 8, (1 - shown) * 4)), w = Font2D.BOLD.width(phrase, 7.5f) + 14, by = y - half - 14 - shown * 4;
-		Render2D.push(a);
+		float said = (now - phraseAt) / 1800f;
+		if (!phrases.on() || phrase.isEmpty() || said >= 1) return;
+		float fade = Math.min(1, Math.min(said * 8, (1 - said) * 4)), w = Font2D.BOLD.width(phrase, 7.5f) + 14, by = y - half - 14 - said * 4;
+		Render2D.push(fade * a);
 		Render2D.roundRect(g, x - w / 2, by - 7, w, 14, 7, Theme.WIDGET);
 		Render2D.border(g, x - w / 2, by - 7, w, 14, 7, Theme.ACCENT);
 		Font2D.BOLD.drawCentered(g, phrase, x, by, 7.5f, Theme.TEXT);

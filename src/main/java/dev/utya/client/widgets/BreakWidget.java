@@ -9,6 +9,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
+import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +37,7 @@ public class BreakWidget extends Widget {
 
 	@Override
 	protected boolean visible() {
-		if (mc.player == null || mc.level == null || mc.gameMode == null || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return false;
+		if (mc.player == null || mc.level == null || mc.gameMode == null || Target.fresh() || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return false;
 		BlockState state = mc.level.getBlockState(hit.getBlockPos());
 		MultiPlayerGameModeAccessor mode = (MultiPlayerGameModeAccessor) mc.gameMode;
 		mining = mc.gameMode.isDestroying() && mode.getDestroyBlockPos().equals(hit.getBlockPos());

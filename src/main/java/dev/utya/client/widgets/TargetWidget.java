@@ -43,7 +43,7 @@ public class TargetWidget extends Widget {
 	private ItemStack @Nullable [] sample;
 
 	public TargetWidget() {
-		super("Цель", "Игрок, с которым ты недавно дрался: голова, ник, здоровье, предмет в руке, броня, пинг", Icons.FACE, 0.5, 0.66);
+		super("Цель", "Игрок, с которым ты недавно дрался: голова, ник, здоровье, предмет в руке, броня, пинг", Icons.FACE, 0.92, 0.66);
 		enabled = true;
 	}
 

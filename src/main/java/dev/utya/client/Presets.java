@@ -13,7 +13,7 @@ public final class Presets {
 		new Preset("Максимум FPS", "Без частиц, аур, следов, плаща и анимаций меню", Icons.ZAP, () -> set(false, AURA, TRAILS, JUMP, HIT_PARTICLES, AMBIENT, UI_ANIM, CAPE, TARGET_ESP, KILL_EFFECT, STEP_ARROWS, WINTER, FALLING_LEAVES, RAIN_RIPPLES)),
 		new Preset("Красота", "Аура, следы, круги, частицы, цвет удара и плащ", Icons.SPARKLES, () -> set(true, AURA, TRAILS, JUMP, HIT_PARTICLES, HIT_COLOR, HIT_ANIMATION, UI_ANIM, CAPE)),
 		new Preset("Турнир", "Без эффектов: прицел, хитмаркер, клавиши и броня", Icons.TROPHY, () -> {
-			set(false, AURA, TRAILS, JUMP, HIT_PARTICLES, AMBIENT, WEATHER, SKY, TIME, CAPE, TARGET_ESP, KILL_EFFECT, CHINA_HAT, STEP_ARROWS, WINTER, DAMAGE_NUMBERS, COMPANION);
+			set(false, AURA, TRAILS, JUMP, HIT_PARTICLES, AMBIENT, WEATHER, SKY, TIME, CAPE, TARGET_ESP, KILL_EFFECT, CHINA_HAT, STEP_ARROWS, WINTER, DAMAGE_NUMBERS, COMPANION, HIT_COLOR);
 			set(true, CROSSHAIR, HITMARKER, KEYS, ARMOR, TARGET, LOW_FIRE);
 		}),
 		new Preset("Уютный вечер", "Закат, светлячки и тёплое небо", Icons.MOON, () -> {

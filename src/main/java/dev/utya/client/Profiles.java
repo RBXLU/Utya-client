@@ -171,6 +171,7 @@ public final class Profiles {
 				w.size.set(o.get(m.id + "#size").getAsDouble());
 			}
 		}
+		if (TARGET.x.get() == 0.5 && TARGET.y.get() == 0.66) TARGET.x.set(0.92);
 	}
 
 	static JsonObject save() {
