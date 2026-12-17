@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.ModeSetting;
@@ -22,7 +23,7 @@ public class Ambient extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null) return;
+		if (!enabled || mc.player == null || Modules.FOCUS.hidesAmbient()) return;
 		Vec3 p = mc.player.position();
 		double r = radius.get();
 		for (int i = 0; i < density.i(); i++) {

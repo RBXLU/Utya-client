@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -23,7 +24,7 @@ public class StepArrows extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null || !mc.player.onGround()) return;
+		if (!enabled || mc.player == null || !mc.player.onGround() || Modules.FOCUS.hidesAmbient()) return;
 		double dx = mc.player.getX() - mc.player.xo, dz = mc.player.getZ() - mc.player.zo, d = Math.hypot(dx, dz);
 		if (d < 0.01 || (walked += d) < 0.8) return;
 		walked = 0;

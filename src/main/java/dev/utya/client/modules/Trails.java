@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -28,7 +29,7 @@ public class Trails extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null) {
+		if (!enabled || mc.player == null || Modules.FOCUS.hidesAmbient()) {
 			last = null;
 			return;
 		}

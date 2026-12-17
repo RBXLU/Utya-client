@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -28,7 +29,7 @@ public class Aura extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null || thirdPerson.on() && mc.options.getCameraType().isFirstPerson()) return;
+		if (!enabled || mc.player == null || thirdPerson.on() && mc.options.getCameraType().isFirstPerson() || Modules.FOCUS.hidesAmbient()) return;
 		age++;
 		Vec3 p = mc.player.position();
 		float h = mc.player.getBbHeight(), r = radius.f(), s = 0.14f * size.f();

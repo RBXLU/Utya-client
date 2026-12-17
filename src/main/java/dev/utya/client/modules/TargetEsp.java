@@ -1,6 +1,7 @@
 package dev.utya.client.modules;
 
 import dev.utya.client.UtyaClient;
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -36,7 +37,7 @@ public class TargetEsp extends Module {
 
 	private @Nullable LivingEntity target() {
 		LivingEntity t = Target.fight();
-		return enabled && t != null && mc.player != null && Target.fresh() && !t.isDeadOrDying() && !t.isInvisibleTo(mc.player) ? t : null;
+		return enabled && !Modules.FOCUS.hidesCombat() && t != null && mc.player != null && Target.fresh() && !t.isDeadOrDying() && !t.isInvisibleTo(mc.player) ? t : null;
 	}
 
 	private int rgb(LivingEntity t, float offset) {

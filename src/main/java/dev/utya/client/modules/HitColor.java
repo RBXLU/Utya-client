@@ -3,6 +3,7 @@ package dev.utya.client.modules;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.GpuTexture;
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -27,7 +28,7 @@ public class HitColor extends Module {
 
 	@Override
 	public void tick() {
-		int c = enabled ? ARGB.color(Math.round((1 - strength.f()) * 255), rainbow.on() ? Fx.rainbow(0) : color.rgb()) : VANILLA;
+		int c = enabled && !Modules.FOCUS.hidesCombat() ? ARGB.color(Math.round((1 - strength.f()) * 255), rainbow.on() ? Fx.rainbow(0) : color.rgb()) : VANILLA;
 		if (overlay == null || c == applied) return;
 		applied = c;
 		try (NativeImage image = new NativeImage(16, 16, false)) {

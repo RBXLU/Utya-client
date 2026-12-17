@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -46,7 +47,7 @@ public class DamageNumbers extends Module {
 			float hp = l.getHealth();
 			Float was = health.get(l.getId());
 			now.put(l.getId(), hp);
-			if (was != null && Math.abs(hp - was) > 0.05f && (hp < was || heal.on()) && mc.player.hasLineOfSight(l))
+			if (was != null && !Modules.FOCUS.hidesCombat() && Math.abs(hp - was) > 0.05f && (hp < was || heal.on()) && mc.player.hasLineOfSight(l))
 				pops.add(new Pop(l.position().add(random.nextGaussian() * 0.25, l.getBbHeight() + 0.2, random.nextGaussian() * 0.25), hp - was, System.currentTimeMillis()));
 		}
 		health = now;

@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -27,7 +28,7 @@ public class JumpCircles extends Module {
 	public void tick() {
 		if (mc.player == null) return;
 		boolean now = mc.player.onGround();
-		if (enabled && now != ground && (now ? landing.on() : mc.player.getDeltaMovement().y > 0)) spawn(mc.player.getX(), now ? mc.player.getY() : floor, mc.player.getZ());
+		if (enabled && !Modules.FOCUS.hidesAmbient() && now != ground && (now ? landing.on() : mc.player.getDeltaMovement().y > 0)) spawn(mc.player.getX(), now ? mc.player.getY() : floor, mc.player.getZ());
 		if (now) floor = mc.player.getY();
 		ground = now;
 	}

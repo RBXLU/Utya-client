@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -29,7 +30,7 @@ public class HitParticles extends Module {
 	}
 
 	public void onHit(Entity target) {
-		if (!enabled) return;
+		if (!enabled || Modules.FOCUS.hidesCombat()) return;
 		double x = target.getX(), y = target.getY() + target.getBbHeight() * 0.55, z = target.getZ();
 		if (type.is("Пузыри")) {
 			for (int i = 0; i < amount.i() * 2 / 3; i++)
@@ -49,7 +50,7 @@ public class HitParticles extends Module {
 	}
 
 	public boolean hides(ParticleType<?> type) {
-		return enabled && hideVanilla.on() && VANILLA.contains(type);
+		return enabled && hideVanilla.on() && !Modules.FOCUS.hidesCombat() && VANILLA.contains(type);
 	}
 
 	private int color(float t) {

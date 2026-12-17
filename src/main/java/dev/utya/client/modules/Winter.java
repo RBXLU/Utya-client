@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -28,7 +29,7 @@ public class Winter extends Module {
 		float now = enabled ? frost.f() : 0;
 		if (now != applied && mc.level != null) mc.levelExtractor.allChanged();
 		applied = now;
-		if (!enabled || !snowfall.on() || mc.player == null) return;
+		if (!enabled || !snowfall.on() || mc.player == null || Modules.FOCUS.hidesAmbient()) return;
 		Vec3 p = mc.player.position();
 		for (int i = 0; i < 6; i++) Ambient.snow(p.x + (random.nextDouble() * 2 - 1) * 14, p.y + random.nextDouble() * 10 - 2, p.z + (random.nextDouble() * 2 - 1) * 14, 0.8f + random.nextFloat() * 0.5f);
 	}
