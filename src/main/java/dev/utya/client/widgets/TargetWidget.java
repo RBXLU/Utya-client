@@ -9,8 +9,6 @@ import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -24,7 +22,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.ReadOnlyScoreInfo;
@@ -34,13 +31,13 @@ import org.jspecify.annotations.Nullable;
 
 public class TargetWidget extends Widget {
 	private static final EquipmentSlot[] SLOTS = {EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND, EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+	private static final String[] SAMPLE = {"diamond_sword", "iron_helmet", "iron_chestplate", "chainmail_leggings", "iron_boots"};
 	private static final float W = 168, H = 50, HEAD = 36, PAD = 7, TX = PAD + HEAD + 8;
 	private final BoolSetting items = add(new BoolSetting("Предмет в руке и броня", true));
 	private final BoolSetting info = add(new BoolSetting("Дистанция и пинг", true));
 	private final BoolSetting colored = add(new BoolSetting("Цвет полосы по здоровью", true));
 	private final Anim hp = new Anim(1), ghost = new Anim(1);
 	private @Nullable Avatar last;
-	private ItemStack @Nullable [] sample;
 
 	public TargetWidget() {
 		super("Цель", "Игрок, с которым ты недавно дрался: голова, ник, здоровье, предмет в руке, броня, пинг", Icons.FACE, 0.92, 0.66);
@@ -92,7 +89,14 @@ public class TargetWidget extends Widget {
 		float row = PAD + 23;
 		if (items.on()) {
 			float x = TX - 1;
-			for (ItemStack stack : equipment(p)) {
+			if (p == null) {
+				for (String icon : SAMPLE) {
+					previewIcon(g, "item/" + icon, x, row, 12);
+					x += 13;
+				}
+			} else for (EquipmentSlot slot : SLOTS) {
+				ItemStack stack = p.getItemBySlot(slot);
+				if (stack.isEmpty()) continue;
 				g.pose().pushMatrix();
 				g.pose().translate(x, row);
 				g.pose().scale(0.75f, 0.75f);
@@ -110,20 +114,6 @@ public class TargetWidget extends Widget {
 
 	private int bar(float frac) {
 		return colored.on() ? 0xFF000000 | Mth.hsvToRgb(frac / 3, 0.6f, 1) : Theme.ACCENT;
-	}
-
-	private List<ItemStack> equipment(@Nullable Avatar p) {
-		List<ItemStack> list = new ArrayList<>();
-		for (int i = 0; i < SLOTS.length; i++) {
-			ItemStack stack = p == null ? sample(i) : p.getItemBySlot(SLOTS[i]);
-			if (!stack.isEmpty()) list.add(stack);
-		}
-		return list;
-	}
-
-	private ItemStack sample(int i) {
-		if (sample == null) sample = new ItemStack[] {new ItemStack(Items.DIAMOND_SWORD), ItemStack.EMPTY, new ItemStack(Items.IRON_HELMET), new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.CHAINMAIL_LEGGINGS), new ItemStack(Items.IRON_BOOTS)};
-		return sample[i];
 	}
 
 	private PlayerSkin skin(@Nullable Avatar p) {

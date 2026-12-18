@@ -15,17 +15,22 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 public class CooldownsWidget extends Widget {
 	private static final float ROW = 20, PAD = 5, TEXT = 7.5f;
 	private final Anim width = new Anim(80), height = new Anim(0);
 	private List<Row> rows = List.of();
 
-	private record Row(ItemStack stack, float left, float part) {
+	private static final List<Row> SAMPLE = List.of(new Row(ItemStack.EMPTY, "ender_pearl", 0.6f, 0.6f), new Row(ItemStack.EMPTY, "wind_charge", 0.2f, 0.4f));
+
+	private record Row(ItemStack stack, String icon, float left, float part) {
+		String name() {
+			return icon.isEmpty() ? stack.getHoverName().getString() : Component.translatable("item.minecraft." + icon).getString();
+		}
 	}
 
 	public CooldownsWidget() {
@@ -40,9 +45,9 @@ public class CooldownsWidget extends Widget {
 	@Override
 	protected float w(boolean preview) {
 		rows = rows();
-		if (rows.isEmpty() && preview) rows = List.of(new Row(new ItemStack(Items.ENDER_PEARL), 0.6f, 0.6f), new Row(new ItemStack(Items.WIND_CHARGE), 0.2f, 0.4f));
+		if (rows.isEmpty() && preview) rows = SAMPLE;
 		float target = 0;
-		for (Row r : rows) target = Math.max(target, Font2D.MEDIUM.width(r.stack.getHoverName().getString(), TEXT) + Font2D.BOLD.width(time(r), TEXT));
+		for (Row r : rows) target = Math.max(target, Font2D.MEDIUM.width(r.name(), TEXT) + Font2D.BOLD.width(time(r), TEXT));
 		return width.update(target + 34 + PAD * 2, 0.25f);
 	}
 
@@ -58,8 +63,9 @@ public class CooldownsWidget extends Widget {
 		float y = PAD - 1;
 		for (Row r : rows) {
 			float tx = PAD + 21, cy = y + ROW / 2, bw = w - tx - PAD - 2;
-			g.item(r.stack, (int) PAD, (int) cy - 8);
-			Font2D.MEDIUM.draw(g, r.stack.getHoverName().getString(), tx, cy - 2, TEXT, Theme.TEXT);
+			if (r.icon.isEmpty()) g.item(r.stack, (int) PAD, (int) cy - 8);
+			else previewIcon(g, "item/" + r.icon, PAD, cy - 8, 16);
+			Font2D.MEDIUM.draw(g, r.name(), tx, cy - 2, TEXT, Theme.TEXT);
 			Font2D.BOLD.drawRight(g, time(r), w - PAD - 2, cy - 2, TEXT, Theme.ACCENT);
 			Render2D.roundRect(g, tx, cy + 4, bw, 2, 1, 0x1FFFFFFF);
 			Render2D.roundRect(g, tx, cy + 4, bw * r.part, 2, 1, Theme.ACCENT);
@@ -77,7 +83,7 @@ public class CooldownsWidget extends Widget {
 		for (Map.Entry<Identifier, Object> e : access.utya$cooldowns().entrySet()) {
 			CooldownInstanceAccessor c = (CooldownInstanceAccessor) e.getValue();
 			float left = Math.max(c.utya$end() - now, 0);
-			list.add(new Row(stack(cooldowns, e.getKey()), left / 20, left / Math.max(c.utya$end() - c.utya$start(), 1)));
+			list.add(new Row(stack(cooldowns, e.getKey()), "", left / 20, left / Math.max(c.utya$end() - c.utya$start(), 1)));
 		}
 		list.sort(Comparator.comparingDouble(Row::left));
 		return list;

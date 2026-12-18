@@ -47,7 +47,8 @@ public class BreakWidget extends Widget {
 
 	private void target(Block b, float speed, float done) {
 		if (b != block) {
-			icon = new ItemStack(block = b);
+			block = mc.level == null ? Blocks.AIR : b;
+			icon = mc.level == null ? ItemStack.EMPTY : new ItemStack(b);
 			name = b.getName().getString();
 		}
 		this.speed = speed;
@@ -76,7 +77,8 @@ public class BreakWidget extends Widget {
 	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		float cy = h / 2 - 2, b = bar.update(mining ? 1 : 0, 0.25f), p = fill.update(done, 0.5f);
-		g.item(icon, (int) PAD, (int) cy - 8);
+		if (mc.level == null) previewIcon(g, "block/obsidian", PAD, cy - 8, 16);
+		else g.item(icon, (int) PAD, (int) cy - 8);
 		int color = speed <= 0 ? Theme.BAD : speed >= 1 ? Theme.GOOD : Theme.TEXT;
 		if (title.on()) Font2D.MEDIUM.draw(g, name, PAD + 22, cy - 5, 6.5f, Theme.MUTED);
 		Font2D.BOLD.draw(g, time(), PAD + 22, title.on() ? cy + 5 : cy, 8, color);
