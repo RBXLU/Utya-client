@@ -9,6 +9,7 @@ import dev.utya.client.setting.ModeSetting;
 import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Fx;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Ribbons;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -21,38 +22,76 @@ public class Aura extends Module {
 	private final NumSetting density = add(new NumSetting("Плотность", 3, 1, 8, 1));
 	private final NumSetting size = add(new NumSetting("Размер", 1, 0.5, 2, 0.1, "x"));
 	private final BoolSetting thirdPerson = add(new BoolSetting("Только от третьего лица", true));
-	private int age;
 
 	public Aura() {
 		super("Аура", "Светящиеся частицы кружатся вокруг тебя", Category.VISUAL, Icons.ORBIT);
 	}
 
+	private boolean visible() {
+		return enabled && mc.player != null && (!thirdPerson.on() || !mc.options.getCameraType().isFirstPerson()) && !Modules.FOCUS.hidesAmbient();
+	}
+
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null || thirdPerson.on() && mc.options.getCameraType().isFirstPerson() || Modules.FOCUS.hidesAmbient()) return;
-		age++;
-		Vec3 p = mc.player.position();
-		float h = mc.player.getBbHeight(), r = radius.f(), s = 0.14f * size.f();
+		if (!visible() || mc.isPaused()) return;
+		Fx.Shape style = Fx.shape(particle.get());
+		boolean glow = style == Fx.Shape.GLOW;
+		int age = mc.player.tickCount;
+		if (glow && age % 2 != 0) return;
+		float phase = (age % 240) / 40f;
 		for (int i = 0; i < density.i(); i++) {
-			float t = (float) i / density.i(), angle = age * 0.22f + t * Mth.TWO_PI, rr = r, y;
-			switch (shape.get()) {
-				case "Спираль" -> y = (age * 0.04f + t) % 1 * h;
-				case "Двойная спираль" -> {
-					angle = age * 0.3f + (i % 2) * Mth.PI;
-					y = (age * 0.03f + t * 0.5f) % 1 * h;
-				}
-				case "Нимб" -> {
-					y = h + 0.25f;
-					rr = r * 0.45f;
-				}
-				case "Сфера" -> {
-					float lat = Mth.sin(age * 0.11f + t * 7);
-					y = h / 2 + lat * r;
-					rr = r * Mth.sqrt(1 - lat * lat);
-				}
-				default -> y = h * 0.45f + Mth.sin(age * 0.1f) * 0.15f;
-			}
-			Fx.spawn(Fx.shape(particle.get()), p.x + Mth.cos(angle) * rr, p.y + y, p.z + Mth.sin(angle) * rr, rainbow.on() ? Fx.rainbow(t) : color.rgb(), s, 16).velocity(0, 0.012, 0).spin(0.08f).twinkle(0.3f);
+			float t = (float) i / density.i();
+			Vec3 p = position(mc.player.position(), phase, t, helix() ? (phase * 0.5f + t) % 1 : 0);
+			float s = size.f() * (glow ? 0.08f : 0.14f);
+			Fx.spawn(glow && (age / 2 + i) % 5 == 0 ? Fx.Shape.SPARKLE : style, p.x, p.y, p.z, rainbow.on() ? Fx.rainbow(t) : color.rgb(), s, glow ? 10 : 16)
+				.ambient().velocity(0, 0.012, 0).spin(0.08f).twinkle(0.3f);
 		}
+	}
+
+	public void extract(Ribbons frame, float partial) {
+		if (!visible() || !particle.is("Свечение")) return;
+		Vec3 center = mc.player.getPosition(partial);
+		float phase = (mc.player.tickCount % 240 + partial) / 40f;
+		boolean helix = helix();
+		int count = helix ? (shape.is("Спираль") ? 1 : 2) : density.i();
+		int segments = helix ? 56 : Math.max(10, 56 / count);
+		for (int i = 0; i < count; i++) {
+			frame.begin();
+			float offset = (float) i / count;
+			for (int j = 0; j <= segments; j++) {
+				float t = (float) j / segments;
+				float a = helix ? Mth.sin(t * Mth.PI) : Math.min(1, t * 12) * (1 - t * t);
+				int rgb = rainbow.on() ? Fx.rainbow(1 + offset - t * 0.28f) : color.rgb();
+				frame.point(position(center, phase, offset, t), size.f() * (0.035f + 0.06f * a), rgb, Math.max(0, a));
+			}
+		}
+	}
+
+	private boolean helix() {
+		return shape.is("Спираль") || shape.is("Двойная спираль");
+	}
+
+	private Vec3 position(Vec3 center, float phase, float offset, float t) {
+		float h = mc.player.getBbHeight(), r = radius.f();
+		float angle = (phase + offset - t * 0.88f / density.i()) * Mth.TWO_PI;
+		float y;
+		switch (shape.get()) {
+			case "Спираль", "Двойная спираль" -> {
+				float strand = shape.is("Двойная спираль") && offset >= 0.5f ? 0.5f : 0;
+				angle = (phase + strand - t * 1.3f) * Mth.TWO_PI;
+				y = h * (0.05f + t);
+			}
+			case "Нимб" -> {
+				y = h + 0.24f + Mth.sin(phase * Mth.PI) * 0.04f;
+				r *= 0.48f;
+			}
+			case "Сфера" -> {
+				float tilt = offset * Mth.TWO_PI + phase * Mth.PI;
+				float z = Mth.sin(angle) * r;
+				return center.add(Mth.cos(angle) * r, h / 2 + z * Mth.sin(tilt), z * Mth.cos(tilt));
+			}
+			default -> y = h * 0.46f + 0.2f * Mth.sin(angle + phase * Mth.PI);
+		}
+		return center.add(Mth.cos(angle) * r, y, Mth.sin(angle) * r);
 	}
 }

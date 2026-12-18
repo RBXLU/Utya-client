@@ -1,5 +1,6 @@
 package dev.utya.client.util;
 
+import dev.utya.client.Modules;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -44,7 +45,7 @@ public final class Fx {
 
 	public static class P extends SingleQuadParticle {
 		private final float size, phase;
-		private boolean grow, flat, lit;
+		private boolean grow, flat, lit, ambient;
 		private float spin, sway, twinkle;
 
 		P(ClientLevel level, double x, double y, double z, Shape shape, float size, int life) {
@@ -92,6 +93,11 @@ public final class Fx {
 			return this;
 		}
 
+		public P ambient() {
+			ambient = true;
+			return this;
+		}
+
 		public P lit() {
 			lit = true;
 			return this;
@@ -125,6 +131,7 @@ public final class Fx {
 
 		@Override
 		public void extract(QuadParticleRenderState state, Camera camera, float a) {
+			if (ambient && Modules.FOCUS.hidesAmbient()) return;
 			float t = Math.clamp((age + a) / lifetime, 0, 1);
 			alpha = Math.min(1, t / 0.12f) * Math.min(1, (1 - t) / (grow ? 0.8f : 0.45f)) * (1 - twinkle + twinkle * (0.5f + 0.5f * Mth.sin((age + a) * 0.4f + phase)));
 			quadSize = grow ? size * (0.25f + 1.75f * (1 - (1 - t) * (1 - t))) : size * (t < 0.12f ? 0.4f + t * 5 : 1 - (t - 0.12f) * 0.6f);
