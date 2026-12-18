@@ -97,7 +97,7 @@ public abstract class UiScreen extends Screen {
 	protected void primary(GuiGraphicsExtractor g, float x, float y, float w, float h, char icon, String text, Runnable action) {
 		float t = hover(text, x, y, w, h), r = Math.min(8, h / 2);
 		Render2D.shadow(g, x, y + 2, w, h, 8, Render2D.alpha(Theme.ACCENT, 0.18f + 0.14f * t));
-		Render2D.roundRect(g, x, y, w, h, r, Theme.highlight(t));
+		Render2D.roundRect(g, x, y, w, h, r, ARGB.srgbLerp(t, Theme.ACCENT, 0xFFFFD66B));
 		float tw = Font2D.BOLD.width(text, 8) + 15;
 		Font2D.ICON.icon(g, icon, x + (w - tw) / 2 + 4, y + h / 2, 8.5f, 0, Theme.ON_ACCENT);
 		Font2D.BOLD.draw(g, text, x + (w - tw) / 2 + 15, y + h / 2, 8, Theme.ON_ACCENT);

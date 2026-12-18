@@ -24,6 +24,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.ReadOnlyScoreInfo;
@@ -39,10 +40,10 @@ public class TargetWidget extends Widget {
 	private final BoolSetting colored = add(new BoolSetting("Цвет полосы по здоровью", true));
 	private final Anim hp = new Anim(1), ghost = new Anim(1);
 	private @Nullable Avatar last;
-	private static final String[] SAMPLE = {"diamond_sword", "iron_helmet", "iron_chestplate", "chainmail_leggings", "iron_boots"};
+	private ItemStack @Nullable [] sample;
 
 	public TargetWidget() {
-		super("Цель", "Игрок, с которым ты недавно дрался: голова, ник, здоровье, предмет в руке, броня, пинг", Icons.FACE, 0.7, 0.74);
+		super("Цель", "Игрок, с которым ты недавно дрался: голова, ник, здоровье, предмет в руке, броня, пинг", Icons.FACE, 0.92, 0.66);
 		enabled = true;
 	}
 
@@ -89,40 +90,40 @@ public class TargetWidget extends Widget {
 		Render2D.roundRect(g, TX, by, bw * trail, 4, 2, 0x66FFFFFF);
 		Render2D.roundRect(g, TX, by, bw * frac, 4, 2, color);
 		float row = PAD + 23;
-		float space = bw;
+		if (items.on()) {
+			float x = TX - 1;
+			for (ItemStack stack : equipment(p)) {
+				g.pose().pushMatrix();
+				g.pose().translate(x, row);
+				g.pose().scale(0.75f, 0.75f);
+				g.item(stack, 0, 0);
+				g.pose().popMatrix();
+				x += 13;
+			}
+		}
 		if (info.on()) {
 			PlayerInfo net = p == null || mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(p.getUUID());
 			String text = String.format(Locale.ROOT, Lang.tr("%.1f м"), p == null ? 3.4f : Target.distance()) + (net == null && p != null ? "" : " · " + Lang.tr("%d мс").formatted(net == null ? 42 : net.getLatency()));
 			Font2D.MEDIUM.drawRight(g, text, w - PAD, row + 6, 6.5f, Theme.MUTED);
-			space -= Font2D.MEDIUM.width(text, 6.5f) + 3;
-		}
-		if (items.on()) equipment(g, p, row, space);
-	}
-
-	private void equipment(GuiGraphicsExtractor g, @Nullable Avatar p, float y, float space) {
-		List<ItemStack> items = new ArrayList<>();
-		if (p != null) for (EquipmentSlot slot : SLOTS) {
-			ItemStack stack = p.getItemBySlot(slot);
-			if (!stack.isEmpty()) items.add(stack);
-		}
-		int count = p == null ? SAMPLE.length : items.size();
-		if (count == 0 || space <= count) return;
-		float step = Math.min(13, space / count), size = step - 1;
-		for (int i = 0; i < count; i++) {
-			float x = TX + step * i, top = y + 6 - size / 2;
-			if (p == null) previewIcon(g, "item/" + SAMPLE[i], x, top, size);
-			else {
-				g.pose().pushMatrix();
-				g.pose().translate(x, top);
-				g.pose().scale(size / 16, size / 16);
-				g.item(items.get(i), 0, 0);
-				g.pose().popMatrix();
-			}
 		}
 	}
 
 	private int bar(float frac) {
 		return colored.on() ? 0xFF000000 | Mth.hsvToRgb(frac / 3, 0.6f, 1) : Theme.ACCENT;
+	}
+
+	private List<ItemStack> equipment(@Nullable Avatar p) {
+		List<ItemStack> list = new ArrayList<>();
+		for (int i = 0; i < SLOTS.length; i++) {
+			ItemStack stack = p == null ? sample(i) : p.getItemBySlot(SLOTS[i]);
+			if (!stack.isEmpty()) list.add(stack);
+		}
+		return list;
+	}
+
+	private ItemStack sample(int i) {
+		if (sample == null) sample = new ItemStack[] {new ItemStack(Items.DIAMOND_SWORD), ItemStack.EMPTY, new ItemStack(Items.IRON_HELMET), new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(Items.CHAINMAIL_LEGGINGS), new ItemStack(Items.IRON_BOOTS)};
+		return sample[i];
 	}
 
 	private PlayerSkin skin(@Nullable Avatar p) {

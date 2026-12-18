@@ -5,7 +5,6 @@ import dev.utya.client.util.Anim;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.resources.Identifier;
 
 public abstract class Widget extends Module {
 	public final NumSetting x, y;
@@ -61,10 +60,6 @@ public abstract class Widget extends Module {
 	public void moveTo(float left, float top, int screenW, int screenH) {
 		x.set((double) (screenW > width ? Math.clamp(left / (screenW - width), 0, 1) : 0));
 		y.set((double) (screenH > height ? Math.clamp(top / (screenH - height), 0, 1) : 0));
-	}
-
-	protected static void previewIcon(GuiGraphicsExtractor g, String path, float x, float y, float size) {
-		Render2D.image(g, Identifier.withDefaultNamespace("textures/" + path + ".png"), x, y, size, size, 0, 0, 16, 16, 16, 16, 0xFFFFFFFF);
 	}
 
 	protected static void panel(GuiGraphicsExtractor g, float w, float h) {

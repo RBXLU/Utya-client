@@ -127,7 +127,7 @@ public class UtyaTitleScreen extends UiScreen {
 		float a = appear(index), t = enabled ? hover(text, x, y, COLUMN, ITEM) : 0;
 		x -= (1 - a) * 16;
 		Render2D.push(a);
-		int bg = primary ? Theme.highlight(t) : ARGB.srgbLerp(t, Render2D.alpha(Theme.CARD, 0.72f), Theme.ELEVATED);
+		int bg = primary ? ARGB.srgbLerp(t, Theme.ACCENT, 0xFFFFD66B) : ARGB.srgbLerp(t, Render2D.alpha(Theme.CARD, 0.72f), Theme.ELEVATED);
 		int fg = primary ? Theme.ON_ACCENT : enabled ? Theme.TEXT : Theme.DIM;
 		if (primary) Render2D.shadow(g, x, y + 2, COLUMN, ITEM, 8, Render2D.alpha(Theme.ACCENT, 0.2f + 0.15f * t));
 		Render2D.roundRect(g, x, y, COLUMN, ITEM, 8, bg);

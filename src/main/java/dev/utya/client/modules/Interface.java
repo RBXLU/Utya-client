@@ -35,16 +35,13 @@ public class Interface extends Module {
 	}
 
 	public void hotbar(GuiGraphicsExtractor g, int x, int y) {
-		Render2D.shadow(g, x, y, 182, 22, 5, 0x55000000);
 		Render2D.roundRect(g, x, y, 182, 22, 6, Theme.WIDGET);
 		Render2D.border(g, x, y, 182, 22, 6, Theme.BORDER);
 		for (int i = 0; i < 9; i++) Render2D.roundRect(g, x + 3 + i * 20, y + 3, 16, 16, 4, 0x0DFFFFFF);
 	}
 
 	public void selection(GuiGraphicsExtractor g, float x, int y) {
-		Render2D.shadow(g, x + 4, y + 4, 16, 16, 6, Render2D.alpha(Theme.ACCENT, 0.22f));
-		Render2D.roundRect(g, x + 2, y + 2, 20, 20, 5, Render2D.alpha(Theme.ACCENT, 0.15f));
-		Render2D.roundRect(g, x + 7, y + 20.5f, 10, 1.5f, 0.75f, Theme.ACCENT);
+		Render2D.roundRect(g, x + 2, y + 2, 20, 20, 5, Render2D.alpha(Theme.ACCENT, 0.18f));
 		Render2D.border(g, x + 2, y + 2, 20, 20, 5, Theme.ACCENT);
 	}
 

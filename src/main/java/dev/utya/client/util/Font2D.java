@@ -11,8 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.providers.FreeTypeUtil;
@@ -80,32 +78,10 @@ public enum Font2D {
 		if (ARGB.alpha(c) == 0) return;
 		float k = Render2D.enter(g);
 		Atlas atlas = atlas(size * k);
-		float x = Render2D.px(cx), y = Render2D.py(cy);
-		g.pose().translate(angle == 0 ? Math.round(x) : x, angle == 0 ? Math.round(y) : y);
+		g.pose().translate(Render2D.px(cx), Render2D.py(cy));
 		g.pose().rotate(angle);
 		atlas.get(icon).blit(g, atlas, -atlas.px / 2, atlas.px / 2, c);
 		Render2D.exit(g);
-	}
-
-	public List<String> wrap(String text, float size, float max) {
-		text = Lang.tr(text);
-		List<String> lines = new ArrayList<>();
-		for (int start = 0; start < text.length();) {
-			float width = 0;
-			int end = start, space = -1;
-			while (end < text.length()) {
-				int cp = text.codePointAt(end);
-				if (cp == ' ') space = end;
-				width += advance(cp) * size;
-				if (width > max && end > start) break;
-				end += Character.charCount(cp);
-			}
-			if (end < text.length() && space > start) end = space;
-			lines.add(text.substring(start, end));
-			start = end;
-			while (start < text.length() && text.charAt(start) == ' ') start++;
-		}
-		return lines;
 	}
 
 	public String ellipsis(String text, float size, float max) {
