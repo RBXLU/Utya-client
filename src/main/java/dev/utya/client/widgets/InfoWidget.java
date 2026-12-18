@@ -48,15 +48,15 @@ public class InfoWidget extends Widget {
 		BlockPos pos = mc.player == null ? BlockPos.ZERO : mc.player.blockPosition();
 		int alive = Modules.ISLANDS.alive();
 		List<Row> list = new ArrayList<>();
-		list.add(new Row("FPS", String.valueOf(mc.getFps()), fps.on()));
-		list.add(new Row("Пинг", Lang.tr("%d мс").formatted(info == null ? 0 : info.getLatency()), ping.on() && (info != null || preview)));
-		list.add(new Row("CPS", Clicks.cps(true) + " · " + Clicks.cps(false), cps.on()));
-		list.add(new Row("XYZ", pos.getX() + " " + pos.getY() + " " + pos.getZ(), coords.on()));
-		list.add(new Row("Сторона", facing(), facing.on()));
-		list.add(new Row("Биом", mc.level == null ? "Равнины" : mc.level.getBiome(pos).unwrapKey().map(k -> Component.translatable(k.identifier().toLanguageKey("biome")).getString()).orElse("?"), biome.on()));
-		list.add(new Row("Скорость", String.format(Lang.tr("%.1f м/с"), mc.player == null ? 0 : Math.hypot(mc.player.getX() - mc.player.xo, mc.player.getZ() - mc.player.zo) * 20), speed.on()));
-		list.add(new Row("Время", LocalTime.now().format(CLOCK), clock.on()));
-		list.add(new Row("Кровати", String.valueOf(preview && alive == 0 ? 3 : alive), beds.on() && (alive > 0 || preview)));
+		list.add(new Row(Icons.GAUGE, "FPS", String.valueOf(mc.getFps()), fps.on()));
+		list.add(new Row(Icons.WIFI, "Пинг", Lang.tr("%d мс").formatted(info == null ? 0 : info.getLatency()), ping.on() && (info != null || preview)));
+		list.add(new Row(Icons.MOUSE, "CPS", Clicks.cps(true) + " · " + Clicks.cps(false), cps.on()));
+		list.add(new Row(Icons.PIN, "XYZ", pos.getX() + " " + pos.getY() + " " + pos.getZ(), coords.on()));
+		list.add(new Row(Icons.COMPASS, "Сторона", facing(), facing.on()));
+		list.add(new Row(Icons.LEAF, "Биом", mc.level == null ? "Равнины" : mc.level.getBiome(pos).unwrapKey().map(k -> Component.translatable(k.identifier().toLanguageKey("biome")).getString()).orElse("?"), biome.on()));
+		list.add(new Row(Icons.ZAP, "Скорость", String.format(Lang.tr("%.1f м/с"), mc.player == null ? 0 : Math.hypot(mc.player.getX() - mc.player.xo, mc.player.getZ() - mc.player.zo) * 20), speed.on()));
+		list.add(new Row(Icons.CLOCK, "Время", LocalTime.now().format(CLOCK), clock.on()));
+		list.add(new Row(Icons.BED, "Кровати", String.valueOf(preview && alive == 0 ? 3 : alive), beds.on() && (alive > 0 || preview)));
 		return list;
 	}
 
@@ -64,7 +64,7 @@ public class InfoWidget extends Widget {
 	protected float w(boolean preview) {
 		rows = collect(preview);
 		float target = 0;
-		for (Row r : rows) if (r.on) target = Math.max(target, Font2D.MEDIUM.width(r.label, TEXT) + Font2D.BOLD.width(r.value, TEXT) + 18);
+		for (Row r : rows) if (r.on) target = Math.max(target, Font2D.MEDIUM.width(r.label, TEXT) + Font2D.BOLD.width(r.value, TEXT) + 25);
 		return width.update(Math.max(target, 56) + PAD * 2, 0.2f);
 	}
 
@@ -84,7 +84,8 @@ public class InfoWidget extends Widget {
 			float a = presence.get(r.label).get();
 			if (a < 0.01f) continue;
 			Render2D.push(a);
-			Font2D.MEDIUM.draw(g, r.label, PAD + 2, y + ROW / 2, TEXT, Theme.MUTED);
+			Font2D.ICON.icon(g, r.icon, PAD + 5, y + ROW / 2, 8, 0, Theme.ACCENT);
+			Font2D.MEDIUM.draw(g, r.label, PAD + 14, y + ROW / 2, TEXT, Theme.MUTED);
 			Font2D.BOLD.drawRight(g, r.value, w - PAD - 2, y + ROW / 2, TEXT, Theme.TEXT);
 			Render2D.pop();
 			y += ROW * a;
@@ -101,6 +102,6 @@ public class InfoWidget extends Widget {
 		};
 	}
 
-	private record Row(String label, String value, boolean on) {
+	private record Row(char icon, String label, String value, boolean on) {
 	}
 }
