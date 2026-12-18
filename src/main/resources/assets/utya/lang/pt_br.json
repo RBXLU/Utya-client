@@ -2,5 +2,7 @@
 	"key.category.utya.main": "Utya Client",
 	"key.utya.menu": "Abrir menu",
 	"key.utya.zoom": "Zoom (segurar)",
-	"key.utya.mark": "Colocar marcador"
+	"key.utya.mark": "Colocar marcador",
+	"key.utya.freelook": "Visão livre (segurar)",
+	"key.utya.lock": "Travar slot"
 }

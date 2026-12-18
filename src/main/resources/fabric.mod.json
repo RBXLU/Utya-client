@@ -3,7 +3,7 @@
 	"id": "utya",
 	"version": "${version}",
 	"name": "Utya Client",
-	"description": "Visual client for Bed Wars and everyday play",
+	"description": "Visuals and utilities for Bed Wars and everyday play",
 	"authors": ["Utya Client"],
 	"license": "MIT",
 	"icon": "assets/utya/icon.png",

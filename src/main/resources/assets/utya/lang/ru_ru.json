@@ -2,5 +2,7 @@
 	"key.category.utya.main": "Utya Client",
 	"key.utya.menu": "Открыть меню",
 	"key.utya.zoom": "Зум (удерживать)",
-	"key.utya.mark": "Поставить метку"
+	"key.utya.mark": "Поставить метку",
+	"key.utya.freelook": "Свободный обзор (удерживать)",
+	"key.utya.lock": "Заблокировать слот"
 }

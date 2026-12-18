@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -26,6 +28,13 @@ abstract class CameraMixin {
 	@ModifyArg(method = "createCullFrustum", at = @At(value = "INVOKE", target = "Lorg/joml/Matrix4f;perspective(FFFFZ)Lorg/joml/Matrix4f;"), index = 1)
 	private float utya$cullAspect(float aspect) {
 		return Math.max(aspect, Modules.ASPECT.apply(aspect, 1));
+	}
+
+	@ModifyArgs(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setRotation(FF)V", ordinal = 1))
+	private void utya$freeLook(Args args) {
+		if (!Modules.FREE_LOOK.active()) return;
+		args.set(0, Modules.FREE_LOOK.yaw);
+		args.set(1, Modules.FREE_LOOK.pitch);
 	}
 
 	@Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)

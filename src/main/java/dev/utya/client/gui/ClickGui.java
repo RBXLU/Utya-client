@@ -41,7 +41,8 @@ import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 public class ClickGui extends Screen {
-	private static final float W = 500, H = 326, SIDE = 134, ROW = 40, TAB = 22, PAD = 16, CHIP = 13;
+	private static final float W = 640, H = 370, SIDE = 150, ROW = 40, TAB = 20, PAD = 16, CHIP = 13, CAP = 16, GAP = 8;
+	private static final String[] GROUPS = {"ИГРА", "ГРАФИКА", "ДРУГОЕ"};
 	private static final Map<Object, Anim> ANIMS = new HashMap<>();
 	private static final Set<Module> EXPANDED = new HashSet<>();
 	private static @Nullable Category selected;
@@ -125,19 +126,28 @@ public class ClickGui extends Screen {
 		Utya.COOL.draw(g, x + 12, y + 10, 30, 1);
 		Font2D.BOLD.draw(g, "Utya", x + 47, y + 21, 10, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, "Visual client", x + 47, y + 32, 7, Theme.DIM);
-		Font2D.BOLD.draw(g, "КАТЕГОРИИ", x + 16, y + 59, 5.5f, Theme.DIM);
-		float top = y + 67;
+		float top = y + 48;
 		int pages = Category.values().length + 1, index = !query.isEmpty() ? -1 : looks ? pages : selected == null ? 0 : selected.ordinal() + 1;
-		float target = top + Math.max(index, 0) * (TAB + 2);
+		for (int i = 0; i < GROUPS.length; i++) {
+			float cy = tabY(top, new int[] {0, Category.VISUAL.ordinal() + 1, pages}[i]) - CAP / 2 - 1, tw = Font2D.BOLD.width(GROUPS[i], 5.5f);
+			Font2D.BOLD.draw(g, GROUPS[i], x + 16, cy, 5.5f, Theme.DIM);
+			Render2D.rect(g, x + 22 + tw, cy, SIDE - 38 - tw, 0.5f, Theme.BORDER);
+		}
+		float target = tabY(top, Math.max(index, 0));
 		if (indicator.get() < 0) indicator.set(target);
 		float iy = indicator.update(target, 0.22f), ia = anim("indicator").update(index >= 0 ? 1 : 0, 0.25f);
+		Render2D.shadow(g, x + 8, iy, SIDE - 16, TAB, 6, Render2D.alpha(Theme.ACCENT, ia * 0.18f));
 		Render2D.roundRect(g, x + 8, iy, SIDE - 16, TAB, 7, Render2D.alpha(Theme.ELEVATED, ia));
-		Render2D.roundRect(g, x + 8, iy + 6, 2.5f, TAB - 12, 1.25f, Render2D.alpha(Theme.ACCENT, ia));
-		tab(g, "Все модули", Icons.LAYERS, x + 8, top, index == 0, on(null), () -> open(null, false));
-		for (Category c : Category.values()) tab(g, c.title, c.icon, x + 8, top + (c.ordinal() + 1) * (TAB + 2), index == c.ordinal() + 1, on(c), () -> open(c, false));
-		tab(g, "Оформление", Icons.BRUSH, x + 8, top + pages * (TAB + 2), index == pages, -1, () -> open(selected, true));
+		Render2D.roundRect(g, x + 8, iy + 5, 2.5f, TAB - 10, 1.25f, Render2D.alpha(Theme.ACCENT, ia));
+		tab(g, "Все модули", Icons.LAYERS, x + 8, tabY(top, 0), index == 0, on(null), () -> open(null, false));
+		for (Category c : Category.values()) tab(g, c.title, c.icon, x + 8, tabY(top, c.ordinal() + 1), index == c.ordinal() + 1, on(c), () -> open(c, false));
+		tab(g, "Оформление", Icons.BRUSH, x + 8, tabY(top, pages), index == pages, -1, () -> open(selected, true));
 		profile(g, x + 10, y + h - 82);
 		button(g, x + 10, y + h - 40, SIDE - 20, 24, Icons.MOVE, "Редактор HUD", () -> minecraft.gui.setScreen(new HudEditor(this)));
+	}
+
+	private static float tabY(float top, int i) {
+		return top + i * (TAB + 2) + CAP * (1 + (i > Category.WIDGETS.ordinal() + 1 ? 2 : i > Category.UTIL.ordinal() + 1 ? 1 : 0));
 	}
 
 	private static long on(@Nullable Category c) {
@@ -159,7 +169,7 @@ public class ClickGui extends Screen {
 		Font2D.MEDIUM.draw(g, title, x + 25, y + TAB / 2, 7.5f, ARGB.srgbLerp(Math.max(a, hv * 0.7f), Theme.MUTED, Theme.TEXT));
 		String n = String.valueOf(on);
 		float nw = Math.max(Font2D.BOLD.width(n, 6.5f) + 8, 14), nx = x + SIDE - 22 - nw;
-		if (on > 0) Render2D.roundRect(g, nx, y + 5.5f, nw, 11, 5.5f, Render2D.alpha(Theme.ACCENT, 0.14f));
+		if (on > 0) Render2D.roundRect(g, nx, y + TAB / 2 - 5.5f, nw, 11, 5.5f, Render2D.alpha(Theme.ACCENT, 0.14f));
 		if (on >= 0) Font2D.BOLD.drawCentered(g, n, nx + nw / 2, y + TAB / 2, 6.5f, on > 0 ? Theme.ACCENT : Theme.DIM);
 		areas.add(new Area(x, y, SIDE - 16, TAB, false, select, null));
 	}
@@ -228,8 +238,12 @@ public class ClickGui extends Screen {
 		boolean page = looks && query.isEmpty();
 		String title = !query.isEmpty() ? "Поиск" : page ? "Оформление" : selected == null ? "Все модули" : selected.title;
 		String sub = !query.isEmpty() ? Lang.tr("Найдено: %d").formatted(shown.size()) : page ? "Тема, плащ и готовые конфиги" : Lang.tr("%d %s · включено %d").formatted(shown.size(), Lang.plural(shown.size(), "модуль|модуля|модулей"), on);
-		Font2D.BOLD.draw(g, title, x, y + 24, 12.5f, Theme.TEXT);
-		Font2D.MEDIUM.draw(g, sub, x, y + 37, 7, Theme.DIM);
+		char icon = !query.isEmpty() ? Icons.SEARCH : page ? Icons.BRUSH : selected == null ? Icons.LAYERS : selected.icon;
+		Render2D.shadow(g, x, y + 17, 26, 26, 6, Render2D.alpha(Theme.ACCENT, 0.15f));
+		Render2D.roundRect(g, x, y + 17, 26, 26, 8, Theme.ELEVATED);
+		Font2D.ICON.icon(g, icon, x + 13, y + 30, 11, 0, Theme.ACCENT);
+		Font2D.BOLD.draw(g, title, x + 34, y + 24, 12.5f, Theme.TEXT);
+		Font2D.MEDIUM.draw(g, sub, x + 34, y + 37, 7, Theme.DIM);
 		float sw = 158, sh = 24, sx = x + w - sw, sy = y + 18, cy = sy + sh / 2;
 		float focus = anim("search").update(query.isEmpty() ? 0 : 1, 0.25f);
 		Render2D.roundRect(g, sx, sy, sw, sh, 8, Theme.FIELD);
@@ -274,13 +288,15 @@ public class ClickGui extends Screen {
 			return;
 		}
 		g.enableScissor((int) x - 4, (int) y, (int) (x + w + 4), (int) (y + h));
-		float offset = scroll.update(scrollTarget, 0.25f), cy = page ? page(g, x, y - offset, w - 8) : y - offset;
+		float offset = scroll.update(scrollTarget, 0.25f), cw = (w - 8 - GAP) / 2, cy = page ? page(g, x, y - offset, w - 8) : y - offset;
+		float[] col = {cy, cy};
 		for (int i = 0; i < (page ? 0 : shown.size()); i++) {
 			float e = Anim.since(listChanged + i * 28L, 340);
 			Render2D.push(e);
-			cy += card(g, shown.get(i), x, cy + (1 - e) * 12, w - 8) + 6;
+			col[i % 2] += card(g, shown.get(i), x + i % 2 * (cw + GAP), col[i % 2] + (1 - e) * 12, cw) + 6;
 			Render2D.pop();
 		}
+		if (!page) cy = Math.max(col[0], col[1]);
 		g.disableScissor();
 		float content = cy + offset - y - 6, max = Math.max(0, content - h);
 		scrollTarget = Math.clamp(scrollTarget, 0, max);
@@ -397,13 +413,13 @@ public class ClickGui extends Screen {
 		Font2D.ICON.icon(g, m.icon, x + 21, y + 20, 10, 0, ARGB.srgbLerp(on, Theme.MUTED, Theme.ACCENT));
 		float tx = x + 43;
 		Font2D.BOLD.draw(g, m.name, tx, y + 15, 8.5f, Theme.TEXT);
-		if (!query.isEmpty() || selected == null) {
-			String c = m.category.title;
-			float cw = Font2D.MEDIUM.width(c, 6) + 9, nx = tx + Font2D.BOLD.width(m.name, 8.5f) + 6;
+		String c = m.category.title;
+		float cw = Font2D.MEDIUM.width(c, 6) + 9, nx = tx + Font2D.BOLD.width(m.name, 8.5f) + 6;
+		if ((!query.isEmpty() || selected == null) && nx + cw < x + w - 62) {
 			Render2D.roundRect(g, nx, y + 10, cw, 10, 5, Theme.ELEVATED);
 			Font2D.MEDIUM.draw(g, c, nx + 4.5f, y + 15, 6, Theme.MUTED);
 		}
-		Font2D.MEDIUM.draw(g, Font2D.MEDIUM.ellipsis(m.description, 7, w - 120), tx, y + 27, 7, Theme.MUTED);
+		Font2D.MEDIUM.draw(g, Font2D.MEDIUM.ellipsis(m.description, 7, w - 104), tx, y + 27, 7, Theme.MUTED);
 		Font2D.ICON.icon(g, Icons.CHEVRON, x + w - 54, y + ROW / 2, 9, ex * Mth.HALF_PI, ARGB.srgbLerp(Math.max(hv, ex), Theme.DIM, Theme.MUTED));
 		toggle(g, x + w - 38, y + 13.5f, 26, 13, on);
 		areas.add(new Area(x + w - 44, y, 44, ROW, true, m::toggle, m::toggle));
@@ -531,6 +547,7 @@ public class ClickGui extends Screen {
 	}
 
 	private void toggle(GuiGraphicsExtractor g, float x, float y, float w, float h, float t) {
+		Render2D.shadow(g, x, y, w, h, h * 0.6f, Render2D.alpha(Theme.ACCENT, t * 0.55f));
 		Render2D.roundRect(g, x, y, w, h, h / 2, ARGB.srgbLerp(t, Theme.OFF, Theme.ACCENT));
 		float r = h / 2 - 2, kx = x + h / 2 + (w - h) * t;
 		Render2D.shadow(g, kx - r, y + 2.5f, r * 2, r * 2, 1.5f, 0x4D000000);

@@ -7,7 +7,9 @@ import dev.utya.client.module.Module;
 import dev.utya.client.module.Widget;
 import dev.utya.client.modules.ChinaHat;
 import dev.utya.client.modules.Cosmetics;
+import dev.utya.client.modules.FreeLook;
 import dev.utya.client.modules.Marks;
+import dev.utya.client.modules.SlotLock;
 import dev.utya.client.modules.Zoom;
 import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
@@ -48,6 +50,8 @@ public class UtyaClient implements ClientModInitializer {
 		menu = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.menu", InputConstants.KEY_RSHIFT, category));
 		Zoom.key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.zoom", InputConstants.KEY_C, category));
 		Marks.key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.mark", InputConstants.KEY_B, category));
+		FreeLook.key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.freelook", InputConstants.KEY_LALT, category));
+		SlotLock.key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.lock", InputConstants.KEY_K, category));
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(Modules.MARKS.command()));
 
 		ClientTickEvents.END_CLIENT_TICK.register(UtyaClient::tick);

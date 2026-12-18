@@ -17,4 +17,5 @@ public final class Icons {
 	public static final char COPY = '\ue09e', PASTE = '\ue3e8', PICKAXE = '\ue5c6', FLAG = '\ue0d1', MOON = '\ue11e', BRUSH = '\ue2e7', ZAP = '\ue1b4';
 	public static final char BADGE = '\ue241', CROWN = '\ue1d6', GHOST = '\ue20e', CONE = '\ue523', OPEN_BOX = '\ue2cc', STORM = '\ue08c', LIST = '\ue2df';
 	public static final char ARROWS = '\ue074', PINE = '\ue2f4', HOURGLASS = '\ue296', LEAF = '\ue2de', BOMB = '\ue2ff', WAVES = '\ue283', HEART_CRACK = '\ue2d6', MESSAGE = '\ue575', BIRD = '\ue3c5';
+	public static final char WRENCH = '\ue1b1', UTENSILS = '\ue2f6', LOCK = '\ue10b', ROUTE = '\ue53e', MOVE_3D = '\ue2e5', RUNNER = '\ue21e', EYE_OFF = '\ue0bb', PULSE = '\ue36e', MASK = '\ue2aa', SHIELD_ALERT = '\ue1fe';
 }

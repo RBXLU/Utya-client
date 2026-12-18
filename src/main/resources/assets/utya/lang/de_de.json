@@ -2,5 +2,7 @@
 	"key.category.utya.main": "Utya Client",
 	"key.utya.menu": "Menü öffnen",
 	"key.utya.zoom": "Zoom (halten)",
-	"key.utya.mark": "Wegpunkt setzen"
+	"key.utya.mark": "Wegpunkt setzen",
+	"key.utya.freelook": "Freie Sicht (halten)",
+	"key.utya.lock": "Slot sperren"
 }

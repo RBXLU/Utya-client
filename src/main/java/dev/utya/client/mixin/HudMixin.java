@@ -1,5 +1,6 @@
 package dev.utya.client.mixin;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import dev.utya.client.Modules;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -55,5 +56,20 @@ public abstract class HudMixin {
 	@Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
 	private void utya$effects(GuiGraphicsExtractor g, CallbackInfo ci) {
 		if (Modules.EFFECTS.hidesVanilla()) ci.cancel();
+	}
+
+	@Inject(method = "extractBossOverlay", at = @At("HEAD"), cancellable = true)
+	private void utya$bossBar(GuiGraphicsExtractor g, CallbackInfo ci) {
+		if (Modules.REMOVALS.on(Modules.REMOVALS.bossBar)) ci.cancel();
+	}
+
+	@WrapWithCondition(method = "extractCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractTextureOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;F)V", ordinal = 0))
+	private boolean utya$pumpkin(Hud self, GuiGraphicsExtractor g, Identifier texture, float alpha) {
+		return !Modules.REMOVALS.on(Modules.REMOVALS.pumpkin);
+	}
+
+	@Inject(method = {"extractPortalOverlay", "extractConfusionOverlay"}, at = @At("HEAD"), cancellable = true)
+	private void utya$nausea(GuiGraphicsExtractor g, float strength, CallbackInfo ci) {
+		if (Modules.REMOVALS.on(Modules.REMOVALS.nausea)) ci.cancel();
 	}
 }
