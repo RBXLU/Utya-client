@@ -1,6 +1,7 @@
 package dev.utya.client.module;
 
 import com.google.gson.JsonObject;
+import dev.utya.client.Modules;
 import dev.utya.client.setting.Setting;
 import dev.utya.client.util.Lang;
 import java.util.ArrayList;
@@ -46,6 +47,7 @@ public abstract class Module {
 
 	public void toggle() {
 		enabled = !enabled;
+		Modules.TOGGLE_SOUNDS.play(enabled);
 	}
 
 	public boolean matches(String query) {

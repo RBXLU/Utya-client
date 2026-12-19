@@ -495,6 +495,11 @@ public class ClickGui extends Screen {
 		return mode.modes.size() <= 3 && segment(mode) * mode.modes.size() <= w * 0.6f;
 	}
 
+	private void selectMode(ModeSetting mode, String value) {
+		mode.set(value);
+		Modules.HIT_SOUND.preview(mode);
+	}
+
 	private void mode(GuiGraphicsExtractor g, ModeSetting mode, float x, float y, float w, boolean active) {
 		if (!segmented(mode, w)) {
 			chips(g, mode, x, y + 21, w, active);
@@ -507,7 +512,7 @@ public class ClickGui extends Screen {
 		for (int i = 0; i < modes.size(); i++) {
 			String value = modes.get(i);
 			Font2D.MEDIUM.drawCentered(g, value, sx + seg * i + seg / 2, sy + sh / 2, 6.5f, ARGB.srgbLerp(Math.clamp(1 - Math.abs(pos - i), 0, 1), Theme.MUTED, Theme.TEXT));
-			if (active) areas.add(new Area(sx + seg * i, sy, seg, sh, true, () -> mode.set(value), null));
+			if (active) areas.add(new Area(sx + seg * i, sy, seg, sh, true, () -> selectMode(mode, value), null));
 		}
 	}
 
@@ -526,7 +531,7 @@ public class ClickGui extends Screen {
 				Render2D.roundRect(g, x + cx, y + cy, cw, CHIP, CHIP / 2, ARGB.srgbLerp(hv, Theme.FIELD, Theme.ELEVATED));
 				Render2D.roundRect(g, x + cx, y + cy, cw, CHIP, CHIP / 2, Render2D.alpha(Theme.ACCENT, sel * 0.2f));
 				Font2D.MEDIUM.drawCentered(g, value, x + cx + cw / 2, y + cy + CHIP / 2, 6.5f, ARGB.srgbLerp(sel, ARGB.srgbLerp(hv, Theme.MUTED, Theme.TEXT), Theme.ACCENT));
-				if (active) areas.add(new Area(x + cx, y + cy, cw, CHIP, true, () -> mode.set(value), null));
+				if (active) areas.add(new Area(x + cx, y + cy, cw, CHIP, true, () -> selectMode(mode, value), null));
 			}
 			cx += cw + 4;
 		}

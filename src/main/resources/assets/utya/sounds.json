@@ -1,1 +1,32 @@
-{"quack":{"sounds":["utya:quack"]}}
+{
+  "quack": {
+    "sounds": [
+      "utya:quack"
+    ]
+  },
+  "drop": {
+    "sounds": [
+      "utya:drop"
+    ]
+  },
+  "crystal": {
+    "sounds": [
+      "utya:crystal"
+    ]
+  },
+  "chord": {
+    "sounds": [
+      "utya:chord"
+    ]
+  },
+  "switch_on": {
+    "sounds": [
+      "utya:switch_on"
+    ]
+  },
+  "switch_off": {
+    "sounds": [
+      "utya:switch_off"
+    ]
+  }
+}
