@@ -37,6 +37,9 @@ public class InfoWidget extends Widget {
 	private final Map<String, Anim> presence = new HashMap<>();
 	private final Anim width = new Anim(70);
 	private List<Row> rows = List.of();
+	private long refreshed;
+	private boolean wasPreview;
+	private float targetWidth;
 
 	public InfoWidget() {
 		super("Инфо", "FPS, пинг, CPS, координаты, биом, скорость и кровати врагов", Icons.ACTIVITY, 0.008, 0.015);
@@ -44,28 +47,33 @@ public class InfoWidget extends Widget {
 	}
 
 	private List<Row> collect(boolean preview) {
-		PlayerInfo info = mc.getConnection() == null || mc.player == null ? null : mc.getConnection().getPlayerInfo(mc.player.getUUID());
+		PlayerInfo info = !ping.on() || mc.getConnection() == null || mc.player == null ? null : mc.getConnection().getPlayerInfo(mc.player.getUUID());
 		BlockPos pos = mc.player == null ? BlockPos.ZERO : mc.player.blockPosition();
-		int alive = Modules.ISLANDS.alive();
+		int alive = beds.on() ? Modules.ISLANDS.alive() : 0;
 		List<Row> list = new ArrayList<>();
 		list.add(new Row("FPS", String.valueOf(mc.getFps()), fps.on()));
-		list.add(new Row("Пинг", Lang.tr("%d мс").formatted(info == null ? 0 : info.getLatency()), ping.on() && (info != null || preview)));
-		list.add(new Row("CPS", Clicks.cps(true) + " · " + Clicks.cps(false), cps.on()));
-		list.add(new Row("XYZ", pos.getX() + " " + pos.getY() + " " + pos.getZ(), coords.on()));
+		list.add(new Row("Пинг", ping.on() ? Lang.tr("%d мс").formatted(info == null ? 0 : info.getLatency()) : "", ping.on() && (info != null || preview)));
+		list.add(new Row("CPS", cps.on() ? Clicks.cps(true) + " · " + Clicks.cps(false) : "", cps.on()));
+		list.add(new Row("XYZ", coords.on() ? pos.getX() + " " + pos.getY() + " " + pos.getZ() : "", coords.on()));
 		list.add(new Row("Сторона", facing(), facing.on()));
-		list.add(new Row("Биом", mc.level == null ? "Равнины" : mc.level.getBiome(pos).unwrapKey().map(k -> Component.translatable(k.identifier().toLanguageKey("biome")).getString()).orElse("?"), biome.on()));
-		list.add(new Row("Скорость", String.format(Lang.tr("%.1f м/с"), mc.player == null ? 0 : Math.hypot(mc.player.getX() - mc.player.xo, mc.player.getZ() - mc.player.zo) * 20), speed.on()));
-		list.add(new Row("Время", LocalTime.now().format(CLOCK), clock.on()));
+		list.add(new Row("Биом", biome.on() ? mc.level == null ? "Равнины" : mc.level.getBiome(pos).unwrapKey().map(k -> Component.translatable(k.identifier().toLanguageKey("biome")).getString()).orElse("?") : "", biome.on()));
+		list.add(new Row("Скорость", speed.on() ? String.format(Lang.tr("%.1f м/с"), mc.player == null ? 0 : Math.hypot(mc.player.getX() - mc.player.xo, mc.player.getZ() - mc.player.zo) * 20) : "", speed.on()));
+		list.add(new Row("Время", clock.on() ? LocalTime.now().format(CLOCK) : "", clock.on()));
 		list.add(new Row("Кровати", String.valueOf(preview && alive == 0 ? 3 : alive), beds.on() && (alive > 0 || preview)));
 		return list;
 	}
 
 	@Override
 	protected float w(boolean preview) {
-		rows = collect(preview);
-		float target = 0;
-		for (Row r : rows) if (r.on) target = Math.max(target, Font2D.MEDIUM.width(r.label, TEXT) + Font2D.BOLD.width(r.value, TEXT) + 18);
-		return width.update(Math.max(target, 56) + PAD * 2, 0.2f);
+		long now = System.nanoTime();
+		if (rows.isEmpty() || preview != wasPreview || now - refreshed >= 50_000_000L) {
+			refreshed = now;
+			wasPreview = preview;
+			rows = collect(preview);
+			targetWidth = 56;
+			for (Row r : rows) if (r.on) targetWidth = Math.max(targetWidth, Font2D.MEDIUM.width(r.label, TEXT) + Font2D.BOLD.width(r.value, TEXT) + 18);
+		}
+		return width.update(targetWidth + PAD * 2, 0.2f);
 	}
 
 	@Override

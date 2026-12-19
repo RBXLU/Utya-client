@@ -12,7 +12,8 @@ public final class Anim {
 		long now = System.nanoTime();
 		float dt = Math.min((now - last) / 1e9f, 0.1f) * 60;
 		last = now;
-		value += (target - value) * Math.clamp(speed * dt, 0, 1);
+		if (value == target) return value;
+		value += (target - value) * (1 - (float) Math.pow(1 - Math.clamp(speed, 0, 1), dt));
 		if (Math.abs(target - value) < 1e-4f) value = target;
 		return value;
 	}

@@ -111,8 +111,9 @@ public class ClickGui extends Screen {
 		Render2D.shadow(g, x, y + 6, w, h, 24, 0x99000000);
 		Render2D.roundRect(g, x, y, w, h, 14, Theme.PANEL);
 		sidebar(g, x, y, h);
-		header(g, x + SIDE + PAD, y, w - SIDE - PAD * 2);
-		list(g, x + SIDE + PAD, y + 54, w - SIDE - PAD - 8, h - 64);
+		List<Module> shown = shown();
+		header(g, x + SIDE + PAD, y, w - SIDE - PAD * 2, shown);
+		list(g, x + SIDE + PAD, y + 54, w - SIDE - PAD - 8, h - 64, shown);
 		Render2D.border(g, x, y, w, h, 14, Theme.BORDER);
 		Render2D.pop();
 		g.pose().popMatrix();
@@ -232,8 +233,7 @@ public class ClickGui extends Screen {
 		areas.add(new Area(x, y, w, h, false, action, null));
 	}
 
-	private void header(GuiGraphicsExtractor g, float x, float y, float w) {
-		List<Module> shown = shown();
+	private void header(GuiGraphicsExtractor g, float x, float y, float w, List<Module> shown) {
 		long on = shown.stream().filter(m -> m.enabled).count();
 		boolean page = looks && query.isEmpty();
 		String title = !query.isEmpty() ? "Поиск" : page ? "Оформление" : selected == null ? "Все модули" : selected.title;
@@ -268,10 +268,9 @@ public class ClickGui extends Screen {
 		return Modules.ALL.stream().filter(m -> query.isEmpty() ? selected == null || m.category == selected : m.matches(query)).toList();
 	}
 
-	private void list(GuiGraphicsExtractor g, float x, float y, float w, float h) {
+	private void list(GuiGraphicsExtractor g, float x, float y, float w, float h, List<Module> shown) {
 		listTop = y;
 		listBottom = y + h;
-		List<Module> shown = shown();
 		String key = query + "|" + selected + "|" + looks;
 		boolean page = looks && query.isEmpty();
 		if (!key.equals(listKey)) {
@@ -291,7 +290,7 @@ public class ClickGui extends Screen {
 		float offset = scroll.update(scrollTarget, 0.25f), cw = (w - 8 - GAP) / 2, cy = page ? page(g, x, y - offset, w - 8) : y - offset;
 		float[] col = {cy, cy};
 		for (int i = 0; i < (page ? 0 : shown.size()); i++) {
-			float e = Anim.since(listChanged + i * 28L, 340);
+			float e = Anim.since(listChanged + Math.min(i, 10) * 18L, 340);
 			Render2D.push(e);
 			col[i % 2] += card(g, shown.get(i), x + i % 2 * (cw + GAP), col[i % 2] + (1 - e) * 12, cw) + 6;
 			Render2D.pop();
@@ -309,7 +308,7 @@ public class ClickGui extends Screen {
 
 	private float page(GuiGraphicsExtractor g, float x, float y, float w) {
 		for (int i = 0; i < 3 + Presets.ALL.size(); i++) {
-			float e = Anim.since(listChanged + i * 28L, 340), oy = y + (1 - e) * 12;
+			float e = Anim.since(listChanged + Math.min(i, 10) * 18L, 340), oy = y + (1 - e) * 12;
 			Render2D.push(e);
 			y += 6 + switch (i) {
 				case 0 -> themes(g, x, oy, w);
@@ -403,7 +402,8 @@ public class ClickGui extends Screen {
 
 	private float card(GuiGraphicsExtractor g, Module m, float x, float y, float w) {
 		float ex = anim(m.id + "#e").update(EXPANDED.contains(m) ? 1 : 0, 0.22f), on = anim(m.id + "#s").update(m.enabled ? 1 : 0, 0.25f);
-		float h = ROW + settingsHeight(m, w - 28) * ex;
+		float h = ex > 0.01f ? ROW + settingsHeight(m, w - 28) * ex : ROW;
+		if (y >= listBottom || y + h <= listTop) return h;
 		boolean hover = !closing && inside(x, y, w, ROW) && mouseY >= listTop && mouseY < listBottom;
 		float hv = anim(m.id + "#h").update(hover ? 1 : 0, 0.3f);
 		Render2D.roundRect(g, x, y, w, h, 10, ARGB.srgbLerp(hv, Theme.CARD, Theme.CARD_HOVER));
