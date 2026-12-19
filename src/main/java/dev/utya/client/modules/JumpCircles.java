@@ -16,7 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 public class JumpCircles extends Module {
-	private final ModeSetting style = add(new ModeSetting("Стиль", "Кольцо", "Двойное кольцо", "Свечение"));
+	private final ModeSetting style = add(new ModeSetting("Стиль", "Кольцо", "Двойное кольцо", "Свечение", "Лотос"));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.13f));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final NumSetting size = add(new NumSetting("Размер", 1, 0.5, 2, 0.1, "x"));
@@ -56,7 +56,7 @@ public class JumpCircles extends Module {
 			Fx.spawn(Fx.Shape.GLOW, p.x, p.y, p.z, rgb, 0.6f * size.f(), life).ambient().flat();
 			return;
 		}
-		waves.add(new Wave(p, tick, life, size.f(), style.is("Двойное кольцо")));
+		waves.add(new Wave(p, tick, life, size.f(), style.is("Двойное кольцо"), style.is("Лотос")));
 		for (int i = 0; i < 10; i++) {
 			float a = Mth.TWO_PI * i / 10, vx = Mth.cos(a), vz = Mth.sin(a);
 			Fx.spawn(i % 3 == 0 ? Fx.Shape.SPARKLE : Fx.Shape.GLOW, p.x + vx * 0.18, p.y, p.z + vz * 0.18, rainbow.on() ? Fx.rainbow(i / 10f) : rgb, 0.075f * size.f(), life / 2 + i % 4)
@@ -76,13 +76,15 @@ public class JumpCircles extends Module {
 	private void ring(Ribbons frame, Wave w, float t) {
 		float r = w.size * (0.14f + 1.1f * t * (2 - t)), fade = Math.min(1, t * 12) * (1 - t * t);
 		frame.begin();
-		for (int i = 0; i <= 64; i++) {
-			float u = i / 64f, angle = u * Mth.TWO_PI;
+		int n = Math.max(w.lotus ? 36 : 20, Modules.ADAPTIVE.scale(64));
+		for (int i = 0; i <= n; i++) {
+			float u = (float) i / n, angle = u * Mth.TWO_PI;
+			float radius = w.lotus ? r * (0.8f + 0.2f * Mth.cos(6 * angle - t * Mth.PI)) : r;
 			float pulse = 0.8f + 0.2f * Mth.cos(angle * 4 - t * Mth.TWO_PI);
-			frame.point(w.center.add(Mth.cos(angle) * r, 0, Mth.sin(angle) * r), 0.095f * w.size * pulse, rainbow.on() ? Fx.rainbow(u) : color.rgb(), fade * pulse);
+			frame.point(w.center.add(Mth.cos(angle) * radius, 0, Mth.sin(angle) * radius), 0.095f * w.size * pulse, rainbow.on() ? Fx.rainbow(u) : color.rgb(), fade * pulse);
 		}
 	}
 
-	private record Wave(Vec3 center, int start, int life, float size, boolean echo) {
+	private record Wave(Vec3 center, int start, int life, float size, boolean echo, boolean lotus) {
 	}
 }

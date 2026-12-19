@@ -12,6 +12,7 @@ import dev.utya.client.util.Icons;
 import dev.utya.client.util.Ribbons;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
@@ -19,6 +20,7 @@ public class Trails extends Module {
 	private static final int LIFE = 22;
 	private final ModeSetting particle = add(new ModeSetting("Частицы", Fx.NAMES));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.55f));
+	private final BoolSetting twin = add(new BoolSetting("Переплетение", false));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final NumSetting density = add(new NumSetting("Плотность", 3, 1, 8, 1));
 	private final NumSetting height = add(new NumSetting("Высота", 0.1, 0, 1.8, 0.1));
@@ -47,6 +49,7 @@ public class Trails extends Module {
 		Fx.Shape shape = Fx.shape(particle.get());
 		boolean glow = shape == Fx.Shape.GLOW;
 		int n = Math.clamp((int) Math.ceil(d * density.i() * (glow ? 1.5 : 3)), 1, 12);
+		n = Modules.ADAPTIVE.scale(n);
 		for (int i = 0; i < n; i++) {
 			Vec3 p = last.lerp(now, (i + random.nextFloat()) / n);
 			float s = size.f() * (0.08f + random.nextFloat() * 0.06f);
@@ -58,6 +61,13 @@ public class Trails extends Module {
 
 	public void extract(Ribbons frame, float partial) {
 		if (!enabled || !particle.is("Свечение") || path.size() < 3) return;
+		if (twin.on()) {
+			strand(frame, partial, -1);
+			strand(frame, partial, 1);
+		} else strand(frame, partial, 0);
+	}
+
+	private void strand(Ribbons frame, float partial, int side) {
 		Vec3 last = null;
 		for (int i = 1; i < path.size(); i++) {
 			float t = (path.size() - 1 - i) / (float) LIFE;
@@ -65,8 +75,12 @@ public class Trails extends Module {
 			if (last == null) frame.begin();
 			else if (p.distanceToSqr(last) < 1e-6) continue;
 			last = p;
-			frame.point(p.add(0, height.get() + t * t * 0.16, 0), size.f() * (0.16f - 0.13f * t) * (t == 0 ? 0.3f : 1),
-				rainbow.on() ? Fx.rainbow(1 - t * 0.5f) : color.rgb(), (1 - t) * (1 - t));
+			if (side != 0) {
+				float angle = t * Mth.TWO_PI * 2, r = side * 0.115f * size.f();
+				p = p.add(r * Mth.cos(angle), Math.abs(r) + r * Mth.sin(angle), r * Mth.cos(angle));
+			}
+			frame.point(p.add(0, height.get() + t * t * 0.16, 0), size.f() * (side == 0 ? 1 : 0.58f) * (0.16f - 0.13f * t) * (t == 0 ? 0.3f : 1),
+				rainbow.on() ? Fx.rainbow((side < 0 ? 1.45f : 1) - t * 0.5f) : color.rgb(), (1 - t) * (1 - t));
 		}
 	}
 }

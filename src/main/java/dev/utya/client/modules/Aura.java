@@ -17,7 +17,7 @@ public class Aura extends Module {
 	private final ModeSetting particle = add(new ModeSetting("Частицы", Fx.NAMES));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.13f));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
-	private final ModeSetting shape = add(new ModeSetting("Форма", "Кольцо", "Спираль", "Двойная спираль", "Нимб", "Сфера"));
+	private final ModeSetting shape = add(new ModeSetting("Форма", "Кольцо", "Спираль", "Двойная спираль", "Нимб", "Сфера", "Восьмёрка", "Сатурн"));
 	private final NumSetting radius = add(new NumSetting("Радиус", 0.8, 0.3, 2, 0.1));
 	private final NumSetting density = add(new NumSetting("Плотность", 3, 1, 8, 1));
 	private final NumSetting size = add(new NumSetting("Размер", 1, 0.5, 2, 0.1, "x"));
@@ -84,6 +84,14 @@ public class Aura extends Module {
 			case "Нимб" -> {
 				y = h + 0.24f + Mth.sin(phase * Mth.PI) * 0.04f;
 				r *= 0.48f;
+			}
+			case "Восьмёрка" -> {
+				return center.add(r * Mth.cos(angle), h * (0.55f + 0.27f * Mth.sin(angle)), r * 0.65f * Mth.sin(2 * angle));
+			}
+			case "Сатурн" -> {
+				float tilt = 0.55f * Mth.sin(angle + phase * Mth.PI);
+				y = h * 0.55f + tilt * r;
+				r *= Mth.sqrt(1 - tilt * tilt);
 			}
 			case "Сфера" -> {
 				float tilt = offset * Mth.TWO_PI + phase * Mth.PI;

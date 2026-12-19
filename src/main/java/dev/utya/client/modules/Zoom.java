@@ -11,6 +11,7 @@ import net.minecraft.client.KeyMapping;
 public class Zoom extends Module {
 	public static KeyMapping key;
 	private final NumSetting factor = add(new NumSetting("Кратность", 4, 1.5, 10, 0.5, "x"));
+	private final NumSetting speed = add(new NumSetting("Скорость зума", 1, 0.25, 2, 0.05, "x"));
 	private final BoolSetting smooth = add(new BoolSetting("Плавная камера", true));
 	private final BoolSetting scroll = add(new BoolSetting("Колесо мыши меняет зум", true));
 	private final Anim anim = new Anim(1);
@@ -45,6 +46,6 @@ public class Zoom extends Module {
 	}
 
 	public float fov(float fov) {
-		return fov / anim.update(active() ? factor.f() * extra : 1, 0.3f);
+		return fov / anim.update(active() ? Math.max(1, factor.f() * extra) : 1, 0.3f * speed.f());
 	}
 }
