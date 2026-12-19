@@ -5,6 +5,7 @@ import dev.utya.client.module.Module;
 import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Lang;
+import dev.utya.client.util.Rules;
 import dev.utya.client.util.Toasts;
 import dev.utya.client.util.Utya;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +20,7 @@ public class BagAlert extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null || mc.player.tickCount < 40) {
+		if (!enabled || mc.player == null || Rules.strict() || mc.player.tickCount < 40) {
 			previous = 37;
 			return;
 		}

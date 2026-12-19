@@ -528,3 +528,7 @@ K запирает выбранный слот хотбара: предмет и
 Цель FPS	Target FPS	Ціль FPS	Ziel-FPS	FPS objetivo	FPS alvo	Docelowe FPS
 Время кадра	Frame time	Час кадру	Framezeit	Tiempo de fotograma	Tempo de quadro	Czas klatki
 Пики за 50 мс и линия целевого FPS	50 ms peaks and target FPS line	Піки за 50 мс і лінія цільових FPS	Spitzen je 50 ms und Ziel-FPS	Límites de 50 ms y línea de FPS objetivo	Picos a cada 50 ms e linha de FPS alvo	Szczyty co 50 ms i linia docelowych FPS
+Запас блоков	Block supply	Запас блоків	Blockvorrat	Reserva de bloques	Reserva de blocos	Zapas bloków
+Сигнал, когда в руке заканчиваются блоки. На Hypixel выключен	Alerts when held blocks run low. Off on Hypixel	Сигнал, коли в руці мало блоків. Вимкнено на Hypixel	Warnt bei wenigen Blöcken in der Hand. Auf Hypixel aus	Avisa si quedan pocos bloques en mano. Desactivado en Hypixel	Avisa quando há poucos blocos na mão. Desativado no Hypixel	Ostrzega o małej liczbie bloków w ręce. Wyłączone na Hypixel
+Порог	Threshold	Поріг	Schwelle	Umbral	Limite	Próg
+В руке осталось: %d	Left in hand: %d	У руці лишилось: %d	In der Hand übrig: %d	En la mano: %d	Na mão: %d	W ręce pozostało: %d
