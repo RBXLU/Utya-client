@@ -63,6 +63,7 @@ public class IslandPointer extends Module {
 	public void tick() {
 		if (mc.level != level) {
 			level = mc.level;
+			inGame = false;
 			islands.clear();
 			own = null;
 		}

@@ -14,7 +14,11 @@ public abstract class Widget extends Module {
 	public float left, top, width, height;
 
 	protected Widget(String name, String description, char icon, double x, double y) {
-		super(name, description, Category.WIDGETS, icon);
+		this(name, description, Category.WIDGETS, icon, x, y);
+	}
+
+	protected Widget(String name, String description, Category category, char icon, double x, double y) {
+		super(name, description, category, icon);
 		this.x = hidden(new NumSetting("x", x, 0, 1, 0.0001));
 		this.y = hidden(new NumSetting("y", y, 0, 1, 0.0001));
 	}

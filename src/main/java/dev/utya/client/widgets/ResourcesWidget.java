@@ -8,6 +8,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
+import java.util.Arrays;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Item;
@@ -21,7 +22,7 @@ public class ResourcesWidget extends Widget {
 	private static final float H = 18, PAD = 5, TEXT = 7.5f;
 	private final BoolSetting zeros = add(new BoolSetting("Показывать нули", false));
 	private final BoolSetting onlyBedWars = add(new BoolSetting("Только в Bed Wars", true));
-	private final int[] counts = new int[4];
+	private final int[] counts = new int[4], snapshot = new int[4];
 	private final long[] changed = new long[4];
 	private final Anim[] presence = {new Anim(0), new Anim(0), new Anim(0), new Anim(0)};
 	private final Anim width = new Anim(40);
@@ -32,16 +33,14 @@ public class ResourcesWidget extends Widget {
 
 	@Override
 	protected boolean visible() {
-		return (!onlyBedWars.on() || Modules.ISLANDS.inBedWars()) && (zeros.on() || count(0) + count(1) + count(2) + count(3) > 0);
+		return (!onlyBedWars.on() || Modules.ISLANDS.inBedWars()) && (zeros.on() || counts[0] + counts[1] + counts[2] + counts[3] > 0);
 	}
 
 	@Override
 	protected float w(boolean preview) {
 		float target = PAD * 2 - 6;
 		for (int i = 0; i < 4; i++) {
-			int count = count(i);
-			if (count > counts[i]) changed[i] = System.currentTimeMillis();
-			counts[i] = count;
+			int count = counts[i];
 			int shown = preview && count == 0 ? SAMPLE[i] : count;
 			float p = presence[i].update(shown > 0 || zeros.on() ? 1 : 0, 0.2f);
 			target += cell(shown) * p;
@@ -77,10 +76,31 @@ public class ResourcesWidget extends Widget {
 		return Font2D.BOLD.width(String.valueOf(count), TEXT) + 17;
 	}
 
-	private int count(int index) {
-		if (mc.player == null) return 0;
-		int total = 0;
-		for (ItemStack stack : mc.player.getInventory().getNonEquipmentItems()) if (stack.is(ITEMS[index])) total += stack.getCount();
-		return total;
+	int count(int index) {
+		return counts[index];
+	}
+
+	int color(int index) {
+		return COLORS[index];
+	}
+
+	@Override
+	public void tick() {
+		if (mc.player == null || !(enabled || Modules.BANK.enabled)) {
+			Arrays.fill(counts, 0);
+			return;
+		}
+		Arrays.fill(snapshot, 0);
+		for (ItemStack stack : mc.player.getInventory().getNonEquipmentItems()) {
+			if (stack.isEmpty()) continue;
+			for (int i = 0; i < ITEMS.length; i++) if (stack.is(ITEMS[i])) {
+				snapshot[i] += stack.getCount();
+				break;
+			}
+		}
+		for (int i = 0; i < counts.length; i++) {
+			if (snapshot[i] > counts[i]) changed[i] = System.currentTimeMillis();
+			counts[i] = snapshot[i];
+		}
 	}
 }
