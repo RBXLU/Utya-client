@@ -16,6 +16,7 @@ import dev.utya.client.modules.LowArmor;
 import dev.utya.client.modules.Focus;
 import dev.utya.client.modules.SelfName;
 import dev.utya.client.modules.Companion;
+import dev.utya.client.modules.DuckParade;
 import dev.utya.client.modules.Marks;
 import dev.utya.client.modules.Chat;
 import dev.utya.client.modules.DamageNumbers;
@@ -114,6 +115,7 @@ public final class Modules {
 	public static final Aura AURA = new Aura();
 	public static final Trails TRAILS = new Trails();
 	public static final JumpCircles JUMP = new JumpCircles();
+	public static final DuckParade PARADE = new DuckParade();
 	public static final Companion COMPANION = new Companion();
 	public static final SelfName SELF_NAME = new SelfName();
 	public static final Chat CHAT = new Chat();
@@ -155,5 +157,5 @@ public final class Modules {
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, FOCUS, HIT_ANIMATION, HIT_SOUND, TOGGLE_SOUNDS, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
 		ADAPTIVE, BLOCK_ALERT, BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, REMOVALS, NAME_PROTECT, HEALTH_PULSE, LOW_ARMOR,
-		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, SELF_NAME, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
+		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, PARADE, SELF_NAME, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
 }

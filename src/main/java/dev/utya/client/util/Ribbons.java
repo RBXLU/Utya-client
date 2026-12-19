@@ -17,6 +17,7 @@ public final class Ribbons {
 	private static final RenderStateDataKey<Ribbons> KEY = RenderStateDataKey.create();
 	private final List<List<Point>> lines = new ArrayList<>();
 	private final Vec3 eye;
+	private final List<DuckMesh> ducks = new ArrayList<>();
 
 	private Ribbons(Vec3 eye) {
 		this.eye = eye;
@@ -24,18 +25,27 @@ public final class Ribbons {
 
 	public static void register() {
 		LevelExtractionEvents.END_EXTRACTION.register(ctx -> {
-			if (Minecraft.getInstance().player == null || Modules.FOCUS.hidesAmbient() || !Modules.AURA.enabled && !Modules.TRAILS.enabled && !Modules.JUMP.enabled) return;
+			if (Minecraft.getInstance().player == null || Modules.FOCUS.hidesAmbient() || !Modules.AURA.enabled && !Modules.TRAILS.enabled && !Modules.JUMP.enabled && !Modules.PARADE.enabled) return;
 			Ribbons frame = new Ribbons(ctx.camera().position());
 			float partial = ctx.deltaTracker().getGameTimeDeltaPartialTick(true);
 			Modules.AURA.extract(frame, partial);
 			Modules.TRAILS.extract(frame, partial);
 			Modules.JUMP.extract(frame, partial);
-			if (!frame.lines.isEmpty()) ctx.levelState().setData(KEY, frame);
+			Modules.PARADE.extract(frame, partial);
+			if (!frame.lines.isEmpty() || !frame.ducks.isEmpty()) ctx.levelState().setData(KEY, frame);
 		});
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> {
 			Ribbons frame = ctx.levelState().getData(KEY);
 			if (frame != null) ctx.submitNodeCollector().submitCustomGeometry(ctx.poseStack(), RenderTypes.debugQuads(), frame::render);
 		});
+	}
+
+	public Vec3 eye() {
+		return eye;
+	}
+
+	public void duck(DuckMesh duck) {
+		ducks.add(duck);
 	}
 
 	public void begin() {
@@ -49,6 +59,7 @@ public final class Ribbons {
 	}
 
 	private void render(PoseStack.Pose pose, VertexConsumer buf) {
+		for (DuckMesh duck : ducks) duck.render(pose, buf);
 		for (List<Point> line : lines) {
 			Vec3 side = Vec3.ZERO;
 			for (int i = 0; i < line.size(); i++) {
