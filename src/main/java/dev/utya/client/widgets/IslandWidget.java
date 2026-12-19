@@ -40,6 +40,9 @@ public class IslandWidget extends Widget {
 	private @Nullable String track, record;
 	private long recordEnd;
 	private List<Segment> segments = List.of();
+	private long refreshed;
+	private boolean wasPreview;
+	private float content;
 
 	public IslandWidget() {
 		super("Динамический остров", "Пилюля сверху: Утя, время, музыка, FPS, TPS, пинг, дистанция до цели. Раскрывается для уведомлений", Icons.PHONE, 0.5, 0.006);
@@ -96,9 +99,14 @@ public class IslandWidget extends Widget {
 	@Override
 	protected float w(boolean preview) {
 		update();
-		segments = segments(preview);
-		float content = -GAP;
-		for (Segment s : segments) content += width(s) + GAP;
+		long now = System.nanoTime();
+		if (refreshed == 0 || wasPreview != preview || now - refreshed >= 50_000_000L) {
+			refreshed = now;
+			wasPreview = preview;
+			segments = segments(preview);
+			content = -GAP;
+			for (Segment s : segments) content += width(s) + GAP;
+		}
 		float collapsed = small.update(Math.max(40, content + PAD * 2), 0.25f), e = expand.update(active != null ? 1 : 0, 0.16f);
 		if (shown == null) return collapsed;
 		float big = Math.max(Font2D.BOLD.width(shown.title, 8), Font2D.MEDIUM.width(shown.text, 7)) + PAD * 2 + 36;

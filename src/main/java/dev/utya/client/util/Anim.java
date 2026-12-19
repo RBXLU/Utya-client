@@ -9,7 +9,10 @@ public final class Anim {
 	}
 
 	public float update(float target, float speed) {
-		long now = System.nanoTime();
+		return updateAt(target, speed, System.nanoTime());
+	}
+
+	float updateAt(float target, float speed, long now) {
 		float dt = Math.min((now - last) / 1e9f, 0.1f) * 60;
 		last = now;
 		if (value == target) return value;
