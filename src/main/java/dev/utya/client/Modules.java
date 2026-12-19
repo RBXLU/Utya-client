@@ -75,6 +75,7 @@ import dev.utya.client.widgets.InventoryWidget;
 import dev.utya.client.widgets.ModuleListWidget;
 import dev.utya.client.widgets.ResourcesWidget;
 import dev.utya.client.widgets.BankWidget;
+import dev.utya.client.widgets.LastLifeWidget;
 import dev.utya.client.widgets.TimerWidget;
 import dev.utya.client.widgets.TargetWidget;
 import java.util.List;
@@ -145,6 +146,7 @@ public final class Modules {
 	public static final KeysWidget KEYS = new KeysWidget();
 	public static final ResourcesWidget RESOURCES = new ResourcesWidget();
 	public static final BankWidget BANK = new BankWidget();
+	public static final LastLifeWidget LAST_LIFE = new LastLifeWidget();
 	public static final TimerWidget TIMER = new TimerWidget();
 	public static final BedsWidget BEDS = new BedsWidget();
 	public static final ArmorWidget ARMOR = new ArmorWidget();
@@ -157,7 +159,7 @@ public final class Modules {
 	public static final CooldownsWidget COOLDOWNS = new CooldownsWidget();
 	public static final InventoryWidget INVENTORY = new InventoryWidget();
 
-	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BANK, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, FRAMES, TIMER, MODULE_LIST);
+	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BANK, LAST_LIFE, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, FRAMES, TIMER, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, FOCUS, HIT_ANIMATION, HIT_SOUND, TOGGLE_SOUNDS, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
 		ADAPTIVE, BLOCK_ALERT, BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, REMOVALS, NAME_PROTECT, HEALTH_PULSE, LOW_ARMOR,

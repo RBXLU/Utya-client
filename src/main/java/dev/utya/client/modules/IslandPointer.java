@@ -1,5 +1,6 @@
 package dev.utya.client.modules;
 
+import dev.utya.client.Modules;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -130,13 +131,16 @@ public class IslandPointer extends Module {
 	}
 
 	public void onChat(String text) {
-		if (!active() || islands.isEmpty()) return;
+		if (!active() && !Modules.LAST_LIFE.enabled) return;
 		boolean bed = BedTeam.BED.matcher(text).find() && DESTROYED.matcher(text).find();
-		if (bed && ALL_BEDS.matcher(text).find()) {
+		boolean all = bed && ALL_BEDS.matcher(text).find(), ours = bed && OWN_BED.matcher(text).find();
+		if (ours || all) Modules.LAST_LIFE.destroyed();
+		if (!active() || islands.isEmpty()) return;
+		if (all) {
 			islands.forEach(Island::kill);
 			return;
 		}
-		if (bed && OWN_BED.matcher(text).find()) {
+		if (ours) {
 			if (own != null) own.kill();
 			if (notify.on()) Toasts.push(Utya.CRY, "Твою кровать сломали!", "Теперь без возрождений");
 			return;
