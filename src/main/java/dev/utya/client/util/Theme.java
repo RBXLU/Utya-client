@@ -17,9 +17,9 @@ public final class Theme {
 	public static int ACCENT = COLORS[0];
 	public static int ON_ACCENT = 0xFF1A1405;
 	public static final int TEXT = 0xFFF2F3F5;
-	public static final int MUTED = 0xFF9AA0AA;
-	public static final int DIM = 0xFF5E646F;
-	public static final int OFF = 0xFF2A2E36;
+	public static final int MUTED = 0xFFB2B9C7;
+	public static final int DIM = 0xFF9098A9;
+	public static final int OFF = 0xFF3C4350;
 	public static final int GOOD = 0xFF5BD68A;
 	public static final int BAD = 0xFFFF6B6B;
 

@@ -56,10 +56,11 @@ public class ClickGui extends Screen {
 	private String note = "";
 	private long noted, appliedAt;
 	private Presets.@Nullable Preset applied;
-	private float scrollTarget, listTop, listBottom, mouseX, mouseY, scale = 1;
-	private boolean closing;
+	private float scrollTarget, listTop, listBottom, mouseX, mouseY;
+	private boolean closing, enabledOnly;
+	private float originX, originY, inputScale = 1;
 	private @Nullable Slider dragging;
-	private @Nullable Module binding;
+	private @Nullable Module binding, reveal;
 
 	public ClickGui(@Nullable Screen parent) {
 		super(Component.literal("Utya Client"));
@@ -95,27 +96,34 @@ public class ClickGui extends Screen {
 		areas.clear();
 		float t = open.update(closing ? 0 : 1, closing ? 0.3f : 0.18f);
 		int gui = minecraft.getWindow().getGuiScale();
-		int fit = Math.min((int) (minecraft.getWindow().getWidth() * 0.82f / W), (int) (minecraft.getWindow().getHeight() * 0.86f / H));
-		scale = (float) Math.clamp(fit, 1, gui) / gui;
-		mouseX = g.mouseX() / scale;
-		mouseY = g.mouseY() / scale;
-		float vw = width / scale, vh = height / scale, w = Math.min(W, vw - 16), h = Math.min(H, vh - 16);
-		float x = Math.round((vw - w) / 2), y = Math.round((vh - h) / 2), k = 0.96f + 0.04f * t;
+		float fit = Math.min(minecraft.getWindow().getWidth() * 0.86f / W, minecraft.getWindow().getHeight() * 0.9f / H);
+		// Prefer integer pixels, but keep the entire layout visible on small windows.
+		float scale = (fit < 1 ? Math.max(0.01f, fit) : Math.min(gui, (int) fit)) / gui;
+		float w = W, h = H, x = 0, y = 0;
+		inputScale = scale * (0.96f + 0.04f * t);
+		originX = Math.round((width - W * inputScale) * gui / 2) / (float) gui;
+		originY = Math.round(((height - H * inputScale) / 2 + (1 - t) * 10 * scale) * gui) / (float) gui;
+		mouseX = (g.mouseX() - originX) / inputScale;
+		mouseY = (g.mouseY() - originY) / inputScale;
 		g.pose().pushMatrix();
-		g.pose().scale(scale, scale);
-		g.pose().translate(vw / 2, vh / 2 + (1 - t) * 10);
-		g.pose().scale(k, k);
-		g.pose().translate(-vw / 2, -vh / 2);
+		g.pose().translate(originX, originY);
+		g.pose().scale(inputScale, inputScale);
 		Render2D.push(t);
 		Render2D.shadow(g, x, y + 6, w, h, 24, 0x99000000);
 		Render2D.roundRect(g, x, y, w, h, 14, Theme.PANEL);
 		sidebar(g, x, y, h);
-		header(g, x + SIDE + PAD, y, w - SIDE - PAD * 2);
-		list(g, x + SIDE + PAD, y + 54, w - SIDE - PAD - 8, h - 64);
+		boolean page = looks && query.isEmpty();
+		List<Module> matches = Modules.ALL.stream()
+				.filter(m -> query.isEmpty() ? selected == null || m.category == selected : m.matches(query)).toList();
+		List<Module> enabled = matches.stream().filter(m -> m.enabled).toList();
+		float left = x + SIDE + PAD, contentWidth = w - SIDE - PAD * 2;
+		header(g, left, y, contentWidth, matches.size(), enabled.size(), page);
+		list(g, left, y + 54, contentWidth + 8, h - (page ? 64 : 90), enabledOnly ? enabled : matches, page);
+		if (!page) footer(g, left, y + h - 30, contentWidth);
 		Render2D.border(g, x, y, w, h, 14, Theme.BORDER);
 		Render2D.pop();
 		g.pose().popMatrix();
-		if (!closing && areas.stream().anyMatch(a -> a.hit(mouseX, mouseY))) g.requestCursor(CursorTypes.POINTING_HAND);
+		if (!closing && areas.stream().anyMatch(a -> a.hit(mouseX, mouseY) && (!a.inList || mouseY >= listTop && mouseY < listBottom))) g.requestCursor(CursorTypes.POINTING_HAND);
 	}
 
 	private void sidebar(GuiGraphicsExtractor g, float x, float y, float h) {
@@ -125,13 +133,13 @@ public class ClickGui extends Screen {
 		Utya.COOL.draw(g, x + 12, y + 10, 30, 1);
 		Font2D.BOLD.draw(g, "Utya", x + 47, y + 21, 10, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, "Visual client", x + 47, y + 32, 7, Theme.DIM);
-		Font2D.BOLD.draw(g, "КАТЕГОРИИ", x + 16, y + 59, 5.5f, Theme.DIM);
-		float top = y + 67;
+		Font2D.BOLD.draw(g, "КАТЕГОРИИ", x + 16, y + 54, 6, Theme.DIM);
+		float top = y + 61;
 		int pages = Category.values().length + 1, index = !query.isEmpty() ? -1 : looks ? pages : selected == null ? 0 : selected.ordinal() + 1;
 		float target = top + Math.max(index, 0) * (TAB + 2);
 		if (indicator.get() < 0) indicator.set(target);
 		float iy = indicator.update(target, 0.22f), ia = anim("indicator").update(index >= 0 ? 1 : 0, 0.25f);
-		Render2D.roundRect(g, x + 8, iy, SIDE - 16, TAB, 7, Render2D.alpha(Theme.ELEVATED, ia));
+		Render2D.roundRect(g, x + 8, iy, SIDE - 16, TAB, 7, Render2D.alpha(ARGB.srgbLerp(0.12f, Theme.SIDEBAR, Theme.ACCENT), ia));
 		Render2D.roundRect(g, x + 8, iy + 6, 2.5f, TAB - 12, 1.25f, Render2D.alpha(Theme.ACCENT, ia));
 		tab(g, "Все модули", Icons.LAYERS, x + 8, top, index == 0, on(null), () -> open(null, false));
 		for (Category c : Category.values()) tab(g, c.title, c.icon, x + 8, top + (c.ordinal() + 1) * (TAB + 2), index == c.ordinal() + 1, on(c), () -> open(c, false));
@@ -147,6 +155,7 @@ public class ClickGui extends Screen {
 	private void open(@Nullable Category c, boolean page) {
 		selected = c;
 		looks = page;
+		enabledOnly = false;
 		query = "";
 		scrollTarget = 0;
 	}
@@ -222,12 +231,9 @@ public class ClickGui extends Screen {
 		areas.add(new Area(x, y, w, h, false, action, null));
 	}
 
-	private void header(GuiGraphicsExtractor g, float x, float y, float w) {
-		List<Module> shown = shown();
-		long on = shown.stream().filter(m -> m.enabled).count();
-		boolean page = looks && query.isEmpty();
+	private void header(GuiGraphicsExtractor g, float x, float y, float w, int count, int on, boolean page) {
 		String title = !query.isEmpty() ? "Поиск" : page ? "Оформление" : selected == null ? "Все модули" : selected.title;
-		String sub = !query.isEmpty() ? "Найдено: " + shown.size() : page ? "Тема, плащ и готовые конфиги" : shown.size() + " " + plural(shown.size()) + " · включено " + on;
+		String sub = page ? "Тема, плащ и готовые конфиги" : enabledOnly ? "Включено " + on + " из " + count : count + " " + plural(count) + " · включено " + on;
 		Font2D.BOLD.draw(g, title, x, y + 24, 12.5f, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, sub, x, y + 37, 7, Theme.DIM);
 		float sw = 158, sh = 24, sx = x + w - sw, sy = y + 18, cy = sy + sh / 2;
@@ -239,9 +245,9 @@ public class ClickGui extends Screen {
 			Font2D.MEDIUM.draw(g, "Начни печатать…", sx + 25, cy, 7.5f, Theme.DIM);
 		} else {
 			String text = query;
-			while (Font2D.MEDIUM.width(text, 7.5f) > sw - 50) text = text.substring(1);
+			while (Font2D.MEDIUM.width(text, 7.5f) > sw - 50) text = text.substring(text.offsetByCodePoints(0, 1));
 			Font2D.MEDIUM.draw(g, text, sx + 25, cy, 7.5f, Theme.TEXT);
-			float blink = Math.clamp(Mth.cos(System.currentTimeMillis() / 320f) * 1.5f + 0.5f, 0, 1);
+			float blink = Math.clamp(Mth.cos((System.currentTimeMillis() % 2000) / 320f) * 1.5f + 0.5f, 0, 1);
 			Render2D.rect(g, sx + 25.5f + Font2D.MEDIUM.width(text, 7.5f), sy + 7, 0.8f, sh - 14, Render2D.alpha(Theme.ACCENT, blink));
 			areas.add(new Area(sx + sw - 22, sy, 22, sh, false, () -> query = "", null));
 		}
@@ -250,35 +256,58 @@ public class ClickGui extends Screen {
 		Render2D.pop();
 	}
 
-	private List<Module> shown() {
-		return Modules.ALL.stream().filter(m -> query.isEmpty() ? selected == null || m.category == selected : m.matches(query)).toList();
+	private void footer(GuiGraphicsExtractor g, float x, float y, float w) {
+		Render2D.rect(g, x, y - 5, w, 0.5f, Theme.BORDER);
+		boolean hover = inside(x, y, 94, 20);
+		float active = anim("enabledOnly").update(enabledOnly ? 1 : 0, 0.28f);
+		int base = hover ? Theme.ELEVATED : Theme.FIELD;
+		Render2D.roundRect(g, x, y, 94, 20, 6, ARGB.srgbLerp(active * 0.15f, base, Theme.ACCENT));
+		Render2D.border(g, x, y, 94, 20, 6, ARGB.srgbLerp(hover ? 0.55f : active * 0.35f, Theme.BORDER, Theme.ACCENT));
+		int color = ARGB.srgbLerp(active, hover ? Theme.TEXT : Theme.MUTED, Theme.ACCENT);
+		Font2D.ICON.icon(g, Icons.POWER, x + 11, y + 10, 8, 0, color);
+		Font2D.MEDIUM.draw(g, "Только включённые", x + 20, y + 10, 6.7f, color);
+		areas.add(new Area(x, y, 94, 20, false, () -> enabledOnly = !enabledOnly, null));
+		String hint = binding != null ? "Нажми клавишу   ·   Esc — убрать привязку"
+				: "ЛКМ — настройки     ПКМ — вкл / выкл";
+		Font2D.MEDIUM.drawRight(g, hint, x + w, y + 10, 7, Theme.MUTED);
 	}
 
-	private void list(GuiGraphicsExtractor g, float x, float y, float w, float h) {
+	private void list(GuiGraphicsExtractor g, float x, float y, float w, float h, List<Module> shown, boolean page) {
 		listTop = y;
 		listBottom = y + h;
-		List<Module> shown = shown();
-		String key = query + "|" + selected + "|" + looks;
-		boolean page = looks && query.isEmpty();
+		String key = query + "|" + selected + "|" + looks + "|" + enabledOnly;
 		if (!key.equals(listKey)) {
 			listKey = key;
+			scrollTarget = 0;
+			scroll.set(0);
+			binding = reveal = null;
 			listChanged = System.currentTimeMillis();
 		}
+		if (reveal != null && !shown.contains(reveal)) reveal = null;
+		if (binding != null && !shown.contains(binding)) binding = null;
 		if (shown.isEmpty() && !page) {
 			float e = Anim.since(listChanged, 350);
 			Render2D.push(e);
 			Utya.WOW.draw(g, x + w / 2 - 30, y + h / 2 - 60 + (1 - e) * 8, 60, 1);
-			Font2D.BOLD.drawCentered(g, "Ничего не нашлось", x + w / 2, y + h / 2 + 12, 9.5f, Theme.TEXT);
-			Font2D.MEDIUM.drawCentered(g, "Утя поискала везде. Попробуй другое слово", x + w / 2, y + h / 2 + 26, 7.5f, Theme.MUTED);
+			Font2D.BOLD.drawCentered(g, enabledOnly ? "Нет включённых модулей" : "Ничего не нашлось", x + w / 2, y + h / 2 + 12, 9.5f, Theme.TEXT);
+			Font2D.MEDIUM.drawCentered(g, enabledOnly ? "Отключи фильтр внизу, чтобы увидеть все модули" : "Попробуй другое слово или нажми Esc для сброса", x + w / 2, y + h / 2 + 26, 7.5f, Theme.MUTED);
 			Render2D.pop();
 			return;
 		}
 		g.enableScissor((int) x - 4, (int) y, (int) (x + w + 4), (int) (y + h));
 		float offset = scroll.update(scrollTarget, 0.25f), cy = page ? page(g, x, y - offset, w - 8) : y - offset;
 		for (int i = 0; i < (page ? 0 : shown.size()); i++) {
-			float e = Anim.since(listChanged + i * 28L, 340);
+			float e = Anim.since(listChanged + Math.min(i, 5) * 24L, 340);
 			Render2D.push(e);
-			cy += card(g, shown.get(i), x, cy + (1 - e) * 12, w - 8) + 6;
+			Module module = shown.get(i);
+			float height = card(g, module, x, cy + (1 - e) * 12, w - 8);
+			if (module == reveal) {
+				// Keep the header visible even when the settings exceed the viewport.
+				float delta = Math.min(cy - listTop, Math.max(0, cy + height - listBottom));
+				scrollTarget = offset + delta;
+				if (height >= ROW + settingsHeight(module) - 0.5f) reveal = null;
+			}
+			cy += height + 6;
 			Render2D.pop();
 		}
 		g.disableScissor();
@@ -293,7 +322,7 @@ public class ClickGui extends Screen {
 
 	private float page(GuiGraphicsExtractor g, float x, float y, float w) {
 		for (int i = 0; i < 3 + Presets.ALL.size(); i++) {
-			float e = Anim.since(listChanged + i * 28L, 340), oy = y + (1 - e) * 12;
+			float e = Anim.since(listChanged + Math.min(i, 5) * 24L, 340), oy = y + (1 - e) * 12;
 			Render2D.push(e);
 			y += 6 + switch (i) {
 				case 0 -> themes(g, x, oy, w);
@@ -388,10 +417,12 @@ public class ClickGui extends Screen {
 	private float card(GuiGraphicsExtractor g, Module m, float x, float y, float w) {
 		float ex = anim(m.id + "#e").update(EXPANDED.contains(m) ? 1 : 0, 0.22f), on = anim(m.id + "#s").update(m.enabled ? 1 : 0, 0.25f);
 		float h = ROW + settingsHeight(m) * ex;
+		if (y >= listBottom || y + h <= listTop) return h;
 		boolean hover = !closing && inside(x, y, w, ROW) && mouseY >= listTop && mouseY < listBottom;
 		float hv = anim(m.id + "#h").update(hover ? 1 : 0, 0.3f);
 		Render2D.roundRect(g, x, y, w, h, 10, ARGB.srgbLerp(hv, Theme.CARD, Theme.CARD_HOVER));
-		Render2D.border(g, x, y, w, h, 10, Theme.BORDER);
+		float highlight = Math.max(hv * 0.25f, ex * 0.5f);
+		Render2D.border(g, x, y, w, h, 10, ARGB.srgbLerp(highlight, Theme.BORDER, Theme.ACCENT));
 		Render2D.roundRect(g, x + 9, y + 8, 24, 24, 7, Theme.ELEVATED);
 		Render2D.roundRect(g, x + 9, y + 8, 24, 24, 7, Render2D.alpha(Theme.ACCENT, on * 0.16f));
 		Font2D.ICON.icon(g, m.icon, x + 21, y + 20, 10, 0, ARGB.srgbLerp(on, Theme.MUTED, Theme.ACCENT));
@@ -404,11 +435,17 @@ public class ClickGui extends Screen {
 			Font2D.MEDIUM.draw(g, c, nx + 4.5f, y + 15, 6, Theme.MUTED);
 		}
 		Font2D.MEDIUM.draw(g, Font2D.MEDIUM.ellipsis(m.description, 7, w - 120), tx, y + 27, 7, Theme.MUTED);
-		Font2D.ICON.icon(g, Icons.CHEVRON, x + w - 54, y + ROW / 2, 9, ex * Mth.HALF_PI, ARGB.srgbLerp(Math.max(hv, ex), Theme.DIM, Theme.MUTED));
+		Font2D.ICON.icon(g, Icons.CHEVRON, x + w - 54, y + ROW / 2, 9, ex * Mth.HALF_PI, ARGB.srgbLerp(Math.max(hv, ex), Theme.DIM, Theme.ACCENT));
 		toggle(g, x + w - 38, y + 13.5f, 26, 13, on);
 		areas.add(new Area(x + w - 44, y, 44, ROW, true, m::toggle, m::toggle));
 		areas.add(new Area(x, y, w - 44, ROW, true, () -> {
-			if (!EXPANDED.remove(m)) EXPANDED.add(m);
+			binding = null;
+			if (EXPANDED.remove(m)) {
+				reveal = null;
+			} else {
+				EXPANDED.add(m);
+				reveal = m;
+			}
 		}, m::toggle));
 		if (ex > 0.01f) {
 			g.enableScissor((int) x, (int) (y + ROW), (int) (x + w), (int) (y + h));
@@ -550,8 +587,8 @@ public class ClickGui extends Screen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (closing) return true;
-		mouseX = (float) event.x() / scale;
-		mouseY = (float) event.y() / scale;
+		mouseX = ((float) event.x() - originX) / inputScale;
+		mouseY = ((float) event.y() - originY) / inputScale;
 		for (Area a : areas.reversed()) {
 			if (!a.hit(mouseX, mouseY) || a.inList && (mouseY < listTop || mouseY >= listBottom)) continue;
 			Runnable action = event.isRightMouse() ? a.right : event.isLeftMouse() ? a.left : null;
@@ -563,7 +600,7 @@ public class ClickGui extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
-		if (dragging != null) dragging.apply(event.x() / scale);
+		if (dragging != null) dragging.apply((event.x() - originX) / inputScale);
 		return dragging != null;
 	}
 
@@ -575,6 +612,7 @@ public class ClickGui extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+		reveal = null;
 		scrollTarget -= (float) scrollY * 36;
 		scrolled = System.currentTimeMillis();
 		return true;
@@ -591,7 +629,7 @@ public class ClickGui extends Screen {
 			if (query.isEmpty()) onClose();
 			query = "";
 		} else if (key == InputConstants.KEY_BACKSPACE && !query.isEmpty()) {
-			query = event.hasControlDown() ? "" : query.substring(0, query.length() - 1);
+			query = event.hasControlDown() ? "" : query.substring(0, query.offsetByCodePoints(query.length(), -1));
 		} else if (UtyaClient.menuKey().matches(event) && query.isEmpty()) {
 			onClose();
 		} else return false;
