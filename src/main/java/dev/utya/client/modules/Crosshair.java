@@ -13,7 +13,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Mth;
 
 public class Crosshair extends Module {
-	private final ModeSetting style = add(new ModeSetting("Стиль", "Крест", "Крест с точкой", "Точка", "Круг", "Уголки"));
+	private final ModeSetting style = add(new ModeSetting("Стиль", "Крест", "Крест с точкой", "Точка", "Круг", "Уголки", "Ромб"));
 	private final NumSetting length = add(new NumSetting("Длина", 4, 1, 10, 0.5));
 	private final NumSetting gap = add(new NumSetting("Зазор", 2, 0, 8, 0.5));
 	private final NumSetting thickness = add(new NumSetting("Толщина", 1, 0.5, 3, 0.25));
@@ -28,9 +28,17 @@ public class Crosshair extends Module {
 	}
 
 	public void draw(GuiGraphicsExtractor g) {
-		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f, t = thickness.f();
+		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f;
 		boolean moving = dynamic.on() && mc.player != null && mc.player.getDeltaMovement().horizontalDistanceSqr() > 0.003;
-		float gp = gap.f() + spread.update(moving ? 1 : 0, 0.2f) * 2;
+		draw(g, cx, cy, spread.update(moving ? 1 : 0, 0.2f));
+	}
+
+	public void preview(GuiGraphicsExtractor g, float x, float y, long now) {
+		draw(g, x, y, dynamic.on() ? 0.5f - 0.5f * Mth.cos(now % 1800 * Mth.TWO_PI / 1800) : 0);
+	}
+
+	private void draw(GuiGraphicsExtractor g, float cx, float cy, float motion) {
+		float gp = gap.f() + motion * 2, t = thickness.f();
 		if (outline.on()) shape(g, cx, cy, gp, t, 0.75f, 0xB0000000);
 		shape(g, cx, cy, gp, t, 0, colored.on() ? 0xFF000000 | color.rgb() : 0xFFFFFFFF);
 	}
@@ -39,6 +47,11 @@ public class Crosshair extends Module {
 		float l = length.f(), h = t / 2;
 		switch (style.get()) {
 			case "Точка" -> Render2D.circle(g, cx, cy, t + 0.5f + o, c);
+			case "Ромб" -> {
+				float r = gp + l;
+				for (int sx = -1; sx <= 1; sx += 2) for (int sy = -1; sy <= 1; sy += 2)
+					Render2D.line(g, cx + sx * r, cy, cx, cy + sy * r, t + o * 2, c);
+			}
 			case "Круг" -> {
 				float r = gp + l / 2;
 				for (int i = 0; i < 32; i++) {

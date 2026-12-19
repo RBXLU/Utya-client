@@ -431,6 +431,10 @@ public class ClickGui extends Screen {
 			Render2D.rect(g, x + 12, y + ROW, w - 24, 0.5f, Theme.BORDER);
 			Render2D.push(ex);
 			float sy = y + ROW + 5;
+			if (hasPreview(m)) {
+				if (sy < listBottom && sy + 48 > listTop) preview(g, m, x + 14, sy, w - 28);
+				sy += 52;
+			}
 			boolean active = ex > 0.9f;
 			for (Setting<?> s : m.settings) if (!s.hidden) sy += setting(g, s, x + 14, sy, w - 28, active);
 			bind(g, m, x + 14, sy, w - 28, active);
@@ -440,8 +444,23 @@ public class ClickGui extends Screen {
 		return h;
 	}
 
+	private boolean hasPreview(Module m) {
+		return m == Modules.CROSSHAIR || m == Modules.HITMARKER;
+	}
+
+	private void preview(GuiGraphicsExtractor g, Module m, float x, float y, float w) {
+		long now = System.currentTimeMillis();
+		float width = (w - 5) / 2;
+		for (int i = 0; i < 2; i++) {
+			float left = x + i * (width + 5), cx = left + width / 2;
+			Render2D.roundRect(g, left, y, width, 48, 7, i == 0 ? 0xFF18243A : 0xFFB7D6E9);
+			if (m == Modules.CROSSHAIR) Modules.CROSSHAIR.preview(g, cx, y + 24, now);
+			else Modules.HITMARKER.preview(g, cx, y + 24, now);
+		}
+	}
+
 	private float settingsHeight(Module m, float w) {
-		return 5 + (float) m.settings.stream().filter(s -> !s.hidden).mapToDouble(s -> height(s, w)).sum() + 20 + 7;
+		return (hasPreview(m) ? 57 : 5) + (float) m.settings.stream().filter(s -> !s.hidden).mapToDouble(s -> height(s, w)).sum() + 20 + 7;
 	}
 
 	private float height(Setting<?> s, float w) {
