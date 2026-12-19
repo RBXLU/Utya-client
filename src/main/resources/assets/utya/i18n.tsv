@@ -515,3 +515,11 @@ K запирает выбранный слот хотбара: предмет и
 Ромб	Diamond	Ромб	Raute	Rombo	Losango	Romb
 Цвет темы	Theme color	Колір теми	Themenfarbe	Color del tema	Cor do tema	Kolor motywu
 Анимация у прицела при попадании	Crosshair animation on hit	Анімація біля прицілу при влучанні	Animation am Fadenkreuz bei Treffern	Animación en la mira al acertar	Animação na mira ao acertar	Animacja przy celowniku po trafieniu
+Место в рюкзаке	Inventory space	Місце в рюкзаку	Inventarplatz	Espacio en el inventario	Espaço no inventário	Miejsce w ekwipunku
+Предупреждает, когда заканчиваются свободные слоты	Warns when free slots run low	Попереджає, коли закінчуються вільні слоти	Warnt bei wenigen freien Plätzen	Avisa cuando quedan pocos espacios	Avisa quando restam poucos espaços	Ostrzega, gdy kończą się wolne miejsca
+Порог свободных слотов	Free slot threshold	Поріг вільних слотів	Grenze freier Plätze	Umbral de espacios libres	Limite de espaços livres	Próg wolnych miejsc
+Свободных слотов: %d	Free slots: %d	Вільних слотів: %d	Freie Plätze: %d	Espacios libres: %d	Espaços livres: %d	Wolne miejsca: %d
+Инвентарь полон	Inventory full	Інвентар заповнений	Inventar voll	Inventario lleno	Inventário cheio	Pełny ekwipunek
+Износ предметов	Item wear	Зношення предметів	Gegenstandsverschleiß	Desgaste de objetos	Desgaste de itens	Zużycie przedmiotów
+Следит за прочностью предметов в обеих руках	Tracks durability in both hands	Стежить за міцністю предметів в обох руках	Überwacht Haltbarkeit in beiden Händen	Vigila la durabilidad en ambas manos	Monitora a durabilidade nas duas mãos	Śledzi trwałość przedmiotów w obu rękach
+Предмет скоро сломается	Item about to break	Предмет скоро зламається	Gegenstand bricht bald	El objeto va a romperse	O item vai quebrar	Przedmiot wkrótce się zepsuje

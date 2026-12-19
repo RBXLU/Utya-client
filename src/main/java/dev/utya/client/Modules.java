@@ -39,6 +39,8 @@ import dev.utya.client.modules.HitAnimation;
 import dev.utya.client.modules.HitColor;
 import dev.utya.client.modules.HitParticles;
 import dev.utya.client.modules.HitSound;
+import dev.utya.client.modules.BagAlert;
+import dev.utya.client.modules.ItemWear;
 import dev.utya.client.modules.ToggleSounds;
 import dev.utya.client.modules.Hitboxes;
 import dev.utya.client.modules.Hitmarker;
@@ -76,6 +78,8 @@ public final class Modules {
 	public static final IslandPointer ISLANDS = new IslandPointer();
 	public static final TeamHighlight TEAM = new TeamHighlight();
 	public static final HitAnimation HIT_ANIMATION = new HitAnimation();
+	public static final BagAlert BAG_ALERT = new BagAlert();
+	public static final ItemWear ITEM_WEAR = new ItemWear();
 	public static final ToggleSounds TOGGLE_SOUNDS = new ToggleSounds();
 	public static final HitSound HIT_SOUND = new HitSound();
 	public static final HitParticles HIT_PARTICLES = new HitParticles();
@@ -144,6 +148,6 @@ public final class Modules {
 	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, FOCUS, HIT_ANIMATION, HIT_SOUND, TOGGLE_SOUNDS, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
-		AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, REMOVALS, NAME_PROTECT, HEALTH_PULSE, LOW_ARMOR,
+		BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, REMOVALS, NAME_PROTECT, HEALTH_PULSE, LOW_ARMOR,
 		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, SELF_NAME, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
 }
