@@ -23,7 +23,7 @@ public class RainRipples extends Module {
 	@Override
 	public void tick() {
 		if (!enabled || mc.player == null || mc.level == null || mc.isPaused() || !mc.level.isRaining() || mc.player.isUnderWater() || Modules.FOCUS.hidesAmbient()) return;
-		for (int i = 0; i < density.i(); i++) {
+		for (int i = 0, n = Modules.ADAPTIVE.scale(density.i()); i < n; i++) {
 			BlockPos top = mc.level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, mc.player.blockPosition().offset(random.nextInt(16) - 8, 0, random.nextInt(16) - 8));
 			FluidState water = mc.level.getFluidState(top.below());
 			if (water.is(FluidTags.WATER) && water.getAmount() == 8 && mc.level.isRainingAt(top))

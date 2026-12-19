@@ -31,6 +31,6 @@ public class Winter extends Module {
 		applied = now;
 		if (!enabled || !snowfall.on() || mc.player == null || Modules.FOCUS.hidesAmbient()) return;
 		Vec3 p = mc.player.position();
-		for (int i = 0; i < 6; i++) Ambient.snow(p.x + (random.nextDouble() * 2 - 1) * 14, p.y + random.nextDouble() * 10 - 2, p.z + (random.nextDouble() * 2 - 1) * 14, 0.8f + random.nextFloat() * 0.5f);
+		for (int i = 0, n = Modules.ADAPTIVE.scale(6); i < n; i++) Ambient.snow(p.x + (random.nextDouble() * 2 - 1) * 14, p.y + random.nextDouble() * 10 - 2, p.z + (random.nextDouble() * 2 - 1) * 14, 0.8f + random.nextFloat() * 0.5f);
 	}
 }

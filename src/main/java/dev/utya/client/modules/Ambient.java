@@ -23,10 +23,10 @@ public class Ambient extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null || Modules.FOCUS.hidesAmbient()) return;
+		if (!enabled || mc.player == null || mc.isPaused() || Modules.FOCUS.hidesAmbient()) return;
 		Vec3 p = mc.player.position();
 		double r = radius.get();
-		for (int i = 0; i < density.i(); i++) {
+		for (int i = 0, n = Modules.ADAPTIVE.scale(density.i()); i < n; i++) {
 			double x = p.x + (random.nextDouble() * 2 - 1) * r, z = p.z + (random.nextDouble() * 2 - 1) * r, y = p.y + random.nextDouble() * 10 - 2;
 			float s = 0.8f + random.nextFloat() * 0.5f;
 			switch (type.get()) {

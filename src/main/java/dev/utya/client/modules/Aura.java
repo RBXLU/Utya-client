@@ -54,7 +54,7 @@ public class Aura extends Module {
 		float phase = (mc.player.tickCount % 240 + partial) / 40f;
 		boolean helix = helix();
 		int count = helix ? (shape.is("Спираль") ? 1 : 2) : density.i();
-		int segments = helix ? 56 : Math.max(10, 56 / count);
+		int segments = Math.max(8, Modules.ADAPTIVE.scale(helix ? 56 : Math.max(10, 56 / count)));
 		for (int i = 0; i < count; i++) {
 			frame.begin();
 			float offset = (float) i / count;
