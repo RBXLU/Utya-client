@@ -384,13 +384,20 @@ public class ClickGui extends Screen {
 	}
 
 	private float preset(GuiGraphicsExtractor g, Presets.Preset p, float x, float y, float w) {
+		if (y >= listBottom || y + ROW <= listTop) return ROW;
 		float hv = anim(p).update(inside(x, y, w, ROW) && mouseY >= listTop && mouseY < listBottom ? 1 : 0, 0.3f);
 		float done = applied == p ? Math.clamp((1500 - (System.currentTimeMillis() - appliedAt)) / 250f, 0, 1) : 0, t = Math.max(hv, done), bx = x + w - 82;
 		panel(g, x, y, w, ROW);
-		Render2D.roundRect(g, x + 9, y + 8, 24, 24, 7, Theme.ELEVATED);
-		Font2D.ICON.icon(g, p.icon(), x + 21, y + 20, 10, 0, Theme.ACCENT);
-		Font2D.BOLD.draw(g, p.title(), x + 43, y + 15, 8.5f, Theme.TEXT);
-		Font2D.MEDIUM.draw(g, Font2D.MEDIUM.ellipsis(p.hint(), 7, w - 135), x + 43, y + 27, 7, Theme.MUTED);
+		float tx = x + 43;
+		if (p.scene() != null) {
+			PresetPreview.draw(g, p.scene(), x + 7, y + 5);
+			tx = x + 71;
+		} else {
+			Render2D.roundRect(g, x + 9, y + 8, 24, 24, 7, Theme.ELEVATED);
+			Font2D.ICON.icon(g, p.icon(), x + 21, y + 20, 10, 0, Theme.ACCENT);
+		}
+		Font2D.BOLD.draw(g, Font2D.BOLD.ellipsis(p.title(), 8.5f, bx - tx - 8), tx, y + 15, 8.5f, Theme.TEXT);
+		Font2D.MEDIUM.draw(g, Font2D.MEDIUM.ellipsis(p.hint(), 7, bx - tx - 8), tx, y + 27, 7, Theme.MUTED);
 		Render2D.roundRect(g, bx, y + 11, 72, 18, 9, ARGB.srgbLerp(t, Theme.ELEVATED, Theme.ACCENT));
 		Font2D.MEDIUM.drawCentered(g, done > 0 ? "Готово" : "Применить", bx + 36, y + 20, 7, ARGB.srgbLerp(t, Theme.TEXT, Theme.ON_ACCENT));
 		areas.add(new Area(x, y, w, ROW, true, () -> {
