@@ -25,13 +25,17 @@ public final class Ribbons {
 
 	public static void register() {
 		LevelExtractionEvents.END_EXTRACTION.register(ctx -> {
-			if (Minecraft.getInstance().player == null || Modules.FOCUS.hidesAmbient() || !Modules.AURA.enabled && !Modules.TRAILS.enabled && !Modules.JUMP.enabled && !Modules.PARADE.enabled) return;
+			boolean ambient = !Modules.FOCUS.hidesAmbient() && (Modules.AURA.enabled || Modules.TRAILS.enabled || Modules.JUMP.enabled || Modules.PARADE.enabled);
+			if (Minecraft.getInstance().player == null || !ambient && !Modules.TARGET_ESP.enabled) return;
 			Ribbons frame = new Ribbons(ctx.camera().position());
 			float partial = ctx.deltaTracker().getGameTimeDeltaPartialTick(true);
-			Modules.AURA.extract(frame, partial);
-			Modules.TRAILS.extract(frame, partial);
-			Modules.JUMP.extract(frame, partial);
-			Modules.PARADE.extract(frame, partial);
+			if (ambient) {
+				Modules.AURA.extract(frame, partial);
+				Modules.TRAILS.extract(frame, partial);
+				Modules.JUMP.extract(frame, partial);
+				Modules.PARADE.extract(frame, partial);
+			}
+			Modules.TARGET_ESP.extract(frame, partial);
 			if (!frame.lines.isEmpty() || !frame.ducks.isEmpty()) ctx.levelState().setData(KEY, frame);
 		});
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> {

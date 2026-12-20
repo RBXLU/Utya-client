@@ -11,6 +11,7 @@ import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Fx;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
+import dev.utya.client.util.Ribbons;
 import dev.utya.client.util.Target;
 import dev.utya.client.widgets.TargetWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -23,7 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 public class TargetEsp extends Module {
 	private static final Identifier GLOW = Identifier.fromNamespaceAndPath(UtyaClient.ID, "textures/particle/glow.png");
-	private final ModeSetting style = add(new ModeSetting("Стиль", "Души", "Кометы", "Кольцо", "Маркер"));
+	private final ModeSetting style = add(new ModeSetting("Стиль", "Души", "Кометы", "Кольцо", "Сияние", "Маркер"));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.13f));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final BoolSetting health = add(new BoolSetting("Цвет по здоровью", false));
@@ -32,7 +33,7 @@ public class TargetEsp extends Module {
 	private int age;
 
 	public TargetEsp() {
-		super("Метка цели", "Души, кометы, кольцо или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно", Category.COMBAT, Icons.GHOST);
+		super("Метка цели", "Души, кометы, кольцо, сияние или маркер на игроке или мобе, с которым дерёшься. Сквозь стены не видно", Category.COMBAT, Icons.GHOST);
 	}
 
 	private @Nullable LivingEntity target() {
@@ -50,6 +51,7 @@ public class TargetEsp extends Module {
 		LivingEntity t = target();
 		if (t == null || style.is("Маркер")) return;
 		age++;
+		if (style.is("Сияние")) return;
 		Vec3 p = t.position();
 		float h = t.getBbHeight(), r = (t.getBbWidth() / 2 + 0.3f) * size.f(), s = speed.f();
 		if (style.is("Кольцо")) {
@@ -72,6 +74,21 @@ public class TargetEsp extends Module {
 		for (int k = 0; k < 3; k++) for (int j = 0; j < 3; j++) {
 			float a = (age + j / 3f) * 0.28f * s + k * Mth.TWO_PI / 3;
 			Fx.spawn(Fx.Shape.GLOW, p.x + Mth.cos(a) * r, p.y + h * (0.55f + 0.3f * Mth.sin(a * 0.6f + k * 2.1f)), p.z + Mth.sin(a) * r, rgb(t, k / 3f), 0.15f * size.f(), 12);
+		}
+	}
+
+	public void extract(Ribbons frame, float partial) {
+		LivingEntity t = target();
+		if (t == null || !style.is("Сияние")) return;
+		Vec3 p = t.getPosition(partial);
+		float h = t.getBbHeight(), r = (t.getBbWidth() / 2 + 0.25f) * size.f(), time = (age + partial) * 0.08f * speed.f();
+		for (int e = 0; e < 14; e++) {
+			float y = (Mth.sin(time - e * 0.05f) + 1) / 2 * h, fade = Mth.square(1 - e / 14f) * (e == 0 ? 1 : 0.4f);
+			frame.begin(49);
+			for (int i = 0; i <= 48; i++) {
+				float a = i * Mth.TWO_PI / 48;
+				frame.point(p.x + Mth.cos(a) * r, p.y + y, p.z + Mth.sin(a) * r, (e == 0 ? 0.07f : 0.05f) * size.f(), rgb(t, i / 48f), fade);
+			}
 		}
 	}
 
