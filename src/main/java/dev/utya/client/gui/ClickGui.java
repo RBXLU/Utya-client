@@ -58,7 +58,7 @@ public class ClickGui extends Screen {
 	private long noted, appliedAt;
 	private Presets.@Nullable Preset applied;
 	private float scrollTarget, listTop, listBottom, mouseX, mouseY, scale = 1;
-	private boolean closing;
+	private boolean closing, enabledOnly;
 	private @Nullable Slider dragging;
 	private @Nullable Module binding;
 
@@ -262,16 +262,22 @@ public class ClickGui extends Screen {
 		Render2D.push(focus);
 		Font2D.ICON.icon(g, Icons.CLOSE, sx + sw - 12, cy, 8, (1 - focus) * Mth.HALF_PI, inside(sx + sw - 22, sy, 22, sh) ? Theme.TEXT : Theme.MUTED);
 		Render2D.pop();
+		if (page) return;
+		float fx = sx - sh - 6, fa = anim("enabledOnly").update(enabledOnly ? 1 : 0, 0.25f);
+		Render2D.roundRect(g, fx, sy, sh, sh, 8, ARGB.srgbLerp(fa, Theme.FIELD, Render2D.alpha(Theme.ACCENT, 0.16f)));
+		Render2D.border(g, fx, sy, sh, sh, 8, ARGB.srgbLerp(fa, Theme.BORDER, Render2D.alpha(Theme.ACCENT, 0.5f)));
+		Font2D.ICON.icon(g, Icons.POWER, fx + sh / 2, cy, 8.5f, 0, ARGB.srgbLerp(fa, inside(fx, sy, sh, sh) ? Theme.MUTED : Theme.DIM, Theme.ACCENT));
+		areas.add(new Area(fx, sy, sh, sh, false, () -> enabledOnly = !enabledOnly, null));
 	}
 
 	private List<Module> shown() {
-		return Modules.ALL.stream().filter(m -> query.isEmpty() ? selected == null || m.category == selected : m.matches(query)).toList();
+		return Modules.ALL.stream().filter(m -> (!enabledOnly || m.enabled) && (query.isEmpty() ? selected == null || m.category == selected : m.matches(query))).toList();
 	}
 
 	private void list(GuiGraphicsExtractor g, float x, float y, float w, float h, List<Module> shown) {
 		listTop = y;
 		listBottom = y + h;
-		String key = query + "|" + selected + "|" + looks;
+		String key = query + "|" + selected + "|" + looks + "|" + enabledOnly;
 		boolean page = looks && query.isEmpty();
 		if (!key.equals(listKey)) {
 			listKey = key;
