@@ -71,7 +71,7 @@ public class ArmorWidget extends Widget {
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));
 		float y = PAD - 1;
 		for (Row row : items) {
-			if (row.icon.isEmpty()) g.item(row.stack, (int) PAD, (int) y + 1);
+			if (row.icon.isEmpty()) item(g, row.stack, (int) PAD, (int) y + 1);
 			else previewIcon(g, "item/" + row.icon, PAD, y + 1, 16);
 			float tx = PAD + 21, cy = y + ROW / 2;
 			if (row.max > 0) {

@@ -1,16 +1,19 @@
 package dev.utya.client.module;
 
 import dev.utya.client.setting.NumSetting;
-import dev.utya.client.util.Anim;
+import dev.utya.client.util.HudFade;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.ItemStack;
 
 public abstract class Widget extends Module {
 	public final NumSetting x, y;
 	public final NumSetting size = add(new NumSetting("Размер", 1, 0.6, 1.6, 0.05));
-	private final Anim appear = new Anim(0);
+	private final HudFade appear = new HudFade();
+	private float localWidth, localHeight, alpha;
+	private boolean lastPreview;
 	public float left, top, width, height;
 
 	protected Widget(String name, String description, char icon, double x, double y) {
@@ -29,7 +32,7 @@ public abstract class Widget extends Module {
 	}
 
 	public boolean shown() {
-		return appear.get() > 0.5f;
+		return appear.shown();
 	}
 
 	protected boolean visible() {
@@ -44,21 +47,40 @@ public abstract class Widget extends Module {
 
 	public void draw(GuiGraphicsExtractor g, boolean preview) {
 		boolean underTab = !preview && mc.options.keyPlayerList.isDown() && top < g.guiHeight() * 0.4f && Math.abs(left + width / 2 - g.guiWidth() / 2f) < g.guiWidth() * 0.3f;
-		float a = appear.update(enabled && !underTab && (preview || visible() && mc.player != null) ? 1 : 0, 0.16f);
-		if (a < 0.01f) return;
-		float s = size.f(), w = w(preview), h = h(preview);
+		boolean active = enabled && !underTab && (preview || mc.player != null && visible());
+		alpha = appear.update(active, System.nanoTime());
+		if (alpha < 0.001f || !active && lastPreview != preview) return;
+		if (active) {
+			localWidth = w(preview);
+			localHeight = h(preview);
+			lastPreview = preview;
+		}
+		float s = size.f(), w = localWidth, h = localHeight;
 		width = w * s;
 		height = h * s;
 		left = x.f() * (g.guiWidth() - width);
 		top = y.f() * (g.guiHeight() - height);
-		float pop = s * (0.94f + 0.06f * a);
+		float pop = s * (0.96f + 0.04f * alpha);
 		g.pose().pushMatrix();
-		g.pose().translate(left + width / 2, top + height / 2);
+		g.pose().translate(left + width / 2, top + height / 2 + (1 - alpha) * 3 * s);
 		g.pose().scale(pop, pop);
 		g.pose().translate(-w / 2, -h / 2);
-		Render2D.push(a);
+		Render2D.push(alpha);
 		render(g, w, h, preview);
 		Render2D.pop();
+		g.pose().popMatrix();
+	}
+
+	protected void item(GuiGraphicsExtractor g, ItemStack stack, int x, int y) {
+		if (stack.isEmpty()) return;
+		if (alpha >= 0.999f) {
+			g.item(stack, x, y);
+			return;
+		}
+		g.pose().pushMatrix();
+		g.pose().translate(x + 8, y + 8);
+		g.pose().scale(alpha, alpha);
+		g.item(stack, -8, -8);
 		g.pose().popMatrix();
 	}
 

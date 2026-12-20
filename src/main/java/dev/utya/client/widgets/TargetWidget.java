@@ -100,7 +100,7 @@ public class TargetWidget extends Widget {
 				g.pose().pushMatrix();
 				g.pose().translate(x, row);
 				g.pose().scale(0.75f, 0.75f);
-				g.item(stack, 0, 0);
+				item(g, stack, 0, 0);
 				g.pose().popMatrix();
 				x += 13;
 			}

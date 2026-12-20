@@ -41,8 +41,9 @@ public class BreakWidget extends Widget {
 		BlockState state = mc.level.getBlockState(hit.getBlockPos());
 		MultiPlayerGameModeAccessor mode = (MultiPlayerGameModeAccessor) mc.gameMode;
 		mining = mc.gameMode.isDestroying() && mode.getDestroyBlockPos().equals(hit.getBlockPos());
+		if (!mining && !show.is("При наведении")) return false;
 		target(state.getBlock(), mc.player.isCreative() ? 1 : state.getDestroyProgress(mc.player, mc.level, hit.getBlockPos()), mining ? mode.getDestroyProgress() : 0);
-		return mining || show.is("При наведении");
+		return true;
 	}
 
 	private void target(Block b, float speed, float done) {
@@ -78,7 +79,7 @@ public class BreakWidget extends Widget {
 		panel(g, w, h);
 		float cy = h / 2 - 2, b = bar.update(mining ? 1 : 0, 0.25f), p = fill.update(done, 0.5f);
 		if (mc.level == null) previewIcon(g, "block/obsidian", PAD, cy - 8, 16);
-		else g.item(icon, (int) PAD, (int) cy - 8);
+		else item(g, icon, (int) PAD, (int) cy - 8);
 		int color = speed <= 0 ? Theme.BAD : speed >= 1 ? Theme.GOOD : Theme.TEXT;
 		if (title.on()) Font2D.MEDIUM.draw(g, name, PAD + 22, cy - 5, 6.5f, Theme.MUTED);
 		Font2D.BOLD.draw(g, time(), PAD + 22, title.on() ? cy + 5 : cy, 8, color);

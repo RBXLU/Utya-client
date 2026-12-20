@@ -63,7 +63,7 @@ public class CooldownsWidget extends Widget {
 		float y = PAD - 1;
 		for (Row r : rows) {
 			float tx = PAD + 21, cy = y + ROW / 2, bw = w - tx - PAD - 2;
-			if (r.icon.isEmpty()) g.item(r.stack, (int) PAD, (int) cy - 8);
+			if (r.icon.isEmpty()) item(g, r.stack, (int) PAD, (int) cy - 8);
 			else previewIcon(g, "item/" + r.icon, PAD, cy - 8, 16);
 			Font2D.MEDIUM.draw(g, r.name(), tx, cy - 2, TEXT, Theme.TEXT);
 			Font2D.BOLD.drawRight(g, time(r), w - PAD - 2, cy - 2, TEXT, Theme.ACCENT);

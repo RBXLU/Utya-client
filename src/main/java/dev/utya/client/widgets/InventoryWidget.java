@@ -30,7 +30,7 @@ public class InventoryWidget extends Widget {
 		panel(g, w, h);
 		for (int i = 0; i < 27; i++) {
 			Render2D.roundRect(g, PAD + i % 9 * CELL + 1, PAD + i / 9 * CELL + 1, CELL - 2, CELL - 2, 4, 0x0DFFFFFF);
-			g.item(stack(i), (int) (PAD + i % 9 * CELL) + 1, (int) (PAD + i / 9 * CELL) + 1);
+			item(g, stack(i), (int) (PAD + i % 9 * CELL) + 1, (int) (PAD + i / 9 * CELL) + 1);
 		}
 		g.nextStratum();
 		for (int i = 0; i < 27; i++)

@@ -75,6 +75,6 @@ public class EffectsWidget extends Widget {
 	private static String time(MobEffectInstance e) {
 		if (e.isInfiniteDuration()) return "∞";
 		int s = e.getDuration() / 20;
-		return s / 60 + ":" + String.format("%02d", s % 60);
+		return s / 60 + (s % 60 < 10 ? ":0" : ":") + s % 60;
 	}
 }
