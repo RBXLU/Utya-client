@@ -69,18 +69,19 @@ public class Trails extends Module {
 
 	private void strand(Ribbons frame, float partial, int side) {
 		Vec3 last = null;
+		int base = color.rgb();
 		for (int i = 1; i < path.size(); i++) {
 			float t = (path.size() - 1 - i) / (float) LIFE;
 			Vec3 p = path.get(i - 1).lerp(path.get(i), partial);
-			if (last == null) frame.begin();
+			if (last == null) frame.begin(path.size() - 1);
 			else if (p.distanceToSqr(last) < 1e-6) continue;
 			last = p;
 			if (side != 0) {
 				float angle = t * Mth.TWO_PI * 2, r = side * 0.115f * size.f();
 				p = p.add(r * Mth.cos(angle), Math.abs(r) + r * Mth.sin(angle), r * Mth.cos(angle));
 			}
-			frame.point(p.add(0, height.get() + t * t * 0.16, 0), size.f() * (side == 0 ? 1 : 0.58f) * (0.16f - 0.13f * t) * (t == 0 ? 0.3f : 1),
-				rainbow.on() ? Fx.rainbow((side < 0 ? 1.45f : 1) - t * 0.5f) : color.rgb(), (1 - t) * (1 - t));
+			frame.point(p.x, p.y + height.get() + t * t * 0.16, p.z, size.f() * (side == 0 ? 1 : 0.58f) * (0.16f - 0.13f * t) * (t == 0 ? 0.3f : 1),
+				rainbow.on() ? Fx.rainbow((side < 0 ? 1.45f : 1) - t * 0.5f) : base, (1 - t) * (1 - t));
 		}
 	}
 }

@@ -9,8 +9,12 @@ public final class EffectBudget {
 	}
 
 	public void sample(int fps, int target) {
+		sample(fps, target, false);
+	}
+
+	public void sample(int fps, int target, boolean crowded) {
 		if (fps <= 0) return;
-		if (fps < target * 0.9f) level = Math.max(1, level - 1);
+		if (fps < target * (crowded ? 0.96f : 0.9f)) level = Math.max(1, level - 1);
 		if (fps >= target * 0.98f && level < 4) {
 			if (++recovery >= 3) {
 				level++;

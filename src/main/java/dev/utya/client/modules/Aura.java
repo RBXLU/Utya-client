@@ -39,8 +39,8 @@ public class Aura extends Module {
 		int age = mc.player.tickCount;
 		if (glow && age % 2 != 0) return;
 		float phase = (age % 240) / 40f;
-		for (int i = 0; i < density.i(); i++) {
-			float t = (float) i / density.i();
+		for (int i = 0, n = Modules.ADAPTIVE.scale(density.i()); i < n; i++) {
+			float t = (float) i / n;
 			Vec3 p = position(mc.player.position(), phase, t, helix() ? (phase * 0.5f + t) % 1 : 0);
 			float s = size.f() * (glow ? 0.08f : 0.14f);
 			Fx.spawn(glow && (age / 2 + i) % 5 == 0 ? Fx.Shape.SPARKLE : style, p.x, p.y, p.z, rainbow.on() ? Fx.rainbow(t) : color.rgb(), s, glow ? 10 : 16)
@@ -55,13 +55,14 @@ public class Aura extends Module {
 		boolean helix = helix();
 		int count = helix ? (shape.is("Спираль") ? 1 : 2) : density.i();
 		int segments = Math.max(8, Modules.ADAPTIVE.scale(helix ? 56 : Math.max(10, 56 / count)));
+		int base = color.rgb();
 		for (int i = 0; i < count; i++) {
-			frame.begin();
+			frame.begin(segments + 1);
 			float offset = (float) i / count;
 			for (int j = 0; j <= segments; j++) {
 				float t = (float) j / segments;
 				float a = helix ? Mth.sin(t * Mth.PI) : Math.min(1, t * 12) * (1 - t * t);
-				int rgb = rainbow.on() ? Fx.rainbow(1 + offset - t * 0.28f) : color.rgb();
+				int rgb = rainbow.on() ? Fx.rainbow(1 + offset - t * 0.28f) : base;
 				frame.point(position(center, phase, offset, t), size.f() * (0.035f + 0.06f * a), rgb, Math.max(0, a));
 			}
 		}

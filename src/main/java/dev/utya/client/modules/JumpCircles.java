@@ -75,13 +75,14 @@ public class JumpCircles extends Module {
 
 	private void ring(Ribbons frame, Wave w, float t) {
 		float r = w.size * (0.14f + 1.1f * t * (2 - t)), fade = Math.min(1, t * 12) * (1 - t * t);
-		frame.begin();
 		int n = Math.max(w.lotus ? 36 : 20, Modules.ADAPTIVE.scale(64));
+		frame.begin(n + 1);
+		int base = color.rgb();
 		for (int i = 0; i <= n; i++) {
 			float u = (float) i / n, angle = u * Mth.TWO_PI;
 			float radius = w.lotus ? r * (0.8f + 0.2f * Mth.cos(6 * angle - t * Mth.PI)) : r;
 			float pulse = 0.8f + 0.2f * Mth.cos(angle * 4 - t * Mth.TWO_PI);
-			frame.point(w.center.add(Mth.cos(angle) * radius, 0, Mth.sin(angle) * radius), 0.095f * w.size * pulse, rainbow.on() ? Fx.rainbow(u) : color.rgb(), fade * pulse);
+			frame.point(w.center.x + Mth.cos(angle) * radius, w.center.y, w.center.z + Mth.sin(angle) * radius, 0.095f * w.size * pulse, rainbow.on() ? Fx.rainbow(u) : base, fade * pulse);
 		}
 	}
 
