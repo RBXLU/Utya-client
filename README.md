@@ -213,10 +213,23 @@ Hypixel разрешает только косметические моды и �
 
 Утилиты уже не чистый визуал. Автоинструмент, автоеда, свободный обзор и траектория на Hypixel запрещены, поэтому клиент сам выключает их, когда ты заходишь на сервер с hypixel в адресе. Автоспринт повторяет ванильную настройку Toggle Sprint, а блокировка слота только мешает тебе случайно выбросить свой же предмет. На других серверах правила свои: перед игрой проверь, разрешены ли там такие функции. Автокликер, ESP сквозь стены и прочие читы в клиент не добавляются.
 
+### Для владельцев серверов
+
+Сервер может выключить у игроков утилиты Utya Client: автоинструмент, автоеду, свободный обзор, траекторию, предупреждения о рюкзаке, износе и блоках, таймер, копилку и последнюю жизнь. Для этого отправь игроку пакет плагина в канал `utya:rules`, содержимое не важно. Клиент объявляет этот канал при входе, а отключение действует до выхода с сервера. Пример для Paper:
+
+```java
+getServer().getMessenger().registerOutgoingPluginChannel(this, "utya:rules");
+
+@EventHandler
+public void onChannel(PlayerRegisterChannelEvent event) {
+	if (event.getChannel().equals("utya:rules")) event.getPlayer().sendPluginMessage(this, "utya:rules", new byte[1]);
+}
+```
+
 ## Установка
 
 1. Поставь [Fabric Loader](https://fabricmc.net/use/) для Minecraft 26.4.
-2. Положи в `mods` файл `utya-client-1.9.2.jar` и [Fabric API](https://modrinth.com/mod/fabric-api) для 26.4.
+2. Положи в `mods` файл `utya-client-0.1.0-beta.jar` и [Fabric API](https://modrinth.com/mod/fabric-api) для 26.4.
 3. Нужна Java 25.
 
 ## Сборка
