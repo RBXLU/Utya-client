@@ -50,6 +50,7 @@ public class UtyaClient implements ClientModInitializer {
 		Theme.accent(Modules.UI.accent(), true);
 		Ribbons.register();
 		Rules.register();
+		Discord.start();
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ID, "main"));
 		menu = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.menu", InputConstants.KEY_RSHIFT, category));
 		Zoom.key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.utya.zoom", InputConstants.KEY_C, category));
@@ -105,6 +106,7 @@ public class UtyaClient implements ClientModInitializer {
 		Target.tick(mc);
 		Profiles.tick(mc);
 		Online.tick(mc);
+		Discord.tick(mc);
 		while (menu.consumeClick()) if (mc.gui.screen() == null) mc.gui.setScreen(new ClickGui(null));
 		if (mc.gui.screen() != null) return;
 		for (Module m : Modules.ALL) {
