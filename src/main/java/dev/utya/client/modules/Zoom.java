@@ -16,7 +16,7 @@ public class Zoom extends Module {
 	private final BoolSetting scroll = add(new BoolSetting("Колесо мыши меняет зум", true));
 	private final Anim anim = new Anim(1);
 	private float extra = 1;
-	private boolean zoomed, smoothBefore;
+	private boolean zoomed;
 
 	public Zoom() {
 		super("Зум", "Приближение на клавишу (по умолчанию C)", Category.VISUAL, Icons.ZOOM);
@@ -29,14 +29,12 @@ public class Zoom extends Module {
 
 	@Override
 	public void tick() {
-		boolean now = active();
-		if (now == zoomed) return;
-		zoomed = now;
-		if (now) {
-			extra = 1;
-			smoothBefore = mc.options.smoothCamera;
-			if (smooth.on()) mc.options.smoothCamera = true;
-		} else mc.options.smoothCamera = smoothBefore;
+		if (active() && !zoomed) extra = 1;
+		zoomed = active();
+	}
+
+	public boolean smooths() {
+		return active() && smooth.on();
 	}
 
 	public boolean onScroll(double amount) {

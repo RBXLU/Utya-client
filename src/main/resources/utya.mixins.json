@@ -41,6 +41,7 @@
 		"LivingEntityMixin",
 		"LivingEntityRendererMixin",
 		"LoadingOverlayMixin",
+		"MouseHandlerMixin",
 		"MultiPlayerGameModeAccessor",
 		"MultiPlayerGameModeMixin",
 		"OptionInstanceAccessor",
