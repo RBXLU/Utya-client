@@ -15,6 +15,7 @@ import java.nio.ByteOrder;
 import java.nio.channels.Channels;
 import java.nio.channels.SocketChannel;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Stream;
@@ -63,9 +64,9 @@ public final class Discord {
 
 	private static void run() {
 		while (true) {
-			for (int i = 0; i < 10 && activity != null; i++) {
+			for (String folder : folders()) for (int i = 0; i < 10 && activity != null; i++) {
 				try {
-					connect(i);
+					connect(folder + "discord-ipc-" + i);
 				} catch (IOException ignored) {
 				}
 			}
@@ -73,15 +74,20 @@ public final class Discord {
 		}
 	}
 
-	private static void connect(int i) throws IOException {
+	private static List<String> folders() {
+		if (Util.getPlatform() == Util.OS.WINDOWS) return List.of("\\\\.\\pipe\\");
+		String root = Stream.of("XDG_RUNTIME_DIR", "TMPDIR", "TMP", "TEMP").map(System::getenv).filter(Objects::nonNull).findFirst().orElse("/tmp");
+		return List.of(root + "/", root + "/app/com.discordapp.Discord/", root + "/snap.discord/");
+	}
+
+	private static void connect(String path) throws IOException {
 		if (Util.getPlatform() == Util.OS.WINDOWS) {
-			try (RandomAccessFile pipe = new RandomAccessFile("\\\\.\\pipe\\discord-ipc-" + i, "rw")) {
+			try (RandomAccessFile pipe = new RandomAccessFile(path, "rw")) {
 				talk(pipe, pipe);
 			}
 			return;
 		}
-		String dir = Stream.of("XDG_RUNTIME_DIR", "TMPDIR", "TMP", "TEMP").map(System::getenv).filter(Objects::nonNull).findFirst().orElse("/tmp");
-		try (SocketChannel socket = SocketChannel.open(UnixDomainSocketAddress.of(dir + "/discord-ipc-" + i))) {
+		try (SocketChannel socket = SocketChannel.open(UnixDomainSocketAddress.of(path))) {
 			talk(new DataInputStream(Channels.newInputStream(socket)), new DataOutputStream(Channels.newOutputStream(socket)));
 		}
 	}
