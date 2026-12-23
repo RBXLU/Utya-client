@@ -4,5 +4,6 @@
 	"key.utya.zoom": "Zoom (hold)",
 	"key.utya.mark": "Place waypoint",
 	"key.utya.freelook": "Free look (hold)",
-	"key.utya.lock": "Lock slot"
+	"key.utya.lock": "Lock slot",
+	"key.utya.phrases": "Quick phrase (hold to choose)"
 }

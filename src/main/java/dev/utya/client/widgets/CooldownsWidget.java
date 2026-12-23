@@ -8,6 +8,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
+import dev.utya.client.util.Rules;
 import dev.utya.client.util.Theme;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -39,7 +40,7 @@ public class CooldownsWidget extends Widget {
 
 	@Override
 	protected boolean visible() {
-		return mc.player != null && !((ItemCooldownsAccessor) mc.player.getCooldowns()).utya$cooldowns().isEmpty();
+		return !Rules.funtime() && mc.player != null && !((ItemCooldownsAccessor) mc.player.getCooldowns()).utya$cooldowns().isEmpty();
 	}
 
 	@Override

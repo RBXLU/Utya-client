@@ -16,6 +16,7 @@ import dev.utya.client.setting.ColorSetting;
 import dev.utya.client.setting.ModeSetting;
 import dev.utya.client.setting.NumSetting;
 import dev.utya.client.setting.Setting;
+import dev.utya.client.setting.TextSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
@@ -61,6 +62,7 @@ public class ClickGui extends Screen {
 	private boolean closing, enabledOnly;
 	private @Nullable Slider dragging;
 	private @Nullable Module binding;
+	private @Nullable TextSetting typing;
 
 	public ClickGui(@Nullable Screen parent) {
 		super(Component.literal("Utya Client"));
@@ -511,6 +513,17 @@ public class ClickGui extends Screen {
 				Render2D.circle(g, x + w * c.get(), ty, 3.3f, 0xFF000000 | c.rgb());
 				if (active) slider(c, x, ty - 7, w, v -> c.set((float) v));
 			}
+			case TextSetting text -> {
+				boolean focus = typing == text;
+				float fw = w * 0.68f, fx = x + w - fw;
+				String v = focus ? text.get() : Font2D.MEDIUM.ellipsis(text.get(), 6.5f, fw - 14);
+				while (Font2D.MEDIUM.width(v, 6.5f) > fw - 14) v = v.substring(1);
+				Render2D.roundRect(g, fx, y + 3, fw, 14, 7, Theme.FIELD);
+				Render2D.border(g, fx, y + 3, fw, 14, 7, focus ? Theme.ACCENT : Theme.BORDER);
+				Font2D.MEDIUM.draw(g, v, fx + 7, y + 10, 6.5f, focus ? Theme.TEXT : Theme.MUTED);
+				if (focus) Render2D.rect(g, fx + 7.5f + Font2D.MEDIUM.width(v, 6.5f), y + 6, 0.8f, 8, Theme.ACCENT);
+				if (active) areas.add(new Area(x - 4, y, w + 8, h, true, () -> typing = text, () -> text.set("")));
+			}
 			default -> {
 			}
 		}
@@ -615,6 +628,7 @@ public class ClickGui extends Screen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (closing) return true;
+		typing = null;
 		mouseX = (float) event.x() / scale;
 		mouseY = (float) event.y() / scale;
 		for (Area a : areas.reversed()) {
@@ -652,6 +666,11 @@ public class ClickGui extends Screen {
 		if (binding != null) {
 			binding.key = key == InputConstants.KEY_ESCAPE || key == InputConstants.KEY_BACKSPACE || key == InputConstants.KEY_DELETE ? -1 : key;
 			binding = null;
+		} else if (typing != null) {
+			String text = typing.get();
+			if (key == InputConstants.KEY_BACKSPACE) typing.set(event.hasControlDown() || text.isEmpty() ? "" : text.substring(0, text.length() - 1));
+			else if (event.isPaste()) typing.set(text + minecraft.keyboardHandler.getClipboard());
+			else if (event.isEscape() || event.isConfirmation()) typing = null;
 		} else if (key == InputConstants.KEY_ESCAPE) {
 			if (query.isEmpty()) onClose();
 			query = "";
@@ -665,7 +684,8 @@ public class ClickGui extends Screen {
 
 	@Override
 	public boolean charTyped(CharacterEvent event) {
-		if (closing || binding != null || Character.isISOControl(event.codepoint()) || query.length() > 24) return false;
+		if (typing != null) typing.set(typing.get() + Character.toString(event.codepoint()));
+		if (closing || typing != null || binding != null || Character.isISOControl(event.codepoint()) || query.length() > 24) return false;
 		query += Character.toString(event.codepoint());
 		scrollTarget = 0;
 		return true;

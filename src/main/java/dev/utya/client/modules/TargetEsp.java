@@ -12,6 +12,7 @@ import dev.utya.client.util.Fx;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Ribbons;
+import dev.utya.client.util.Rules;
 import dev.utya.client.util.Target;
 import dev.utya.client.widgets.TargetWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -38,7 +39,7 @@ public class TargetEsp extends Module {
 
 	private @Nullable LivingEntity target() {
 		LivingEntity t = Target.fight();
-		return enabled && !Modules.FOCUS.hidesCombat() && t != null && mc.player != null && Target.fresh() && !t.isDeadOrDying() && !t.isInvisibleTo(mc.player) ? t : null;
+		return enabled && !Rules.funtime() && !Modules.FOCUS.hidesCombat() && t != null && mc.player != null && Target.fresh() && !t.isDeadOrDying() && !t.isInvisibleTo(mc.player) ? t : null;
 	}
 
 	private int rgb(LivingEntity t, float offset) {

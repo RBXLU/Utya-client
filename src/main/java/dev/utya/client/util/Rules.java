@@ -22,11 +22,22 @@ public final class Rules {
 		}));
 		ClientPlayNetworking.registerGlobalReceiver(TYPE, (payload, context) -> optOut = true);
 		ClientPlayConnectionEvents.INIT.register((handler, mc) -> optOut = false);
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> {
+			if (funtime()) Toasts.push(Utya.COOL, "Правила FunTime", "Метка цели, тиммейты, перезарядки и автоинструмент здесь выключены");
+		});
 	}
 
 	public static boolean strict() {
+		return optOut || on("hypixel");
+	}
+
+	public static boolean funtime() {
+		return on("funtime");
+	}
+
+	private static boolean on(String name) {
 		ServerData server = Minecraft.getInstance().getCurrentServer();
-		return optOut || server != null && server.ip.toLowerCase(Locale.ROOT).contains("hypixel");
+		return server != null && server.ip.toLowerCase(Locale.ROOT).contains(name);
 	}
 
 	private record OptOut() implements CustomPacketPayload {

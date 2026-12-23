@@ -96,7 +96,7 @@ public final class Profiles {
 		JsonObject root = new JsonObject(), settings = new JsonObject();
 		root.addProperty("mode", active.name());
 		root.add("state", snapshot());
-		ALL.forEach(m -> settings.add(m.id, m.settingsJson()));
+		ALL.stream().filter(m -> m != PHRASES).forEach(m -> settings.add(m.id, m.settingsJson()));
 		root.add("settings", settings);
 		ByteArrayOutputStream bytes = new ByteArrayOutputStream();
 		try (OutputStream out = new DeflaterOutputStream(bytes)) {
@@ -114,7 +114,7 @@ public final class Profiles {
 			JsonObject root = JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
 			JsonObject settings = root.getAsJsonObject("settings"), state = root.getAsJsonObject("state");
 			select(Mode.valueOf(root.get("mode").getAsString()));
-			ALL.stream().filter(m -> settings.has(m.id)).forEach(m -> m.loadSettings(settings.getAsJsonObject(m.id)));
+			ALL.stream().filter(m -> m != PHRASES && settings.has(m.id)).forEach(m -> m.loadSettings(settings.getAsJsonObject(m.id)));
 			apply(state);
 			Config.save();
 			return true;
