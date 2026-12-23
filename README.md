@@ -237,7 +237,7 @@ public void onChannel(PlayerRegisterChannelEvent event) {
 ## Установка
 
 1. Поставь [Fabric Loader](https://fabricmc.net/use/) для Minecraft 26.4.
-2. Положи в `mods` файл `utya-client-0.1.0-beta.jar` и [Fabric API](https://modrinth.com/mod/fabric-api) для 26.4.
+2. Положи в `mods` файл `utya-client-0.1.1-beta.jar` и [Fabric API](https://modrinth.com/mod/fabric-api) для 26.4.
 3. Нужна Java 25.
 
 ## Сборка
