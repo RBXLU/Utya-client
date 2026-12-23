@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EntityRenderer.class)
 abstract class EntityRendererMixin {
 	@Inject(method = "createRenderState(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;", at = @At("RETURN"))
-	private void utya$teamOutline(Entity entity, float partialTicks, CallbackInfoReturnable<EntityRenderState> cir) {
-		int color = Modules.TEAM.outline(entity);
+	private void utya$outline(Entity entity, float partialTicks, CallbackInfoReturnable<EntityRenderState> cir) {
+		int aim = Modules.TRAJECTORIES.outline(entity), color = aim != 0 ? aim : Modules.TEAM.outline(entity);
 		if (color != 0) cir.getReturnValue().outlineColor = ARGB.opaque(color);
 	}
 

@@ -23,7 +23,7 @@ public final class Rules {
 		ClientPlayNetworking.registerGlobalReceiver(TYPE, (payload, context) -> optOut = true);
 		ClientPlayConnectionEvents.INIT.register((handler, mc) -> optOut = false);
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> {
-			if (funtime()) Toasts.push(Utya.COOL, "Правила FunTime", "Метка цели, тиммейты, перезарядки и автоинструмент здесь выключены");
+			if (funtime()) Toasts.push(Utya.COOL, "Правила FunTime", "Метка цели, подсветка игроков, перезарядки и автоинструмент здесь выключены");
 		});
 	}
 
