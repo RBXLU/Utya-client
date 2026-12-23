@@ -22,7 +22,7 @@ public class AutoTool extends Module {
 	public void tick() {
 		if (mc.player == null || mc.level == null) return;
 		Inventory inv = mc.player.getInventory();
-		boolean digging = enabled && !Rules.strict() && mc.options.keyAttack.isDown() && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK;
+		boolean digging = enabled && !Rules.strict() && !Rules.funtime() && mc.options.keyAttack.isDown() && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK;
 		if (!digging) {
 			if (back >= 0 && restore.on()) inv.setSelectedSlot(back);
 			back = -1;

@@ -9,6 +9,7 @@ import dev.utya.client.modules.ChinaHat;
 import dev.utya.client.modules.Cosmetics;
 import dev.utya.client.modules.FreeLook;
 import dev.utya.client.modules.Marks;
+import dev.utya.client.modules.Phrases;
 import dev.utya.client.modules.SlotLock;
 import dev.utya.client.modules.Zoom;
 import dev.utya.client.util.Ribbons;
@@ -56,6 +57,7 @@ public class UtyaClient implements ClientModInitializer {
 		Marks.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.mark", InputConstants.KEY_B, category));
 		FreeLook.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.freelook", InputConstants.KEY_LALT, category));
 		SlotLock.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.lock", InputConstants.KEY_K, category));
+		Phrases.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.phrases", InputConstants.KEY_H, category));
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(Modules.MARKS.command()));
 
 		ClientTickEvents.END_CLIENT_TICK.register(UtyaClient::tick);
@@ -91,6 +93,7 @@ public class UtyaClient implements ClientModInitializer {
 				} else if (m.enabled) m.hud(g);
 			}
 			if (!editor) Modules.ISLAND.draw(g, false);
+			Modules.PHRASES.wheel(g);
 			Toasts.render(g);
 		});
 	}

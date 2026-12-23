@@ -5,6 +5,7 @@ import dev.utya.client.module.Module;
 import dev.utya.client.setting.ColorSetting;
 import dev.utya.client.setting.ModeSetting;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Rules;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Entity;
@@ -25,7 +26,7 @@ public class TeamHighlight extends Module {
 	@Override
 	public void tick() {
 		visible.clear();
-		if (!enabled || mc.player == null || mc.level == null) return;
+		if (!enabled || Rules.funtime() || mc.player == null || mc.level == null) return;
 		for (Player p : mc.level.players()) {
 			if (p == mc.player || p.isInvisible()) continue;
 			int team = teamColor(p);

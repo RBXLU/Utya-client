@@ -47,6 +47,7 @@ import dev.utya.client.modules.LowFire;
 import dev.utya.client.modules.Marks;
 import dev.utya.client.modules.NameProtect;
 import dev.utya.client.modules.NameTags;
+import dev.utya.client.modules.Phrases;
 import dev.utya.client.modules.RainRipples;
 import dev.utya.client.modules.Removals;
 import dev.utya.client.modules.SelfName;
@@ -104,6 +105,7 @@ public final class Modules {
 	public static final AutoTool AUTO_TOOL = new AutoTool();
 	public static final AutoEat AUTO_EAT = new AutoEat();
 	public static final FreeLook FREE_LOOK = new FreeLook();
+	public static final Phrases PHRASES = new Phrases();
 	public static final Trajectories TRAJECTORIES = new Trajectories();
 	public static final SlotLock SLOT_LOCK = new SlotLock();
 	public static final DiscordStatus DISCORD = new DiscordStatus();
@@ -166,6 +168,6 @@ public final class Modules {
 	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BANK, LAST_LIFE, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, FRAMES, TIMER, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, FOCUS, HIT_ANIMATION, HIT_SOUND, TOGGLE_SOUNDS, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
-		ADAPTIVE, BLOCK_ALERT, BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, DISCORD, REMOVALS, NAME_PROTECT, NAME_TAGS, HEALTH_PULSE, LOW_ARMOR,
+		ADAPTIVE, BLOCK_ALERT, BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, PHRASES, DISCORD, REMOVALS, NAME_PROTECT, NAME_TAGS, HEALTH_PULSE, LOW_ARMOR,
 		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, PARADE, SELF_NAME, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
 }
