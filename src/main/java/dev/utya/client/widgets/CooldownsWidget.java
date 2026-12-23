@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -57,7 +57,7 @@ public class CooldownsWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));
 		float y = PAD - 1;

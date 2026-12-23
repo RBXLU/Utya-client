@@ -9,7 +9,7 @@ import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.Arrays;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,7 +54,7 @@ public class ResourcesWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));
 		float x = PAD;

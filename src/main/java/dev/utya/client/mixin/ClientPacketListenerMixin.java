@@ -1,5 +1,6 @@
 package dev.utya.client.mixin;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -9,8 +10,7 @@ import dev.utya.client.util.Tps;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import java.util.Optional;
-import java.util.function.Consumer;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
@@ -39,9 +39,9 @@ abstract class ClientPacketListenerMixin {
 		Modules.COMPANION.explosion(packet.center());
 	}
 
-	@WrapOperation(method = "handleExplosion", at = @At(value = "INVOKE", target = "Ljava/util/Optional;ifPresent(Ljava/util/function/Consumer;)V", ordinal = 1))
-	private void utya$explosionParticle(Optional<?> particle, Consumer<?> spawn, Operation<Void> original, @Local(argsOnly = true) ClientboundExplodePacket packet) {
-		if (!Modules.EXPLOSIONS.replaces(packet)) original.call(particle, spawn);
+	@WrapWithCondition(method = "handleExplosion", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
+	private boolean utya$explosionParticle(ClientLevel level, ParticleOptions particle, double x, double y, double z, double dx, double dy, double dz, @Local(argsOnly = true) ClientboundExplodePacket packet) {
+		return !Modules.EXPLOSIONS.replaces(packet);
 	}
 
 	@WrapOperation(method = "handleExplosion", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;trackExplosionEffects(Lnet/minecraft/world/phys/Vec3;FILnet/minecraft/util/random/WeightedList;)V"))

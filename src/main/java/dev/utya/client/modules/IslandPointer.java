@@ -16,7 +16,7 @@ import dev.utya.client.util.Utya;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -95,8 +95,8 @@ public class IslandPointer extends Module {
 	private void scan() {
 		ChunkPos center = mc.player.chunkPosition();
 		int r = mc.options.getEffectiveRenderDistance();
-		for (int cx = center.x() - r; cx <= center.x() + r; cx++) {
-			for (int cz = center.z() - r; cz <= center.z() + r; cz++) {
+		for (int cx = center.x - r; cx <= center.x + r; cx++) {
+			for (int cz = center.z - r; cz <= center.z + r; cz++) {
 				LevelChunk chunk = level.getChunkSource().getChunk(cx, cz, false);
 				if (chunk == null) continue;
 				LevelChunkSection[] sections = chunk.getSections();
@@ -123,8 +123,7 @@ public class IslandPointer extends Module {
 	private @Nullable Island detectOwn() {
 		PlayerTeam team = mc.player.getTeam();
 		boolean colored = islands.stream().map(i -> i.team).distinct().count() > 1;
-		if (colored && team != null && team.getColor().isPresent()) {
-			int rgb = team.getColor().get().rgb();
+		if (colored && team != null && team.getColor().getColor() instanceof Integer rgb) {
 			return islands.stream().min((a, b) -> a.team.distance(rgb) - b.team.distance(rgb)).orElse(null);
 		}
 		return islands.stream().filter(i -> i.bed.distToCenterSqr(mc.player.position()) < 576).findFirst().orElse(null);
@@ -155,7 +154,7 @@ public class IslandPointer extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (mc.player == null || !active()) return;
 		Vec3 mid = centroid();
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f;
@@ -180,7 +179,7 @@ public class IslandPointer extends Module {
 		}
 	}
 
-	private void label(GuiGraphicsExtractor g, Island island, float x, float y, int distance) {
+	private void label(GuiGraphics g, Island island, float x, float y, int distance) {
 		String dist = Lang.tr("%d м").formatted(distance);
 		float nw = Font2D.BOLD.width(island.team.title, 7), w = nw + Font2D.MEDIUM.width(dist, 7) + 21, h = 14;
 		float lx = Math.clamp(x - w / 2, 2, g.guiWidth() - w - 2), ly = Math.min(y < 24 ? y + 7 : y - 21, g.guiHeight() - h - 2);

@@ -41,7 +41,6 @@ public class TeamHighlight extends Module {
 		DyedItemColor armor = p.getItemBySlot(EquipmentSlot.CHEST).get(DataComponents.DYED_COLOR);
 		if (armor == null) armor = p.getItemBySlot(EquipmentSlot.HEAD).get(DataComponents.DYED_COLOR);
 		if (armor != null) return armor.rgb() & 0xFFFFFF;
-		PlayerTeam team = p.getTeam();
-		return team != null && team.getColor().isPresent() ? team.getColor().get().rgb() & 0xFFFFFF : -1;
+		return p.getTeam() instanceof PlayerTeam team && team.getColor().getColor() instanceof Integer rgb ? rgb : -1;
 	}
 }

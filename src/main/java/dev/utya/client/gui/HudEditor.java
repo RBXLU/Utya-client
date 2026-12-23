@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -43,13 +43,13 @@ public class HudEditor extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g) {
+	public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
 		g.fill(0, 0, width, height, ARGB.multiplyAlpha(0x66000000, open.get()));
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		float a = open.update(1, 0.2f), mx = g.mouseX(), my = g.mouseY();
+	public void render(GuiGraphics g, int mx, int my, float partial) {
+		float a = open.update(1, 0.2f);
 		Widget hovered = drag.dragging != null ? drag.dragging : WidgetDrag.at(mx, my, false);
 		Render2D.push(a);
 		drag.guides(g);
@@ -66,7 +66,7 @@ public class HudEditor extends Screen {
 		if (hovered != null || chipAt(mx, my) != null) g.requestCursor(drag.dragging != null ? CursorTypes.RESIZE_ALL : CursorTypes.POINTING_HAND);
 	}
 
-	private void label(GuiGraphicsExtractor g, Widget w, float t) {
+	private void label(GuiGraphics g, Widget w, float t) {
 		String text = w.name + "  " + Math.round(w.size.f() * 100) + "%";
 		float tw = Font2D.MEDIUM.width(text, 7) + 12, x = Math.clamp(w.left + w.width / 2 - tw / 2, 2, width - tw - 2);
 		float y = w.top > 20 ? w.top - 17 : w.top + w.height + 5;
@@ -76,7 +76,7 @@ public class HudEditor extends Screen {
 		Render2D.pop();
 	}
 
-	private void pill(GuiGraphicsExtractor g, String text, float cx, float y) {
+	private void pill(GuiGraphics g, String text, float cx, float y) {
 		float w = Font2D.MEDIUM.width(text, 7) + 18;
 		Render2D.shadow(g, cx - w / 2, y + 1, w, 16, 5, 0x59000000);
 		Render2D.roundRect(g, cx - w / 2, y, w, 16, 8, Theme.WIDGET);
@@ -84,7 +84,7 @@ public class HudEditor extends Screen {
 		Font2D.MEDIUM.drawCentered(g, text, cx, y + 8, 7, Theme.MUTED);
 	}
 
-	private void chips(GuiGraphicsExtractor g, float mx, float my) {
+	private void chips(GuiGraphics g, float mx, float my) {
 		layout().forEach((w, pos) -> {
 			float x = pos[0], y = pos[1], cw = chipWidth(w), on = anim(w.id + "#on").update(w.enabled ? 1 : 0, 0.25f);
 			float hover = anim(w.id + "#hover").update(mx >= x && mx < x + cw && my >= y && my < y + CHIP ? 1 : 0, 0.3f);
@@ -142,8 +142,8 @@ public class HudEditor extends Screen {
 		float mx = (float) event.x(), my = (float) event.y();
 		Widget chip = chipAt(mx, my), w = WidgetDrag.at(mx, my, false);
 		if (chip != null) chip.toggle();
-		else if (w != null && event.isRightMouse()) w.enabled = false;
-		else if (w != null && event.isLeftMouse()) drag.start(w, mx, my);
+		else if (w != null && event.button() == 1) w.enabled = false;
+		else if (w != null && event.button() == 0) drag.start(w, mx, my);
 		else return false;
 		return true;
 	}
@@ -173,6 +173,6 @@ public class HudEditor extends Screen {
 	@Override
 	public void onClose() {
 		Config.save();
-		minecraft.gui.setScreen(parent);
+		minecraft.setScreen(parent);
 	}
 }

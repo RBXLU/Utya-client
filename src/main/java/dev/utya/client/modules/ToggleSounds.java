@@ -18,6 +18,6 @@ public class ToggleSounds extends Module {
 	}
 
 	public void play(boolean active) {
-		if (enabled) mc.getSoundManager().play(SimpleSoundInstance.forUI(active ? ON : OFF, pitch.f(), volume.f()));
+		if (enabled) mc.getSoundManager().play(SimpleSoundInstance.forUI((active ? ON : OFF).value(), pitch.f(), volume.f()));
 	}
 }

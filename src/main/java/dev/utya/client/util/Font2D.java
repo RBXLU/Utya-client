@@ -3,7 +3,7 @@ package dev.utya.client.util;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.blaze3d.textures.GpuTexture;
 import dev.utya.client.UtyaClient;
 import it.unimi.dsi.fastutil.ints.Int2FloatOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -11,9 +11,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.font.providers.FreeTypeUtil;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import org.jspecify.annotations.Nullable;
@@ -49,7 +49,7 @@ public enum Font2D {
 		return w * size;
 	}
 
-	public void draw(GuiGraphicsExtractor g, String text, float x, float cy, float size, int color) {
+	public void draw(GuiGraphics g, String text, float x, float cy, float size, int color) {
 		int c = Render2D.tint(color);
 		text = Lang.tr(text);
 		if (text.isEmpty() || ARGB.alpha(c) == 0) return;
@@ -65,15 +65,15 @@ public enum Font2D {
 		Render2D.exit(g);
 	}
 
-	public void drawRight(GuiGraphicsExtractor g, String text, float right, float cy, float size, int color) {
+	public void drawRight(GuiGraphics g, String text, float right, float cy, float size, int color) {
 		draw(g, text, right - width(text, size), cy, size, color);
 	}
 
-	public void drawCentered(GuiGraphicsExtractor g, String text, float cx, float cy, float size, int color) {
+	public void drawCentered(GuiGraphics g, String text, float cx, float cy, float size, int color) {
 		draw(g, text, cx - width(text, size) / 2, cy, size, color);
 	}
 
-	public void icon(GuiGraphicsExtractor g, char icon, float cx, float cy, float size, float angle, int color) {
+	public void icon(GuiGraphics g, char icon, float cx, float cy, float size, float angle, int color) {
 		int c = Render2D.tint(color);
 		if (ARGB.alpha(c) == 0) return;
 		float k = Render2D.enter(g);
@@ -126,8 +126,8 @@ public enum Font2D {
 	private record Glyph(int u, int v, int w, int h, int left, int top) {
 		static final Glyph EMPTY = new Glyph(0, 0, 0, 0, 0, 0);
 
-		void blit(GuiGraphicsExtractor g, Atlas atlas, int x, int base, int color) {
-			if (w > 0) g.blit(GuiPipeline.TEXTURED, atlas.id, x + left, base - top, u, v, w, h, w, h, atlas.size, atlas.size, color);
+		void blit(GuiGraphics g, Atlas atlas, int x, int base, int color) {
+			if (w > 0) g.blit(RenderPipelines.GUI_TEXTURED, atlas.id, x + left, base - top, u, v, w, h, w, h, atlas.size, atlas.size, color);
 		}
 	}
 
@@ -155,7 +155,7 @@ public enum Font2D {
 			FT_Face f = face();
 			if (pixels != px) FreeType.FT_Set_Pixel_Sizes(f, 0, pixels = px);
 			int index = FreeType.FT_Get_Char_Index(f, cp);
-			if (index == 0 || FreeType.FT_Load_Glyph(f, index, FreeType.FT_LOAD_RENDER | FreeType.FT_LOAD_TARGET_LIGHT) != 0) return Glyph.EMPTY;
+			if (index == 0 || FreeType.FT_Load_Glyph(f, index, FreeType.FT_LOAD_RENDER | FreeType.FT_FT_LOAD_TARGET_LIGHT) != 0) return Glyph.EMPTY;
 			FT_GlyphSlot slot = f.glyph();
 			FT_Bitmap bitmap = slot.bitmap();
 			int w = bitmap.width(), h = bitmap.rows(), pitch = bitmap.pitch();
@@ -169,7 +169,7 @@ public enum Font2D {
 			ByteBuffer buffer = bitmap.buffer(pitch * h);
 			try (NativeImage image = new NativeImage(w + 2, h + 2, true)) {
 				for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) image.setPixel(i + 1, j + 1, (buffer.get(j * pitch + i) & 0xFF) << 24 | 0xFFFFFF);
-				image.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), texture, 0, 0, x, y);
+				RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture, image, 0, 0, x, y, w + 2, h + 2, 0, 0);
 			}
 			Glyph glyph = new Glyph(x + 1, y + 1, w, h, slot.bitmap_left(), slot.bitmap_top());
 			x += w + 2;

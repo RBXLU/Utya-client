@@ -7,7 +7,7 @@ import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.Arrays;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 public class FrameWidget extends Widget {
 	private final float[] peaks = new float[48];
@@ -50,7 +50,7 @@ public class FrameWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		if (preview || !enabled || mc.isPaused()) last = 0;
 		else sample(System.nanoTime());
 		panel(g, w, h);

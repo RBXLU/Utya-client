@@ -9,15 +9,14 @@ import dev.utya.client.util.Utya;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.WorldOptionsScreen;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.ShareToLanScreen;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.social.SocialInteractionsScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.chat.report.Report;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -37,13 +36,13 @@ public class UtyaPauseScreen extends UiScreen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g) {
-		if (minecraft.gui.screen() == this) extractBlurredBackground(g);
+	public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+		if (minecraft.screen == this) renderBlurredBackground(g);
 		g.fill(0, 0, width, height, ARGB.multiplyAlpha(0x8007080B, open.get()));
 	}
 
 	@Override
-	protected void draw(GuiGraphicsExtractor g) {
+	protected void draw(GuiGraphics g) {
 		List<Entry> entries = entries();
 		float rows = (entries.size() + 1) / 2, h = 58 + ROW + 4 + GAP + rows * (ROW + GAP) + 10 + ROW + 22;
 		float t = open.get(), x = Math.round((vw - W) / 2), y = Math.round((vh - h) / 2 + (1 - t) * 10);
@@ -68,7 +67,7 @@ public class UtyaPauseScreen extends UiScreen {
 		Render2D.pop();
 	}
 
-	private void header(GuiGraphicsExtractor g, float x, float y, float w) {
+	private void header(GuiGraphics g, float x, float y, float w) {
 		Utya.COOL.draw(g, x - 3, y - 3, 34, 1);
 		Font2D.BOLD.draw(g, "Пауза", x + 36, y + 9, 12, Theme.TEXT);
 		ServerData server = minecraft.getCurrentServer();
@@ -85,7 +84,7 @@ public class UtyaPauseScreen extends UiScreen {
 		Font2D.MEDIUM.draw(g, ping, px + 16, y + 14, 7, color);
 	}
 
-	private void leave(GuiGraphicsExtractor g, float x, float y, float w) {
+	private void leave(GuiGraphics g, float x, float y, float w) {
 		String text = CommonComponents.disconnectButtonLabel(minecraft.isLocalServer()).getString();
 		float t = hover("leave", x, y, w, ROW);
 		Render2D.roundRect(g, x, y, w, ROW, 7, ARGB.srgbLerp(t, Render2D.alpha(Theme.BAD, 0.08f), Render2D.alpha(Theme.BAD, 0.2f)));
@@ -94,19 +93,19 @@ public class UtyaPauseScreen extends UiScreen {
 		Font2D.ICON.icon(g, Icons.LOGOUT, x + (w - tw) / 2 + 4, y + ROW / 2, 8.5f, 0, Theme.BAD);
 		Font2D.MEDIUM.draw(g, text, x + (w - tw) / 2 + 15, y + ROW / 2, 7.5f, ARGB.srgbLerp(t, Theme.TEXT, Theme.BAD));
 		click(x, y, w, ROW, () -> minecraft.getReportingContext().draftReportHandled(minecraft, this,
-			() -> minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE), true, Report::isUnreportableLater));
+			() -> minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE), true));
 	}
 
 	private List<Entry> entries() {
 		List<Entry> list = new ArrayList<>();
-		list.add(new Entry(Icons.SETTINGS, "Настройки", () -> minecraft.gui.setScreen(new OptionsScreen(this, minecraft.options))));
-		list.add(new Entry(Icons.LAYERS, "Модули", () -> minecraft.gui.setScreen(new ClickGui(this))));
-		list.add(new Entry(Icons.MOVE, "Редактор HUD", () -> minecraft.gui.setScreen(new HudEditor(this))));
+		list.add(new Entry(Icons.SETTINGS, "Настройки", () -> minecraft.setScreen(new OptionsScreen(this, minecraft.options))));
+		list.add(new Entry(Icons.LAYERS, "Модули", () -> minecraft.setScreen(new ClickGui(this))));
+		list.add(new Entry(Icons.MOVE, "Редактор HUD", () -> minecraft.setScreen(new HudEditor(this))));
 		if (minecraft.player == null) return list;
-		list.add(new Entry(Icons.TROPHY, "Достижения", () -> minecraft.gui.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements(), this))));
-		list.add(new Entry(Icons.CHART, "Статистика", () -> minecraft.gui.setScreen(new StatsScreen(this, minecraft.player.getStats()))));
-		if (minecraft.level != null) list.add(new Entry(Icons.EARTH, "Мир и сеть", () -> minecraft.gui.setScreen(new WorldOptionsScreen(this, minecraft.level))));
-		if (minecraft.isMultiplayerServer()) list.add(new Entry(Icons.USERS, "Игроки", () -> minecraft.gui.setScreen(new SocialInteractionsScreen(this))));
+		list.add(new Entry(Icons.TROPHY, "Достижения", () -> minecraft.setScreen(new AdvancementsScreen(minecraft.player.connection.getAdvancements(), this))));
+		list.add(new Entry(Icons.CHART, "Статистика", () -> minecraft.setScreen(new StatsScreen(this, minecraft.player.getStats()))));
+		if (minecraft.hasSingleplayerServer() && !minecraft.getSingleplayerServer().isPublished()) list.add(new Entry(Icons.EARTH, Component.translatable("menu.shareToLan").getString(), () -> minecraft.setScreen(new ShareToLanScreen(this))));
+		else list.add(new Entry(Icons.USERS, "Игроки", () -> minecraft.setScreen(new SocialInteractionsScreen(this))));
 		dialog().ifPresent(d -> list.add(new Entry(Icons.LINK, d.value().common().computeExternalTitle().getString(), () -> minecraft.player.connection.showDialog(d, this))));
 		return list;
 	}
@@ -120,7 +119,7 @@ public class UtyaPauseScreen extends UiScreen {
 
 	@Override
 	public void onClose() {
-		minecraft.gui.setScreen(null);
+		minecraft.setScreen(null);
 		minecraft.mouseHandler.grabMouse();
 	}
 

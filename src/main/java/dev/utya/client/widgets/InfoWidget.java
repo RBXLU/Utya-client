@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,7 +84,7 @@ public class InfoWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));
 		float y = PAD - 1;

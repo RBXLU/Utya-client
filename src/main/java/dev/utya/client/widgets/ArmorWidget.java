@@ -9,7 +9,7 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -66,7 +66,7 @@ public class ArmorWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));
 		float y = PAD - 1;

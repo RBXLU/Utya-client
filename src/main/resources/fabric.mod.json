@@ -12,10 +12,11 @@
 		"client": ["dev.utya.client.UtyaClient"]
 	},
 	"mixins": ["utya.mixins.json"],
+	"accessWidener": "utya.accesswidener",
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4",
-		"java": ">=25",
+		"minecraft": "1.21.11",
+		"java": ">=21",
 		"fabric-api": "*"
 	}
 }

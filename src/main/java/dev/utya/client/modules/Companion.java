@@ -13,7 +13,7 @@ import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Utya;
 import net.minecraft.client.Camera;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -55,7 +55,7 @@ public class Companion extends Module {
 		moodUntil = System.currentTimeMillis() + ms;
 		phrase = text;
 		phraseAt = System.currentTimeMillis();
-		if (sound && quack.on()) mc.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK, 1.1f, 0.8f));
+		if (sound && quack.on()) mc.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK.value(), 1.1f, 0.8f));
 	}
 
 	private void set(Utya m) {
@@ -81,9 +81,9 @@ public class Companion extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (!enabled || mc.player == null) return;
-		Camera cam = mc.gameRenderer.mainCamera();
+		Camera cam = mc.gameRenderer.getMainCamera();
 		boolean first = !cam.isDetached();
 		if (first && !firstPerson.on()) {
 			pos = null;

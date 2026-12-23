@@ -5,7 +5,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SingleQuadParticle;
-import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
+import net.minecraft.client.renderer.state.QuadParticleRenderState;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -149,8 +149,8 @@ public final class Fx {
 		}
 
 		@Override
-		protected int getLightCoords(float a) {
-			return lit ? super.getLightCoords(a) : 0xF000F0;
+		protected int getLightColor(float a) {
+			return lit ? super.getLightColor(a) : 0xF000F0;
 		}
 	}
 }

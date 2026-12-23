@@ -16,7 +16,7 @@ public final class Rules {
 	private static volatile boolean optOut;
 
 	public static void register() {
-		PayloadTypeRegistry.clientboundPlay().register(TYPE, StreamCodec.<FriendlyByteBuf, OptOut>of((buf, payload) -> {}, buf -> {
+		PayloadTypeRegistry.playS2C().register(TYPE, StreamCodec.<FriendlyByteBuf, OptOut>of((buf, payload) -> {}, buf -> {
 			buf.skipBytes(buf.readableBytes());
 			return new OptOut();
 		}));

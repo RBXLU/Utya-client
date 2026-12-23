@@ -9,7 +9,7 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Toasts;
 import dev.utya.client.util.Utya;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -40,7 +40,7 @@ public class DeathPoint extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (point == null || dead || mc.player == null || mc.level.dimension() != dimension) return;
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f;
 		float[] d = Render2D.project(point.add(0, 1, 0), cx, cy);

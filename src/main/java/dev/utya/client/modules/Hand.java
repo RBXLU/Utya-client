@@ -30,9 +30,9 @@ public class Hand extends Module {
 		if (!enabled) return;
 		int invert = arm == HumanoidArm.RIGHT ? 1 : -1;
 		pose.translate(invert * x.f(), y.f() - (arm != mc.options.mainHand().get() ? offhand.f() : 0), z.f());
-		pose.rotateDegrees(Axis.XP, rx.f());
-		pose.rotateDegrees(Axis.YP, invert * ry.f());
-		pose.rotateDegrees(Axis.ZP, invert * rz.f());
+		pose.mulPose(Axis.XP.rotationDegrees(rx.f()));
+		pose.mulPose(Axis.YP.rotationDegrees(invert * ry.f()));
+		pose.mulPose(Axis.ZP.rotationDegrees(invert * rz.f()));
 		pose.scale(scale.f(), scale.f(), scale.f());
 	}
 

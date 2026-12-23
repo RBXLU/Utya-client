@@ -5,7 +5,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
 public class InventoryWidget extends Widget {
@@ -26,7 +26,7 @@ public class InventoryWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		for (int i = 0; i < 27; i++) {
 			Render2D.roundRect(g, PAD + i % 9 * CELL + 1, PAD + i / 9 * CELL + 1, CELL - 2, CELL - 2, 4, 0x0DFFFFFF);

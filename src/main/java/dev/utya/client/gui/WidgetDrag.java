@@ -6,7 +6,7 @@ import dev.utya.client.module.Widget;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import org.jspecify.annotations.Nullable;
 
 public final class WidgetDrag {
@@ -53,7 +53,7 @@ public final class WidgetDrag {
 		return w != null;
 	}
 
-	public void guides(GuiGraphicsExtractor g) {
+	public void guides(GuiGraphics g) {
 		int width = g.guiWidth(), height = g.guiHeight();
 		Render2D.rect(g, width / 2f - 0.5f, 0, 1, height, Render2D.alpha(Theme.ACCENT, guideX.update(dragging != null && snapX ? 0.6f : 0, 0.3f)));
 		Render2D.rect(g, 0, height / 2f - 0.5f, width, 1, Render2D.alpha(Theme.ACCENT, guideY.update(dragging != null && snapY ? 0.6f : 0, 0.3f)));

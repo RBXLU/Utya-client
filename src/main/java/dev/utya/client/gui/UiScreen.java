@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.DoubleConsumer;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -35,7 +35,7 @@ public abstract class UiScreen extends Screen {
 		this.minH = minH;
 	}
 
-	protected abstract void draw(GuiGraphicsExtractor g);
+	protected abstract void draw(GuiGraphics g);
 
 	@Override
 	protected void init() {
@@ -43,13 +43,13 @@ public abstract class UiScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
+	public void render(GuiGraphics g, int mx, int my, float partial) {
 		areas.clear();
 		scale = Math.min(1, Math.min(width / minW, height / minH));
 		vw = width / scale;
 		vh = height / scale;
-		mouseX = g.mouseX() / scale;
-		mouseY = g.mouseY() / scale;
+		mouseX = mx / scale;
+		mouseY = my / scale;
 		open.update(1, 0.15f);
 		g.pose().pushMatrix();
 		g.pose().scale(scale, scale);
@@ -86,7 +86,7 @@ public abstract class UiScreen extends Screen {
 		return Anim.since(opened + index * 45L, 420);
 	}
 
-	protected void button(GuiGraphicsExtractor g, float x, float y, float w, float h, char icon, String text, boolean enabled, Runnable action) {
+	protected void button(GuiGraphics g, float x, float y, float w, float h, char icon, String text, boolean enabled, Runnable action) {
 		float t = enabled ? hover(text, x, y, w, h) : 0;
 		Ui.button(g, x, y, w, h, t, enabled, false);
 		Font2D.ICON.icon(g, icon, x + 13, y + h / 2, 8.5f, 0, enabled ? ARGB.srgbLerp(t, Theme.MUTED, Theme.ACCENT) : Theme.DIM);
@@ -94,7 +94,7 @@ public abstract class UiScreen extends Screen {
 		if (enabled) click(x, y, w, h, action);
 	}
 
-	protected void primary(GuiGraphicsExtractor g, float x, float y, float w, float h, char icon, String text, Runnable action) {
+	protected void primary(GuiGraphics g, float x, float y, float w, float h, char icon, String text, Runnable action) {
 		float t = hover(text, x, y, w, h), r = Math.min(8, h / 2);
 		Render2D.shadow(g, x, y + 2, w, h, 8, Render2D.alpha(Theme.ACCENT, 0.18f + 0.14f * t));
 		Render2D.roundRect(g, x, y, w, h, r, ARGB.srgbLerp(t, Theme.ACCENT, 0xFFFFD66B));
@@ -104,7 +104,7 @@ public abstract class UiScreen extends Screen {
 		click(x, y, w, h, action);
 	}
 
-	protected void toggle(GuiGraphicsExtractor g, Object key, float x, float y, boolean on) {
+	protected void toggle(GuiGraphics g, Object key, float x, float y, boolean on) {
 		float t = anim(key).update(on ? 1 : 0, 0.25f);
 		Render2D.roundRect(g, x, y, 22, 12, 6, ARGB.srgbLerp(t, Theme.OFF, Theme.ACCENT));
 		Render2D.shadow(g, x + 2 + t * 10, y + 2.5f, 8, 8, 2, 0x55000000);
@@ -112,7 +112,7 @@ public abstract class UiScreen extends Screen {
 	}
 
 	protected void playClick() {
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
 	}
 
 	@Override
@@ -120,7 +120,7 @@ public abstract class UiScreen extends Screen {
 		mouseX = (float) event.x() / scale;
 		mouseY = (float) event.y() / scale;
 		for (Area a : areas.reversed()) {
-			if (!event.isLeftMouse() || !a.hit(mouseX, mouseY)) continue;
+			if (event.button() != 0 || !a.hit(mouseX, mouseY)) continue;
 			if (a.drag != null) {
 				drag = a.drag;
 				drag.apply(mouseX);

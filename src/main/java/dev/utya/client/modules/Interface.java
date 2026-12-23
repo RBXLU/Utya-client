@@ -8,7 +8,7 @@ import dev.utya.client.setting.ModeSetting;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 public class Interface extends Module {
 	public final ModeSetting theme = add(new ModeSetting("Тема", Theme.NAMES));
@@ -34,18 +34,18 @@ public class Interface extends Module {
 		return theme.is("Свой цвет") ? 0xFF000000 | custom.rgb() : Theme.COLORS[theme.index()];
 	}
 
-	public void hotbar(GuiGraphicsExtractor g, int x, int y) {
+	public void hotbar(GuiGraphics g, int x, int y) {
 		Render2D.roundRect(g, x, y, 182, 22, 6, Theme.WIDGET);
 		Render2D.border(g, x, y, 182, 22, 6, Theme.BORDER);
 		for (int i = 0; i < 9; i++) Render2D.roundRect(g, x + 3 + i * 20, y + 3, 16, 16, 4, 0x0DFFFFFF);
 	}
 
-	public void selection(GuiGraphicsExtractor g, float x, int y) {
+	public void selection(GuiGraphics g, float x, int y) {
 		Render2D.roundRect(g, x + 2, y + 2, 20, 20, 5, Render2D.alpha(Theme.ACCENT, 0.18f));
 		Render2D.border(g, x + 2, y + 2, 20, 20, 5, Theme.ACCENT);
 	}
 
-	public void offhand(GuiGraphicsExtractor g, int x, int y) {
+	public void offhand(GuiGraphics g, int x, int y) {
 		Render2D.roundRect(g, x, y, 22, 22, 6, Theme.WIDGET);
 		Render2D.border(g, x, y, 22, 22, 6, Theme.BORDER);
 	}

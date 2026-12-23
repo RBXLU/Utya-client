@@ -8,7 +8,7 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Rules;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -40,7 +40,7 @@ public class Trajectories extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (!enabled || Rules.strict() || mc.player == null || mc.level == null) return;
 		float[] p = throwing(mc.player.getItemInHand(InteractionHand.MAIN_HAND));
 		if (p == null) p = throwing(mc.player.getItemInHand(InteractionHand.OFF_HAND));

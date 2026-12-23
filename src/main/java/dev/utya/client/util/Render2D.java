@@ -1,27 +1,26 @@
 package dev.utya.client.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.GpuFormat;
-import com.mojang.renderpearl.api.device.GpuDevice;
-import com.mojang.renderpearl.api.textures.FilterMode;
-import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.blaze3d.textures.TextureFormat;
 import dev.utya.client.UtyaClient;
 import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.renderer.texture.ExternalTextureProvider;
-import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3x2f;
-import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector4f;
 import org.jspecify.annotations.Nullable;
 
@@ -48,7 +47,7 @@ public final class Render2D {
 		return ARGB.multiplyAlpha(color, Math.clamp(alpha, 0, 1));
 	}
 
-	static float enter(GuiGraphicsExtractor g) {
+	static float enter(GuiGraphics g) {
 		Matrix3x2f m = g.pose();
 		float gs = Minecraft.getInstance().getWindow().getGuiScale();
 		k = m.m00() * gs;
@@ -60,7 +59,7 @@ public final class Render2D {
 		return k;
 	}
 
-	static void exit(GuiGraphicsExtractor g) {
+	static void exit(GuiGraphics g) {
 		g.pose().popMatrix();
 	}
 
@@ -72,7 +71,7 @@ public final class Render2D {
 		return y * k + ty;
 	}
 
-	public static void rect(GuiGraphicsExtractor g, float x, float y, float w, float h, int color) {
+	public static void rect(GuiGraphics g, float x, float y, float w, float h, int color) {
 		int c = tint(color);
 		if (w <= 0 || h <= 0 || ARGB.alpha(c) == 0) return;
 		enter(g);
@@ -80,15 +79,15 @@ public final class Render2D {
 		exit(g);
 	}
 
-	public static void roundRect(GuiGraphicsExtractor g, float x, float y, float w, float h, float r, int color) {
+	public static void roundRect(GuiGraphics g, float x, float y, float w, float h, float r, int color) {
 		shape(g, x, y, w, h, r, false, color);
 	}
 
-	public static void border(GuiGraphicsExtractor g, float x, float y, float w, float h, float r, int color) {
+	public static void border(GuiGraphics g, float x, float y, float w, float h, float r, int color) {
 		shape(g, x, y, w, h, r, true, color);
 	}
 
-	private static void shape(GuiGraphicsExtractor g, float x, float y, float w, float h, float r, boolean ring, int color) {
+	private static void shape(GuiGraphics g, float x, float y, float w, float h, float r, boolean ring, int color) {
 		int c = tint(color);
 		if (w <= 0 || h <= 0 || ARGB.alpha(c) == 0) return;
 		enter(g);
@@ -115,12 +114,12 @@ public final class Render2D {
 		exit(g);
 	}
 
-	private static void fill(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int c) {
+	private static void fill(GuiGraphics g, int x0, int y0, int x1, int y1, int c) {
 		if (x1 > x0 && y1 > y0) g.fill(x0, y0, x1, y1, c);
 	}
 
-	private static void corner(GuiGraphicsExtractor g, Identifier tex, int x, int y, int u, int v, int w, int h, int size, int c) {
-		if (w > 0 && h > 0) g.blit(GuiPipeline.TEXTURED, tex, x, y, u, v, w, h, w, h, size, size, c);
+	private static void corner(GuiGraphics g, Identifier tex, int x, int y, int u, int v, int w, int h, int size, int c) {
+		if (w > 0 && h > 0) g.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, u, v, w, h, w, h, size, size, c);
 	}
 
 	private static Identifier corner(float rad, boolean ring) {
@@ -134,7 +133,7 @@ public final class Render2D {
 					float cov = ring ? coverage(i, j, rad, 0) - coverage(i, j, rad, 1) : coverage(i, j, rad, 0);
 					image.setPixel(x, y, Math.round(Math.clamp(cov, 0, 1) * 255) << 24 | 0xFFFFFF);
 				}
-				image.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), texture);
+				RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture, image);
 			}
 			return id;
 		});
@@ -146,11 +145,11 @@ public final class Render2D {
 		return Math.clamp(rad - inset + 0.5f - Mth.sqrt(dx * dx + dy * dy), 0, 1);
 	}
 
-	public static void circle(GuiGraphicsExtractor g, float cx, float cy, float r, int color) {
+	public static void circle(GuiGraphics g, float cx, float cy, float r, int color) {
 		roundRect(g, cx - r, cy - r, r * 2, r * 2, r, color);
 	}
 
-	public static void shadow(GuiGraphicsExtractor g, float x, float y, float w, float h, float blur, int color) {
+	public static void shadow(GuiGraphics g, float x, float y, float w, float h, float blur, int color) {
 		int c = tint(color);
 		if (ARGB.alpha(c) == 0) return;
 		Identifier tex = shadowTexture();
@@ -158,23 +157,23 @@ public final class Render2D {
 		int b = Math.max(1, Math.round(blur * k));
 		int x0 = Math.round(px(x)) - b, y0 = Math.round(py(y)) - b, x1 = Math.round(px(x + w)) + b, y1 = Math.round(py(y + h)) + b;
 		int s = Math.min(2 * b, Math.min(x1 - x0, y1 - y0) / 2), mw = x1 - x0 - 2 * s, mh = y1 - y0 - 2 * s;
-		g.blit(GuiPipeline.TEXTURED, tex, x0, y0, 0, 0, s, s, 32, 32, 64, 64, c);
-		g.blit(GuiPipeline.TEXTURED, tex, x1 - s, y0, 32, 0, s, s, 32, 32, 64, 64, c);
-		g.blit(GuiPipeline.TEXTURED, tex, x0, y1 - s, 0, 32, s, s, 32, 32, 64, 64, c);
-		g.blit(GuiPipeline.TEXTURED, tex, x1 - s, y1 - s, 32, 32, s, s, 32, 32, 64, 64, c);
+		g.blit(RenderPipelines.GUI_TEXTURED, tex, x0, y0, 0, 0, s, s, 32, 32, 64, 64, c);
+		g.blit(RenderPipelines.GUI_TEXTURED, tex, x1 - s, y0, 32, 0, s, s, 32, 32, 64, 64, c);
+		g.blit(RenderPipelines.GUI_TEXTURED, tex, x0, y1 - s, 0, 32, s, s, 32, 32, 64, 64, c);
+		g.blit(RenderPipelines.GUI_TEXTURED, tex, x1 - s, y1 - s, 32, 32, s, s, 32, 32, 64, 64, c);
 		if (mw > 0) {
-			g.blit(GuiPipeline.TEXTURED, tex, x0 + s, y0, 31, 0, mw, s, 2, 32, 64, 64, c);
-			g.blit(GuiPipeline.TEXTURED, tex, x0 + s, y1 - s, 31, 32, mw, s, 2, 32, 64, 64, c);
+			g.blit(RenderPipelines.GUI_TEXTURED, tex, x0 + s, y0, 31, 0, mw, s, 2, 32, 64, 64, c);
+			g.blit(RenderPipelines.GUI_TEXTURED, tex, x0 + s, y1 - s, 31, 32, mw, s, 2, 32, 64, 64, c);
 		}
 		if (mh > 0) {
-			g.blit(GuiPipeline.TEXTURED, tex, x0, y0 + s, 0, 31, s, mh, 32, 2, 64, 64, c);
-			g.blit(GuiPipeline.TEXTURED, tex, x1 - s, y0 + s, 32, 31, s, mh, 32, 2, 64, 64, c);
+			g.blit(RenderPipelines.GUI_TEXTURED, tex, x0, y0 + s, 0, 31, s, mh, 32, 2, 64, 64, c);
+			g.blit(RenderPipelines.GUI_TEXTURED, tex, x1 - s, y0 + s, 32, 31, s, mh, 32, 2, 64, 64, c);
 		}
 		if (mw > 0 && mh > 0) g.fill(x0 + s, y0 + s, x1 - s, y1 - s, c);
 		exit(g);
 	}
 
-	public static void line(GuiGraphicsExtractor g, float x0, float y0, float x1, float y1, float width, int color) {
+	public static void line(GuiGraphics g, float x0, float y0, float x1, float y1, float width, int color) {
 		int c = tint(color);
 		if (ARGB.alpha(c) == 0) return;
 		enter(g);
@@ -190,32 +189,36 @@ public final class Render2D {
 	}
 
 	public static float[] project(Vec3 target, float cx, float cy) {
-		Camera cam = Minecraft.getInstance().gameRenderer.mainCamera();
+		Minecraft mc = Minecraft.getInstance();
+		Camera cam = mc.gameRenderer.getMainCamera();
 		Vec3 eye = cam.position();
-		Vector4f v = cam.getViewRotationProjectionMatrix(new Matrix4f()).transform(new Vector4f((float) (target.x - eye.x), (float) (target.y - eye.y), (float) (target.z - eye.z), 1));
+		Vector4f v = mc.gameRenderer.getProjectionMatrix(mc.gameRenderer.getFov(cam, mc.getDeltaTracker().getGameTimeDeltaPartialTick(true), true)).rotate(cam.rotation().conjugate(new Quaternionf())).transform(new Vector4f((float) (target.x - eye.x), (float) (target.y - eye.y), (float) (target.z - eye.z), 1));
 		float dx = v.w > 0.05f ? v.x / v.w * cx : v.x * 1e4f, dy = v.w > 0.05f ? -v.y / v.w * cy : -v.y * 1e4f;
 		return new float[] {dx, v.w <= 0.05f && Math.abs(dx) + Math.abs(dy) < 1 ? 1 : dy};
 	}
 
-	public static void sprite(GuiGraphicsExtractor g, Identifier tex, float x, float y, float size, int frame, int frameSize, int sheetSize, int color) {
+	public static void sprite(GuiGraphics g, Identifier tex, float x, float y, float size, int frame, int frameSize, int sheetSize, int color) {
 		int perRow = sheetSize / frameSize;
 		image(g, tex, x, y, size, size, frame % perRow * frameSize, frame / perRow * frameSize, frameSize, frameSize, sheetSize, sheetSize, color);
 	}
 
-	public static void image(GuiGraphicsExtractor g, Identifier tex, float x, float y, float w, float h, int u, int v, int uw, int vh, int texW, int texH, int color) {
+	public static void image(GuiGraphics g, Identifier tex, float x, float y, float w, float h, int u, int v, int uw, int vh, int texW, int texH, int color) {
 		int c = tint(color);
 		if (ARGB.alpha(c) == 0) return;
 		enter(g);
-		g.blit(GuiPipeline.TEXTURED, tex, Math.round(px(x)), Math.round(py(y)), u, v, Math.round(w * k), Math.round(h * k), uw, vh, texW, texH, c);
+		g.blit(RenderPipelines.GUI_TEXTURED, tex, Math.round(px(x)), Math.round(py(y)), u, v, Math.round(w * k), Math.round(h * k), uw, vh, texW, texH, c);
 		exit(g);
 	}
 
 	static GpuTexture texture(Identifier id, int w, int h) {
 		GpuDevice device = RenderSystem.getDevice();
-		GpuTexture texture = device.createTexture(id.toString(), 5, GpuFormat.RGBA8_UNORM, w, h, 1, 1);
-		TextureResources res = new TextureResources(texture, device.createTextureView(texture), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
-		Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(res));
-		return texture;
+		AbstractTexture texture = new AbstractTexture() {{
+			texture = device.createTexture(id.toString(), 5, TextureFormat.RGBA8, w, h, 1, 1);
+			textureView = device.createTextureView(texture);
+			sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+		}};
+		Minecraft.getInstance().getTextureManager().register(id, texture);
+		return texture.getTexture();
 	}
 
 	private static Identifier shadowTexture() {
@@ -224,7 +227,7 @@ public final class Render2D {
 			GpuTexture texture = texture(shadow, 64, 64);
 			try (NativeImage image = new NativeImage(64, 64, false)) {
 				for (int j = 0; j < 64; j++) for (int i = 0; i < 64; i++) image.setPixel(i, j, (int) (ramp(i) * ramp(j) * 255) << 24 | 0xFFFFFF);
-				image.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), texture);
+				RenderSystem.getDevice().createCommandEncoder().writeToTexture(texture, image);
 			}
 		}
 		return shadow;

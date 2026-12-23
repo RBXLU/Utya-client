@@ -4,7 +4,7 @@ import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.HudFade;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -43,9 +43,9 @@ public abstract class Widget extends Module {
 
 	protected abstract float h(boolean preview);
 
-	protected abstract void render(GuiGraphicsExtractor g, float w, float h, boolean preview);
+	protected abstract void render(GuiGraphics g, float w, float h, boolean preview);
 
-	public void draw(GuiGraphicsExtractor g, boolean preview) {
+	public void draw(GuiGraphics g, boolean preview) {
 		boolean underTab = !preview && mc.options.keyPlayerList.isDown() && top < g.guiHeight() * 0.4f && Math.abs(left + width / 2 - g.guiWidth() / 2f) < g.guiWidth() * 0.3f;
 		boolean active = enabled && !underTab && (preview || mc.player != null && visible());
 		alpha = appear.update(active, System.nanoTime());
@@ -71,16 +71,16 @@ public abstract class Widget extends Module {
 		g.pose().popMatrix();
 	}
 
-	protected void item(GuiGraphicsExtractor g, ItemStack stack, int x, int y) {
+	protected void item(GuiGraphics g, ItemStack stack, int x, int y) {
 		if (stack.isEmpty()) return;
 		if (alpha >= 0.999f) {
-			g.item(stack, x, y);
+			g.renderItem(stack, x, y);
 			return;
 		}
 		g.pose().pushMatrix();
 		g.pose().translate(x + 8, y + 8);
 		g.pose().scale(alpha, alpha);
-		g.item(stack, -8, -8);
+		g.renderItem(stack, -8, -8);
 		g.pose().popMatrix();
 	}
 
@@ -89,11 +89,11 @@ public abstract class Widget extends Module {
 		y.set((double) (screenH > height ? Math.clamp(top / (screenH - height), 0, 1) : 0));
 	}
 
-	protected static void previewIcon(GuiGraphicsExtractor g, String path, float x, float y, float size) {
+	protected static void previewIcon(GuiGraphics g, String path, float x, float y, float size) {
 		Render2D.image(g, Identifier.withDefaultNamespace("textures/" + path + ".png"), x, y, size, size, 0, 0, 16, 16, 16, 16, 0xFFFFFFFF);
 	}
 
-	protected static void panel(GuiGraphicsExtractor g, float w, float h) {
+	protected static void panel(GuiGraphics g, float w, float h) {
 		Render2D.shadow(g, 0, 1, w, h, 6, 0x59000000);
 		Render2D.roundRect(g, 0, 0, w, h, 7, Theme.WIDGET);
 		Render2D.border(g, 0, 0, w, h, 7, Theme.BORDER);

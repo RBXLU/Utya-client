@@ -1,6 +1,6 @@
 # Utya Client: правила для ИИ-агентов
 
-Клиентский мод с визуалами и утилитами. Fabric, Minecraft 26.4. Маскот — утка Утя.
+Клиентский мод с визуалами и утилитами. Fabric, Minecraft 1.21.11. Маскот — утка Утя.
 
 ## Совместная работа
 
@@ -14,16 +14,16 @@
 
 ## Версии
 
-- Minecraft **26.4**, имена **Mojang** (не yarn).
-- Fabric Loader 0.20.1, Fabric API 0.169.4+26.4, Loom 1.20.2, MixinExtras.
-- Java **25**. Путь к JDK задан в `gradle.properties` (`org.gradle.java.installations.paths`). Если у тебя JDK лежит в другом месте, поправь путь локально, но не коммить эту правку.
+- Minecraft **1.21.11**, имена **Mojang** (не yarn).
+- Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11, Loom 1.20.2 (`fabric-loom-remap`), MixinExtras.
+- Java **21**, сам Gradle запускается на JDK 25.
 
-Многие модели помнят 1.20–1.21 и пишут классы, которых в 26.4 нет. Не угадывай имена: смотри исходники Minecraft (`./gradlew genSources`) или байткод через `javap`. Примеры отличий 26.4:
+Основная разработка идёт в `claude/team` на 26.4. Сюда изменения приходят обычным слиянием этой ветки, а не копированием файлов. Не угадывай имена: смотри исходники Minecraft (`./gradlew genSources`) или байткод через `javap`. Чем 1.21.11 отличается от 26.4:
 
-- `GuiGraphicsExtractor`, а не `GuiGraphics`;
-- `Identifier`, а не `ResourceLocation`;
-- HUD рисуется в `net.minecraft.client.gui.Hud` (методы `extract...`);
-- рендер мира идёт через render state и `SubmitNodeCollector`.
+- `GuiGraphics` и `render(...)`, а не `GuiGraphicsExtractor` и `extract...`;
+- HUD рисуется в `net.minecraft.client.gui.Gui`, а не в `Hud`;
+- цвета неба, тумана и облаков — это `Integer`, а не `Vector3f`;
+- доступ к закрытым классам и методам открывает `utya.accesswidener`.
 
 ## Сборка и запуск
 
@@ -57,7 +57,7 @@
 
 1. Класс в `modules/`, наследник `Module`: `super("Название", "Описание", Category.X, Icons.Y)`.
 2. Настройки через `add(new BoolSetting(...))` и т. п.
-3. Логика в `tick()` и `hud(GuiGraphicsExtractor g)`. `tick()` вызывается и у выключенных модулей, поэтому проверяй `enabled`.
+3. Логика в `tick()` и `hud(GuiGraphics g)`. `tick()` вызывается и у выключенных модулей, поэтому проверяй `enabled`.
 4. Поле в `Modules.java` и запись в списке `ALL`.
 5. Строки названия, описания и настроек добавь в `i18n.tsv` (см. ниже).
 6. Новый миксин впиши в `utya.mixins.json` (список `client`, по алфавиту).

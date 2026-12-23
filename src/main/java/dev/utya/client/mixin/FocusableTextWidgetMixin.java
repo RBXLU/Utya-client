@@ -3,7 +3,7 @@ package dev.utya.client.mixin;
 import dev.utya.client.Modules;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.FocusableTextWidget;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FocusableTextWidget.class)
 public abstract class FocusableTextWidgetMixin {
-	@Inject(method = "extractWidgetRenderState", at = @At("HEAD"), cancellable = true)
-	private void utya$header(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "renderWidget", at = @At("HEAD"), cancellable = true)
+	private void utya$header(GuiGraphics g, int mouseX, int mouseY, float partial, CallbackInfo ci) {
 		FocusableTextWidget w = (FocusableTextWidget) (Object) this;
 		if (!Modules.UI.on(Modules.UI.widgets) || !w.getMessage().getStyle().isBold()) return;
 		String text = w.getMessage().getString().toUpperCase();

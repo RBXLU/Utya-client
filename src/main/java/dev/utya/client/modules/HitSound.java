@@ -49,6 +49,6 @@ public class HitSound extends Module {
 			case "Аккорд" -> CHORD;
 			default -> QUACK;
 		};
-		mc.getSoundManager().play(SimpleSoundInstance.forUI(event, pitch.f(), volume.f()));
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(event.value(), pitch.f(), volume.f()));
 	}
 }

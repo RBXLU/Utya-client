@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.CreditsAndAttributionScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
@@ -85,8 +85,8 @@ public class UtyaTitleScreen extends UiScreen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g) {
-		extractPanorama(g);
+	public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+		renderPanorama(g, partial);
 		g.fill(0, 0, width, height, 0x5008090C);
 		g.pose().pushMatrix();
 		g.pose().translate(0, height).rotate(-Mth.HALF_PI);
@@ -96,34 +96,34 @@ public class UtyaTitleScreen extends UiScreen {
 	}
 
 	@Override
-	protected void draw(GuiGraphicsExtractor g) {
+	protected void draw(GuiGraphics g) {
 		float x = Math.max(22, vw * 0.07f), top = Math.round(vh / 2 - 108);
 		boolean online = minecraft.allowsMultiplayer();
 		logo(g, x, top);
 		float y = top + 62;
-		item(g, 1, x, y, Icons.SERVER, "Сетевая игра", online, true, () -> minecraft.gui.setScreen(minecraft.options.skipMultiplayerWarning ? new JoinMultiplayerScreen(this) : new SafetyScreen(this)));
-		item(g, 2, x, y += ITEM + GAP, Icons.PLAY, "Одиночная игра", true, false, () -> minecraft.gui.setScreen(new SelectWorldScreen(this)));
-		item(g, 3, x, y += ITEM + GAP, Icons.LAYERS, "Модули клиента", true, false, () -> minecraft.gui.setScreen(new ClickGui(this)));
-		item(g, 4, x, y += ITEM + GAP, Icons.SETTINGS, "Настройки", true, false, () -> minecraft.gui.setScreen(new OptionsScreen(this, minecraft.options)));
+		item(g, 1, x, y, Icons.SERVER, "Сетевая игра", online, true, () -> minecraft.setScreen(minecraft.options.skipMultiplayerWarning ? new JoinMultiplayerScreen(this) : new SafetyScreen(this)));
+		item(g, 2, x, y += ITEM + GAP, Icons.PLAY, "Одиночная игра", true, false, () -> minecraft.setScreen(new SelectWorldScreen(this)));
+		item(g, 3, x, y += ITEM + GAP, Icons.LAYERS, "Модули клиента", true, false, () -> minecraft.setScreen(new ClickGui(this)));
+		item(g, 4, x, y += ITEM + GAP, Icons.SETTINGS, "Настройки", true, false, () -> minecraft.setScreen(new OptionsScreen(this, minecraft.options)));
 		item(g, 5, x, y + ITEM + GAP, Icons.POWER, "Выход", true, false, () -> minecraft.getReportingContext().draftReportHandled(minecraft, this, minecraft::stop, true));
 		float cw = Math.min(204, vw - x * 2 - COLUMN - 28);
 		if (cw >= 158) servers(g, vw - x - cw, Math.round(vh / 2 - 82), cw, online);
 		corner(g, x);
 	}
 
-	private void logo(GuiGraphicsExtractor g, float x, float y) {
+	private void logo(GuiGraphics g, float x, float y) {
 		Render2D.push(appear(0));
 		(System.currentTimeMillis() - quacked < 1500 ? Utya.WOW : Utya.COOL).draw(g, x - 6, y - 4, 54, 1);
 		click(x - 4, y - 2, 48, 48, () -> {
 			quacked = System.currentTimeMillis();
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK, 1));
 		});
 		Font2D.BOLD.draw(g, "Utya Client", x + 52, y + 19, 19, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, Lang.tr("Визуальный клиент") + " · Minecraft " + SharedConstants.getCurrentVersion().name(), x + 53, y + 36, 7.5f, Theme.MUTED);
 		Render2D.pop();
 	}
 
-	private void item(GuiGraphicsExtractor g, int index, float x, float y, char icon, String text, boolean enabled, boolean primary, Runnable action) {
+	private void item(GuiGraphics g, int index, float x, float y, char icon, String text, boolean enabled, boolean primary, Runnable action) {
 		float a = appear(index), t = enabled ? hover(text, x, y, COLUMN, ITEM) : 0;
 		x -= (1 - a) * 16;
 		Render2D.push(a);
@@ -140,7 +140,7 @@ public class UtyaTitleScreen extends UiScreen {
 		if (enabled) click(x, y, COLUMN, ITEM, action);
 	}
 
-	private void servers(GuiGraphicsExtractor g, float x, float y, float w, boolean online) {
+	private void servers(GuiGraphics g, float x, float y, float w, boolean online) {
 		float a = appear(3);
 		x += (1 - a) * 16;
 		Render2D.push(a);
@@ -154,11 +154,11 @@ public class UtyaTitleScreen extends UiScreen {
 		float lw = Font2D.MEDIUM.width("Все серверы", 7.5f) + 14, t = hover("all", x, cy, lw + 4, 14);
 		Font2D.MEDIUM.draw(g, "Все серверы", x + 2, cy + 7, 7.5f, ARGB.srgbLerp(t, Theme.MUTED, Theme.ACCENT));
 		Font2D.ICON.icon(g, Icons.ARROW, x + lw - 2 + t * 2, cy + 7.5f, 7.5f, 0, ARGB.srgbLerp(t, Theme.MUTED, Theme.ACCENT));
-		if (online) click(x, cy, lw + 4, 14, () -> minecraft.gui.setScreen(new JoinMultiplayerScreen(this)));
+		if (online) click(x, cy, lw + 4, 14, () -> minecraft.setScreen(new JoinMultiplayerScreen(this)));
 		Render2D.pop();
 	}
 
-	private void card(GuiGraphicsExtractor g, Server s, float x, float y, float w, boolean online) {
+	private void card(GuiGraphics g, Server s, float x, float y, float w, boolean online) {
 		float h = 50, t = online ? hover(s, x, y, w, h) : 0;
 		Render2D.shadow(g, x, y + 3, w, h, 10, 0x40000000);
 		Render2D.roundRect(g, x, y, w, h, 10, ARGB.srgbLerp(t, Render2D.alpha(Theme.CARD, 0.82f), Theme.ELEVATED));
@@ -183,19 +183,19 @@ public class UtyaTitleScreen extends UiScreen {
 		return data.state() == ServerData.State.UNREACHABLE || late ? "Нет связи" : "Проверяю…";
 	}
 
-	private void corner(GuiGraphicsExtractor g, float x) {
+	private void corner(GuiGraphics g, float x) {
 		Render2D.push(appear(6));
-		icon(g, vw - x - 22, 12, Icons.LANGUAGES, () -> minecraft.gui.setScreen(new LanguageSelectScreen(this, minecraft.options, minecraft.getLanguageManager())));
-		icon(g, vw - x - 48, 12, Icons.ACCESS, () -> minecraft.gui.setScreen(new AccessibilityOptionsScreen(this, minecraft.options)));
+		icon(g, vw - x - 22, 12, Icons.LANGUAGES, () -> minecraft.setScreen(new LanguageSelectScreen(this, minecraft.options, minecraft.getLanguageManager())));
+		icon(g, vw - x - 48, 12, Icons.ACCESS, () -> minecraft.setScreen(new AccessibilityOptionsScreen(this, minecraft.options)));
 		Font2D.MEDIUM.draw(g, "Minecraft " + SharedConstants.getCurrentVersion().name() + " · Fabric", x, vh - 9, 6.5f, Theme.DIM);
 		String credits = "Copyright Mojang AB. Do not distribute!";
 		float cw = Font2D.MEDIUM.width(credits, 6.5f), t = hover(credits, vw - x - cw, vh - 15, cw, 12);
 		Font2D.MEDIUM.drawRight(g, credits, vw - x, vh - 9, 6.5f, ARGB.srgbLerp(t, Theme.DIM, Theme.TEXT));
-		click(vw - x - cw, vh - 15, cw, 12, () -> minecraft.gui.setScreen(new CreditsAndAttributionScreen(this)));
+		click(vw - x - cw, vh - 15, cw, 12, () -> minecraft.setScreen(new CreditsAndAttributionScreen(this)));
 		Render2D.pop();
 	}
 
-	private void icon(GuiGraphicsExtractor g, float x, float y, char icon, Runnable action) {
+	private void icon(GuiGraphics g, float x, float y, char icon, Runnable action) {
 		float t = hover(icon, x, y, 22, 22);
 		Render2D.roundRect(g, x, y, 22, 22, 11, ARGB.srgbLerp(t, Render2D.alpha(Theme.CARD, 0.72f), Theme.ELEVATED));
 		Render2D.border(g, x, y, 22, 22, 11, Theme.BORDER);

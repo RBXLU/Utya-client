@@ -24,7 +24,7 @@ public class BagAlert extends Module {
 			previous = 37;
 			return;
 		}
-		if (mc.gui.screen() != null || mc.player.tickCount % 10 != 0 || mc.isPaused()) return;
+		if (mc.screen != null || mc.player.tickCount % 10 != 0 || mc.isPaused()) return;
 		int free = 0;
 		for (ItemStack stack : mc.player.getInventory().getNonEquipmentItems()) if (stack.isEmpty()) free++;
 		if (free <= limit.i() && (previous > limit.i() || free == 0 && previous > 0))

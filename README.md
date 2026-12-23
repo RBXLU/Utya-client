@@ -1,6 +1,6 @@
 # Utya Client
 
-Клиентский мод с визуалами и утилитами для Bed Wars на Hypixel, DexLand и других серверах, который подходит и для обычной игры: выживания, мини-игр, своих серверов. Fabric, Minecraft 26.4.
+Клиентский мод с визуалами и утилитами для Bed Wars на Hypixel, DexLand и других серверах, который подходит и для обычной игры: выживания, мини-игр, своих серверов. Fabric, Minecraft 1.21.11. Версия для 26.4 лежит в ветке `main`.
 
 Меню открывается на **Right Shift**. Печатать можно сразу, без клика по полю: начни набирать «звук» или «остров», и список отфильтруется. Если забыл переключить раскладку, тоже найдёт: «pder» сработает как «звук».
 
@@ -229,11 +229,13 @@ public void onChannel(PlayerRegisterChannelEvent event) {
 
 ## Установка
 
-1. Поставь [Fabric Loader](https://fabricmc.net/use/) для Minecraft 26.4.
-2. Положи в `mods` файл `utya-client-0.1.0-beta.jar` и [Fabric API](https://modrinth.com/mod/fabric-api) для 26.4.
-3. Нужна Java 25.
+1. Поставь [Fabric Loader](https://fabricmc.net/use/) для Minecraft 1.21.11.
+2. Положи в `mods` файл `utya-client-…+mc1.21.11.jar` и [Fabric API](https://modrinth.com/mod/fabric-api) для 1.21.11.
+3. Нужна Java 21 или новее.
 
 ## Сборка
+
+Нужны две Java: JDK 25 для самого Gradle и JDK 21 для компиляции мода.
 
 ```bash
 ./gradlew build

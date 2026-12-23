@@ -9,9 +9,9 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.Comparator;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -52,13 +52,13 @@ public class EffectsWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));
 		float y = PAD - 1;
 		for (MobEffectInstance e : effects) {
 			float cy = y + ROW / 2;
-			g.blitSprite(GuiPipeline.TEXTURED, Hud.getMobEffectSprite(e.getEffect()), (int) PAD, (int) cy - 6, 12, 12, Render2D.tint(0xFFFFFFFF));
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, Gui.getMobEffectSprite(e.getEffect()), (int) PAD, (int) cy - 6, 12, 12, Render2D.tint(0xFFFFFFFF));
 			boolean bad = e.getEffect().value().getCategory() == MobEffectCategory.HARMFUL;
 			Font2D.MEDIUM.draw(g, name(e), PAD + 17, cy, TEXT, bad ? 0xFFFF8080 : Theme.TEXT);
 			Font2D.BOLD.drawRight(g, time(e), w - PAD - 2, cy, TEXT, !e.isInfiniteDuration() && e.getDuration() < 200 ? Theme.ACCENT : Theme.MUTED);

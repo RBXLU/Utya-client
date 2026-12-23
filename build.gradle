@@ -1,11 +1,16 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/utya.accesswidener")
 }
 
 dependencies {
+	mappings loom.officialMojangMappings()
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
@@ -15,10 +20,8 @@ processResources {
 }
 
 java {
-	toolchain.languageVersion = JavaLanguageVersion.of(25)
+	toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
-
-tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
 
 jar {
 	from("LICENSE", "THIRD_PARTY_NOTICES.md")

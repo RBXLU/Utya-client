@@ -25,11 +25,11 @@ public class ItemPhysics extends Module {
 		float turn = state.ageInTicks * 0.25f * spin.f();
 		if (box.getZsize() > 0.0625) {
 			pose.translate(0, -(float) box.minY, 0);
-			pose.rotate(Axis.YP, ground ? state.bobOffset : state.bobOffset + turn);
+			pose.mulPose(Axis.YP.rotation(ground ? state.bobOffset : state.bobOffset + turn));
 			return;
 		}
 		pose.translate(0, (float) box.getZsize() * 0.75f * Math.max(state.count, 1) + 0.01f, 0);
-		pose.rotate(Axis.YP, state.bobOffset);
-		pose.rotate(Axis.XP, ground ? Mth.HALF_PI : Mth.HALF_PI + turn);
+		pose.mulPose(Axis.YP.rotation(state.bobOffset));
+		pose.mulPose(Axis.XP.rotation(ground ? Mth.HALF_PI : Mth.HALF_PI + turn));
 	}
 }

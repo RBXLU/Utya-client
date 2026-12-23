@@ -3,7 +3,7 @@ package dev.utya.client.util;
 import dev.utya.client.Modules;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 public final class Toasts {
 	private static final long LIFE = 4200;
@@ -16,7 +16,7 @@ public final class Toasts {
 		if (LIST.size() > 3) LIST.removeLast();
 	}
 
-	public static void render(GuiGraphicsExtractor g) {
+	public static void render(GuiGraphics g) {
 		long now = System.currentTimeMillis();
 		LIST.removeIf(t -> now - t.start > LIFE);
 		float target = g.guiHeight() - 8 - H;

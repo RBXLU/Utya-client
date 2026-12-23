@@ -19,4 +19,9 @@ abstract class LevelMixin {
 	private void utya$thunder(float a, CallbackInfoReturnable<Float> cir) {
 		if ((Object) this instanceof ClientLevel) cir.setReturnValue(Modules.WEATHER.thunder(cir.getReturnValueF()));
 	}
+
+	@Inject(method = "getDayTime", at = @At("RETURN"), cancellable = true)
+	private void utya$time(CallbackInfoReturnable<Long> cir) {
+		if ((Object) this instanceof ClientLevel) cir.setReturnValue(Modules.TIME.apply(cir.getReturnValueJ()));
+	}
 }

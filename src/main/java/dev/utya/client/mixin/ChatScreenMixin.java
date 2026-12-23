@@ -6,7 +6,7 @@ import dev.utya.client.gui.WidgetDrag;
 import dev.utya.client.module.Widget;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -34,7 +34,7 @@ abstract class ChatScreenMixin extends Screen {
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void utya$press(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-		Widget w = utya$on() && event.isLeftMouse() ? WidgetDrag.at(event.x(), event.y(), true) : null;
+		Widget w = utya$on() && event.button() == 0 ? WidgetDrag.at(event.x(), event.y(), true) : null;
 		if (w == null) return;
 		utya$drag.start(w, event.x(), event.y());
 		cir.setReturnValue(true);
@@ -55,10 +55,10 @@ abstract class ChatScreenMixin extends Screen {
 		return utya$drag.release() || super.mouseReleased(event);
 	}
 
-	@Inject(method = "extractRenderState", at = @At("TAIL"))
-	private void utya$outline(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "render", at = @At("TAIL"))
+	private void utya$outline(GuiGraphics g, int mouseX, int mouseY, float partial, CallbackInfo ci) {
 		if (!utya$on()) return;
-		Widget hovered = utya$drag.dragging != null ? utya$drag.dragging : WidgetDrag.at(g.mouseX(), g.mouseY(), true);
+		Widget hovered = utya$drag.dragging != null ? utya$drag.dragging : WidgetDrag.at(mouseX, mouseY, true);
 		utya$drag.guides(g);
 		for (Widget w : Modules.WIDGETS) {
 			if (w.enabled && w.shown()) Render2D.border(g, w.left - 2.5f, w.top - 2.5f, w.width + 5, w.height + 5, 9, Render2D.alpha(Theme.ACCENT, w == hovered ? 0.85f : 0.2f));

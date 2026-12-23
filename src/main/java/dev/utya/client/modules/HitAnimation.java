@@ -37,37 +37,37 @@ public class HitAnimation extends Module {
 			case "1.7" -> classic(pose, a, arc, k, invert);
 			case "Плавная" -> {
 				pose.translate(invert * -0.1f * arc, 0.05f * arc, -0.1f * half);
-				pose.rotateDegrees(Axis.XP, arc * -50);
-				pose.rotateDegrees(Axis.YP, invert * arc * 12);
+				pose.mulPose(Axis.XP.rotationDegrees(arc * -50));
+				pose.mulPose(Axis.YP.rotationDegrees(invert * arc * 12));
 			}
 			case "Рубящая" -> {
 				pose.translate(0, 0.15f, 0);
-				pose.rotateDegrees(Axis.XP, -half * 110);
+				pose.mulPose(Axis.XP.rotationDegrees(-half * 110));
 				pose.translate(0, -0.15f, 0);
 			}
-			case "Вращение" -> pose.rotateDegrees(Axis.YP, invert * a * 360 * k);
+			case "Вращение" -> pose.mulPose(Axis.YP.rotationDegrees(invert * a * 360 * k));
 			case "Блокхит" -> {
 				block(pose, invert, a);
-				pose.rotateDegrees(Axis.XP, -arc * 20);
+				pose.mulPose(Axis.XP.rotationDegrees(-arc * 20));
 			}
 			case "Боковая" -> {
 				pose.translate(invert * -0.3f * arc, 0, -0.3f * half);
-				pose.rotateDegrees(Axis.YP, invert * arc * 60);
-				pose.rotateDegrees(Axis.ZP, invert * arc * 50);
+				pose.mulPose(Axis.YP.rotationDegrees(invert * arc * 60));
+				pose.mulPose(Axis.ZP.rotationDegrees(invert * arc * 50));
 			}
 			case "Толчок вниз" -> {
 				pose.translate(0, -0.3f * half, -0.1f * half);
 				block(pose, invert, a);
-				pose.rotateDegrees(Axis.XP, arc * 20);
+				pose.mulPose(Axis.XP.rotationDegrees(arc * 20));
 			}
 			case "Кувырок" -> {
 				pose.translate(0, 0.15f * half, 0);
-				pose.rotateDegrees(Axis.XP, -360 * (1 - (1 - a) * (1 - a) * (1 - a)));
+				pose.mulPose(Axis.XP.rotationDegrees(-360 * (1 - (1 - a) * (1 - a) * (1 - a))));
 			}
 			case "Пружина" -> {
 				float d = Mth.sin(a * 3 * Mth.PI) * (1 - a) * (1 - a) * k;
 				pose.translate(0, 0.05f * d, -0.25f * d);
-				pose.rotateDegrees(Axis.XP, d * -25);
+				pose.mulPose(Axis.XP.rotationDegrees(d * -25));
 			}
 			default -> pose.translate(invert * -0.05f * arc, 0.05f * arc, -0.5f * half);
 		}
@@ -75,16 +75,16 @@ public class HitAnimation extends Module {
 	}
 
 	private static void classic(PoseStack pose, float a, float arc, float k, int invert) {
-		pose.rotateDegrees(Axis.YP, invert * (45 - Mth.sin(a * a * Mth.PI) * 20 * k));
-		pose.rotateDegrees(Axis.ZP, invert * arc * -20);
-		pose.rotateDegrees(Axis.XP, arc * -80);
-		pose.rotateDegrees(Axis.YP, invert * -45);
+		pose.mulPose(Axis.YP.rotationDegrees(invert * (45 - Mth.sin(a * a * Mth.PI) * 20 * k)));
+		pose.mulPose(Axis.ZP.rotationDegrees(invert * arc * -20));
+		pose.mulPose(Axis.XP.rotationDegrees(arc * -80));
+		pose.mulPose(Axis.YP.rotationDegrees(invert * -45));
 	}
 
 	private static void block(PoseStack pose, int invert, float a) {
 		float w = Math.min(1, Mth.sin(a * Mth.PI) * 4);
 		pose.translate(0, 0.15f * w, 0);
-		pose.rotateDegrees(Axis.ZP, invert * 80 * w);
-		pose.rotateDegrees(Axis.YP, invert * 90 * w);
+		pose.mulPose(Axis.ZP.rotationDegrees(invert * 80 * w));
+		pose.mulPose(Axis.YP.rotationDegrees(invert * 90 * w));
 	}
 }

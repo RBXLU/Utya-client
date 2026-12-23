@@ -2,12 +2,12 @@ package dev.utya.client.gui;
 
 import dev.utya.client.Presets.Scene;
 import dev.utya.client.util.Render2D;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
 final class PresetPreview {
-	static void draw(GuiGraphicsExtractor g, Scene scene, float x, float y) {
+	static void draw(GuiGraphics g, Scene scene, float x, float y) {
 		float t = System.currentTimeMillis() % 6000 / 6000f;
 		for (int i = 0; i < 6; i++)
 			Render2D.roundRect(g, x, y + i * 3, 56, 30 - i * 3, 6, ARGB.srgbLerp(i / 5f, scene.top, scene.horizon));

@@ -11,6 +11,6 @@ public class SelfName extends Module {
 	}
 
 	public boolean shows(Entity entity) {
-		return enabled && entity == mc.player && mc.gameRenderer.mainCamera().isDetached() && !mc.gui.hud.isHidden() && !entity.isInvisible();
+		return enabled && entity == mc.player && mc.gameRenderer.getMainCamera().isDetached() && !mc.options.hideGui && !entity.isInvisible();
 	}
 }

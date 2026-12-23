@@ -1,10 +1,10 @@
 package dev.utya.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.utya.client.Modules;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
@@ -31,11 +31,11 @@ abstract class PlayerTabOverlayMixin {
 		if (show && !visible) Modules.UI_ANIM.onTab();
 	}
 
-	@WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/PlayerTabOverlay;extractContents(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/world/scores/Scoreboard;Lnet/minecraft/world/scores/Objective;)V"))
-	private void utya$slide(PlayerTabOverlay self, GuiGraphicsExtractor g, int width, Scoreboard scoreboard, Objective objective, Operation<Void> original) {
+	@WrapMethod(method = "render")
+	private void utya$slide(GuiGraphics g, int width, Scoreboard scoreboard, Objective objective, Operation<Void> original) {
 		g.pose().pushMatrix();
 		Modules.UI_ANIM.tab(g);
-		original.call(self, g, width, scoreboard, objective);
+		original.call(g, width, scoreboard, objective);
 		g.pose().popMatrix();
 	}
 }

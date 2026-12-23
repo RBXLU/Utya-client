@@ -5,7 +5,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public class CompassWidget extends Widget {
@@ -27,7 +27,7 @@ public class CompassWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		float bearing = mc.player == null ? 0 : Mth.positiveModulo(mc.player.getYRot() + 180, 360);
 		g.enableScissor(0, 0, (int) Math.ceil(w), (int) Math.ceil(h));

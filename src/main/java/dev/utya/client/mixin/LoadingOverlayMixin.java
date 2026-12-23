@@ -1,14 +1,17 @@
 package dev.utya.client.mixin;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import dev.utya.client.Modules;
 import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.server.packs.resources.ReloadInstance;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -30,36 +33,35 @@ abstract class LoadingOverlayMixin {
 	private float currentProgress;
 
 	@Shadow
-	private float fadeOutAnim() {
-		return 0;
-	}
-
+	@Final
+	private ReloadInstance reload;
 	@Shadow
-	private float fadeInAnim() {
-		return 0;
-	}
+	private long fadeOutStart, fadeInStart;
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void utya$render(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
+	private void utya$render(GuiGraphics g, int mouseX, int mouseY, float partial, CallbackInfo ci) {
 		if (!Modules.UI.on(Modules.UI.loading)) return;
 		ci.cancel();
 		int w = g.guiWidth(), h = g.guiHeight();
-		float out = fadeOutAnim(), in = fadeInAnim(), alpha;
-		Screen screen = minecraft.gui.screen();
+		long now = Util.getMillis();
+		if (fadeIn && fadeInStart == -1) fadeInStart = now;
+		float out = fadeOutStart == -1 ? -1 : (now - fadeOutStart) / 1000f, in = fadeInStart == -1 ? -1 : (now - fadeInStart) / 500f, alpha;
+		currentProgress = Math.clamp(currentProgress * 0.95f + reload.getActualProgress() * 0.05f, 0, 1);
+		Screen screen = minecraft.screen;
 		if (out >= 1) {
-			if (screen != null) g.extractWithoutMouse(() -> screen.extractRenderStateWithTooltipAndSubtitles(g));
-			else minecraft.gui.hud.extractDeferredSubtitles();
+			if (screen != null) screen.renderWithTooltipAndSubtitles(g, 0, 0, partial);
+			else minecraft.gui.renderDeferredSubtitles();
 			alpha = 1 - Math.clamp(out - 1, 0, 1);
 			g.nextStratum();
 			g.fill(0, 0, w, h, ARGB.multiplyAlpha(Theme.SIDEBAR, alpha));
 		} else if (fadeIn) {
-			if (screen != null && in < 1) screen.extractRenderStateWithTooltipAndSubtitles(g);
-			else minecraft.gui.hud.extractDeferredSubtitles();
+			if (screen != null && in < 1) screen.renderWithTooltipAndSubtitles(g, mouseX, mouseY, partial);
+			else minecraft.gui.renderDeferredSubtitles();
 			alpha = Math.clamp(in, 0, 1);
 			g.nextStratum();
 			g.fill(0, 0, w, h, ARGB.multiplyAlpha(Theme.SIDEBAR, Math.clamp(in, 0.15f, 1)));
 		} else {
-			ARGB.setVector4fFromARGB32(minecraft.gameRenderer.gameRenderState().guiRenderState.clearColorOverride, Theme.SIDEBAR);
+			RenderSystem.getDevice().createCommandEncoder().clearColorTexture(minecraft.getMainRenderTarget().getColorTexture(), Theme.SIDEBAR);
 			alpha = 1;
 		}
 		float cx = w / 2f, cy = h / 2f, bar = Math.min(180, w * 0.5f), bx = cx - bar / 2;
@@ -72,5 +74,6 @@ abstract class LoadingOverlayMixin {
 		Font2D.MEDIUM.drawCentered(g, Math.round(currentProgress * 100) + "%", cx, cy + 36, 7, Theme.MUTED);
 		Render2D.pop();
 		Render2D.pop();
+		if (out >= 2) minecraft.setOverlay(null);
 	}
 }

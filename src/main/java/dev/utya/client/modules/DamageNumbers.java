@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -55,10 +55,10 @@ public class DamageNumbers extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (!enabled || pops.isEmpty()) return;
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f;
-		Vec3 eye = mc.gameRenderer.mainCamera().position();
+		Vec3 eye = mc.gameRenderer.getMainCamera().position();
 		for (Pop p : pops) {
 			float t = (System.currentTimeMillis() - p.at) / (float) LIFE;
 			Vec3 pos = p.pos.add(0, t * 0.6, 0);

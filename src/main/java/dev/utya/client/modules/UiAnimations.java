@@ -9,7 +9,7 @@ import dev.utya.client.setting.BoolSetting;
 import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Icons;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -31,7 +31,7 @@ public class UiAnimations extends Module {
 		return Math.clamp((System.currentTimeMillis() - start) / millis * speed.f(), 0, 1);
 	}
 
-	public void screen(GuiGraphicsExtractor g, Screen screen, long opened) {
+	public void screen(GuiGraphics g, Screen screen, long opened) {
 		if (!enabled || !screens.on() || screen instanceof ChatScreen || screen instanceof UiScreen || screen instanceof ClickGui || screen instanceof HudEditor) return;
 		float u = progress(opened, 280) - 1, s = 0.92f + 0.08f * (1 + 2.2f * u * u * u + 1.2f * u * u);
 		g.pose().translate(g.guiWidth() / 2f, g.guiHeight() / 2f);
@@ -52,7 +52,7 @@ public class UiAnimations extends Module {
 		tabOpened = System.currentTimeMillis();
 	}
 
-	public void tab(GuiGraphicsExtractor g) {
+	public void tab(GuiGraphics g) {
 		if (!enabled || !tab.on()) return;
 		float e = Anim.ease(progress(tabOpened, 240)), s = 0.9f + 0.1f * e;
 		g.pose().translate(g.guiWidth() / 2f, 10 - (1 - e) * 14);

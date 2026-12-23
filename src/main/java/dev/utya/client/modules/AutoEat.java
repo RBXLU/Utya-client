@@ -36,7 +36,7 @@ public class AutoEat extends Module {
 			}
 			return;
 		}
-		if (!enabled || Rules.strict() || mc.gui.screen() != null || mc.player.getFoodData().getFoodLevel() >= hunger.i() || !inFight.on() && Target.fresh()) return;
+		if (!enabled || Rules.strict() || mc.screen != null || mc.player.getFoodData().getFoodLevel() >= hunger.i() || !inFight.on() && Target.fresh()) return;
 		for (int i = 0; i < 9; i++) {
 			ItemStack stack = inv.getItem(i);
 			if (stack.get(DataComponents.FOOD) == null || SKIP.contains(stack.getItem())) continue;

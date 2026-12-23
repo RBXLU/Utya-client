@@ -12,7 +12,7 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import java.util.Comparator;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 
@@ -48,7 +48,7 @@ public class BedsWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		long alive = rows.stream().filter(i -> i.alive).count();
 		Font2D.ICON.icon(g, Icons.BED, PAD + 5, HEAD / 2 + 1, 8.5f, 0, Theme.ACCENT);

@@ -7,7 +7,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Rules;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public class LastLifeWidget extends Widget {
@@ -42,7 +42,7 @@ public class LastLifeWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		float beat = Mth.sin(System.currentTimeMillis() % 1200 * Mth.TWO_PI / 1200);
 		Font2D.ICON.icon(g, icon, 10, h / 2, 8.5f + beat, 0, Theme.BAD);

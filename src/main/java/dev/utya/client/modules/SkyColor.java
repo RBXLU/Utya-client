@@ -45,8 +45,6 @@ public class SkyColor extends Module {
 				horizon = Mth.hsvToRgb(fog.get(), 0.4f, 1f);
 			}
 		}
-		if (isSky) return (V) ARGB.vector3fFromRGB24(top);
-		if (isFog) return (V) ARGB.vector3fFromRGB24(horizon);
-		return (V) ARGB.vector4fFromARGB32(0xCC000000 | ARGB.average(top, 0xFFFFFF));
+		return (V) (Integer) (isSky ? ARGB.opaque(top) : isFog ? ARGB.opaque(horizon) : 0xCC000000 | ARGB.average(top, 0xFFFFFF));
 	}
 }

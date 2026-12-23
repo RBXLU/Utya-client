@@ -24,7 +24,7 @@ public class Zoom extends Module {
 	}
 
 	public boolean active() {
-		return enabled && key.isDown() && mc.gui.screen() == null;
+		return enabled && key.isDown() && mc.screen == null;
 	}
 
 	@Override

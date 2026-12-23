@@ -12,7 +12,7 @@ import dev.utya.client.util.Theme;
 import dev.utya.client.util.Utya;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.network.chat.Component;
@@ -38,19 +38,19 @@ public class NameTags extends Module {
 	}
 
 	public boolean capture(EntityRenderState state) {
-		if (!enabled || !(state instanceof AvatarRenderState) || state.nameTagAttachment == null || state.nameTag == null && state.scoreText == null) return false;
+		if (!enabled || !(state instanceof AvatarRenderState avatar) || state.nameTagAttachment == null || state.nameTag == null && avatar.scoreText == null) return false;
 		if (frame.size() > 256) frame.clear();
-		frame.add(new Tag(state.nameTag, state.scoreText, new Vec3(state.x, state.y, state.z).add(state.nameTagAttachment), state.isDiscrete));
+		frame.add(new Tag(state.nameTag, avatar.scoreText, new Vec3(state.x, state.y, state.z).add(state.nameTagAttachment), state.isDiscrete));
 		return true;
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (mc.level == null || mc.player == null) {
 			frame.clear();
 			return;
 		}
-		Vec3 eye = mc.gameRenderer.mainCamera().position();
+		Vec3 eye = mc.gameRenderer.getMainCamera().position();
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f;
 		frame.sort((a, b) -> Double.compare(b.pos.distanceToSqr(eye), a.pos.distanceToSqr(eye)));
 		for (Tag t : frame) {
@@ -70,7 +70,7 @@ public class NameTags extends Module {
 		frame.clear();
 	}
 
-	private void pill(GuiGraphicsExtractor g, List<Run> runs, float cx, float cy, float f, boolean team) {
+	private void pill(GuiGraphics g, List<Run> runs, float cx, float cy, float f, boolean team) {
 		float w = 0, h = f * 1.9f, pad = f * 0.75f, dot = team ? f * 0.9f : 0;
 		for (Run r : runs) w += r.icon ? f * 1.5f : Font2D.MEDIUM.width(r.text.toString(), f);
 		int color = runs.stream().filter(r -> !r.icon && r.color != -1).findFirst().map(Run::color).orElse(Theme.ACCENT);

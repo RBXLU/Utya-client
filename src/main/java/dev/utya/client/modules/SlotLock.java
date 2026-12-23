@@ -9,7 +9,7 @@ import dev.utya.client.util.Theme;
 import dev.utya.client.util.Toasts;
 import dev.utya.client.util.Utya;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.inventory.Slot;
 
 public class SlotLock extends Module {
@@ -41,7 +41,7 @@ public class SlotLock extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (!enabled || mc.player == null) return;
 		for (int i = 0; i < 9; i++) if (locked[i].on()) Font2D.ICON.icon(g, Icons.LOCK, g.guiWidth() / 2f - 91 + i * 20 + 17, g.guiHeight() - 19, 6, 0, Theme.ACCENT);
 	}

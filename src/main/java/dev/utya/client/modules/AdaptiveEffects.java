@@ -22,7 +22,7 @@ public class AdaptiveEffects extends Module {
 		if (!enabled || mc.player == null || mc.player.tickCount < 20) {
 			budget.reset();
 			ticks = 0;
-		} else if (mc.gui.screen() == null && !mc.isPaused() && ++ticks >= 20) {
+		} else if (mc.screen == null && !mc.isPaused() && ++ticks >= 20) {
 			ticks = 0;
 			int fps = mc.getFps();
 			budget.sample(fps, target.i(), fps < target.i() && crowded());

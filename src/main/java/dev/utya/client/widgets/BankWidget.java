@@ -14,7 +14,7 @@ import dev.utya.client.util.Rules;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Toasts;
 import dev.utya.client.util.Utya;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 public class BankWidget extends Widget {
 	private final ModeSetting resource = add(new ModeSetting("Ресурс", "Железо", "Золото", "Алмазы", "Изумруды"));
@@ -58,7 +58,7 @@ public class BankWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		int index = resource.index(), target = goal.i(), count = preview ? target * 2 / 3 : Modules.RESOURCES.count(index);
 		float progress = fill.update(Math.min(1, (float) count / target), 0.18f);
 		panel(g, w, h);

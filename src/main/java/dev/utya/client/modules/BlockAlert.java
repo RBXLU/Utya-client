@@ -27,14 +27,14 @@ public class BlockAlert extends Module {
 
 	@Override
 	public void tick() {
-		if (!enabled || mc.player == null || mc.gui.screen() != null || Rules.strict()) {
+		if (!enabled || mc.player == null || mc.screen != null || Rules.strict()) {
 			previous = null;
 			return;
 		}
 		ItemStack stack = mc.player.getMainHandItem();
 		if (stack.getItem() instanceof BlockItem && stack.getItem() == previous && count > limit.i() && stack.getCount() <= limit.i()) {
 			Toasts.push(Utya.WOW, name, Lang.tr("В руке осталось: %d").formatted(stack.getCount()));
-			if (sound.on()) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 0.8f, 0.35f));
+			if (sound.on()) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8f, 0.35f));
 		}
 		count = stack.getCount();
 		previous = stack.getItem();

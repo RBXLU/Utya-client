@@ -16,7 +16,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -119,7 +119,7 @@ public class IslandWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		float r = Math.min(h / 2, 13), e = expand.get();
 		Render2D.shadow(g, 0, 1, w, h, 7, 0x66000000);
 		Render2D.roundRect(g, 0, 0, w, h, r, 0xF2090A0D);
@@ -138,7 +138,7 @@ public class IslandWidget extends Widget {
 		g.disableScissor();
 	}
 
-	private void pills(GuiGraphicsExtractor g, float h) {
+	private void pills(GuiGraphics g, float h) {
 		float x = PAD, cy = h / 2;
 		for (int i = 0; i < segments.size(); i++) {
 			Segment s = segments.get(i);
@@ -152,7 +152,7 @@ public class IslandWidget extends Widget {
 		}
 	}
 
-	private void notice(GuiGraphicsExtractor g, Notice n, float w, float h) {
+	private void notice(GuiGraphics g, Notice n, float w, float h) {
 		float tx = PAD + 34, p = Math.clamp((System.currentTimeMillis() - n.start) / (float) SHOW, 0, 1);
 		n.utya.draw(g, PAD, h / 2 - 14, 28, 1);
 		Font2D.BOLD.draw(g, n.title, tx, h / 2 - 5, 8, Theme.TEXT);

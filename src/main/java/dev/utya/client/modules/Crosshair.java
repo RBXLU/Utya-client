@@ -9,7 +9,7 @@ import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Anim;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public class Crosshair extends Module {
@@ -27,23 +27,23 @@ public class Crosshair extends Module {
 		super("Прицел", "Свой прицел вместо стандартного: крест, точка, круг", Category.VISUAL, Icons.TARGET);
 	}
 
-	public void draw(GuiGraphicsExtractor g) {
+	public void draw(GuiGraphics g) {
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f;
 		boolean moving = dynamic.on() && mc.player != null && mc.player.getDeltaMovement().horizontalDistanceSqr() > 0.003;
 		draw(g, cx, cy, spread.update(moving ? 1 : 0, 0.2f));
 	}
 
-	public void preview(GuiGraphicsExtractor g, float x, float y, long now) {
+	public void preview(GuiGraphics g, float x, float y, long now) {
 		draw(g, x, y, dynamic.on() ? 0.5f - 0.5f * Mth.cos(now % 1800 * Mth.TWO_PI / 1800) : 0);
 	}
 
-	private void draw(GuiGraphicsExtractor g, float cx, float cy, float motion) {
+	private void draw(GuiGraphics g, float cx, float cy, float motion) {
 		float gp = gap.f() + motion * 2, t = thickness.f();
 		if (outline.on()) shape(g, cx, cy, gp, t, 0.75f, 0xB0000000);
 		shape(g, cx, cy, gp, t, 0, colored.on() ? 0xFF000000 | color.rgb() : 0xFFFFFFFF);
 	}
 
-	private void shape(GuiGraphicsExtractor g, float cx, float cy, float gp, float t, float o, int c) {
+	private void shape(GuiGraphics g, float cx, float cy, float gp, float t, float o, int c) {
 		float l = length.f(), h = t / 2;
 		switch (style.get()) {
 			case "Точка" -> Render2D.circle(g, cx, cy, t + 0.5f + o, c);

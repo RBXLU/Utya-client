@@ -14,7 +14,7 @@ import dev.utya.client.util.SessionClock;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Toasts;
 import dev.utya.client.util.Utya;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 
 public class TimerWidget extends Widget {
@@ -48,7 +48,7 @@ public class TimerWidget extends Widget {
 		}
 		if (clock.advance(mode.is("Таймер") ? minutes.i() : 0, repeat.on())) {
 			Toasts.push(Utya.WOW, name, "Время вышло!");
-			if (sound.on()) mc.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK, 1, 0.5f));
+			if (sound.on()) mc.getSoundManager().play(SimpleSoundInstance.forUI(HitSound.QUACK.value(), 1, 0.5f));
 		}
 		if (clock.seconds() != seconds) {
 			seconds = clock.seconds();
@@ -67,7 +67,7 @@ public class TimerWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		panel(g, w, h);
 		int c = !preview && mode.is("Таймер") && seconds <= 10 ? Theme.BAD : Theme.ACCENT;
 		Font2D.ICON.icon(g, mode.is("Bed Wars") ? Icons.BED : Icons.TIMER, 11, 10, 9, 0, c);

@@ -1,7 +1,7 @@
 package dev.utya.client.modules;
 
-import dev.utya.client.UtyaClient;
 import dev.utya.client.Modules;
+import dev.utya.client.UtyaClient;
 import dev.utya.client.module.Category;
 import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
@@ -14,7 +14,7 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Ribbons;
 import dev.utya.client.util.Target;
 import dev.utya.client.widgets.TargetWidget;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -93,7 +93,7 @@ public class TargetEsp extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		LivingEntity t = target();
 		if (t == null || !style.is("Маркер") || !mc.player.hasLineOfSight(t)) return;
 		Vec3 pos = t.getPosition(mc.getDeltaTracker().getGameTimeDeltaPartialTick(true));
@@ -108,7 +108,7 @@ public class TargetEsp extends Module {
 		square(g, x, y, s * 0.3f, -spin * 1.5f, 1, ARGB.multiplyAlpha(c, 0.7f));
 	}
 
-	private static void square(GuiGraphicsExtractor g, float x, float y, float r, float angle, float width, int color) {
+	private static void square(GuiGraphics g, float x, float y, float r, float angle, float width, int color) {
 		for (int i = 0; i < 4; i++) {
 			float a = angle + i * Mth.HALF_PI, b = a + Mth.HALF_PI;
 			Render2D.line(g, x + Mth.cos(a) * r, y + Mth.sin(a) * r, x + Mth.cos(b) * r, y + Mth.sin(b) * r, width, color);

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 public abstract class Module {
 	protected static final Minecraft mc = Minecraft.getInstance();
@@ -65,6 +65,6 @@ public abstract class Module {
 	public void tick() {
 	}
 
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 	}
 }

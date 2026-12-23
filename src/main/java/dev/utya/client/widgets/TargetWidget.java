@@ -11,15 +11,15 @@ import dev.utya.client.util.Target;
 import dev.utya.client.util.Theme;
 import java.util.Locale;
 import net.minecraft.client.entity.ClientAvatarEntity;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.PlayerFaceExtractor;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Avatar;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.scores.DisplaySlot;
@@ -60,7 +60,7 @@ public class TargetWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		Avatar p = Target.get();
 		if (p == null && !preview) p = last;
 		if (p != last) {
@@ -73,7 +73,7 @@ public class TargetWidget extends Widget {
 		float frac = hp.update(Math.clamp(health / max, 0, 1), 0.25f), trail = ghost.update(frac, frac < ghost.get() ? 0.04f : 0.25f);
 		panel(g, w, h);
 		float hurt = p == null ? 0 : p.hurtTime / 10f, head = items.on() || info.on() ? HEAD : HEAD - 12;
-		PlayerFaceExtractor.extractRenderState(g, skin(p), (int) PAD, (int) PAD, (int) head, Render2D.tint(ARGB.srgbLerp(hurt, 0xFFFFFFFF, 0xFFFF5050)));
+		PlayerFaceRenderer.draw(g, skin(p), (int) PAD, (int) PAD, (int) head, Render2D.tint(ARGB.srgbLerp(hurt, 0xFFFFFFFF, 0xFFFF5050)));
 		Render2D.border(g, PAD - 0.5f, PAD - 0.5f, head + 1, head + 1, 3, 0x33FFFFFF);
 		String name = p == null ? "Утя" : p.getName().getString();
 		int team = p == null ? 0xFFFFFF : p.getTeamColor();

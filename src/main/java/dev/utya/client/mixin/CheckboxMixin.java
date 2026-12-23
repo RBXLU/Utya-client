@@ -7,7 +7,7 @@ import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Ui;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.util.ARGB;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Checkbox.class)
 public abstract class CheckboxMixin {
-	@Inject(method = "extractContents", at = @At("HEAD"), cancellable = true)
-	private void utya$render(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "renderContents", at = @At("HEAD"), cancellable = true)
+	private void utya$render(GuiGraphics g, int mouseX, int mouseY, float partial, CallbackInfo ci) {
 		if (!Modules.UI.on(Modules.UI.widgets)) return;
 		Checkbox c = (Checkbox) (Object) this;
 		float box = Checkbox.getBoxSize(Minecraft.getInstance().font), x = c.getX(), y = c.getY();

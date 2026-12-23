@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.CreditsAndAttributionScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen;
@@ -88,19 +88,19 @@ public class UtyaOptionsScreen extends UiScreen {
 	private Screen packs() {
 		return new PackSelectionScreen(minecraft.getResourcePackRepository(), repo -> {
 			options.updateResourcePacks(repo);
-			minecraft.gui.setScreen(this);
+			minecraft.setScreen(this);
 		}, minecraft.getResourcePackDirectory(), Component.translatable("resourcePack.title"));
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g) {
-		if (minecraft.level == null) extractPanorama(g);
-		extractBlurredBackground(g);
+	public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+		if (minecraft.level == null) renderPanorama(g, partial);
+		renderBlurredBackground(g);
 		g.fill(0, 0, width, height, ARGB.multiplyAlpha(0x8C07080B, open.get()));
 	}
 
 	@Override
-	protected void draw(GuiGraphicsExtractor g) {
+	protected void draw(GuiGraphics g) {
 		float t = open.get(), x = Math.round((vw - W) / 2), y = Math.round((vh - H) / 2), k = 0.96f + 0.04f * t;
 		g.pose().pushMatrix();
 		g.pose().translate(vw / 2, vh / 2 + (1 - t) * 10);
@@ -124,7 +124,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		g.pose().popMatrix();
 	}
 
-	private void sidebar(GuiGraphicsExtractor g, float x, float y) {
+	private void sidebar(GuiGraphics g, float x, float y) {
 		Render2D.roundRect(g, x, y, SIDE, H, 14, Theme.SIDEBAR);
 		Render2D.rect(g, x + SIDE - 14, y, 14, H, Theme.SIDEBAR);
 		Render2D.rect(g, x + SIDE, y, 0.5f, H, Theme.BORDER);
@@ -155,7 +155,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		Font2D.MEDIUM.draw(g, "Esc — назад", x + 16, y + H - 15, 6.5f, Theme.DIM);
 	}
 
-	private void list(GuiGraphicsExtractor g, Section s, float x, float y, float w, float h) {
+	private void list(GuiGraphics g, Section s, float x, float y, float w, float h) {
 		listTop = y;
 		listBottom = y + h;
 		g.enableScissor((int) x - 4, (int) y, (int) (x + w + 4), (int) (y + h));
@@ -175,7 +175,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		}
 	}
 
-	private float row(GuiGraphicsExtractor g, Row row, float x, float y, float w) {
+	private float row(GuiGraphics g, Row row, float x, float y, float w) {
 		if (row instanceof Link link) return link(g, link, x, y, w);
 		OptionInstance<?> o = ((Opt) row).option;
 		boolean slider = o.values() instanceof OptionInstance.SliderableValueSet<?> && !(o.values() instanceof OptionInstance.SliderableEnum<?>);
@@ -199,7 +199,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		((OptionInstance<Boolean>) o).set(!(Boolean) o.get());
 	}
 
-	private <T> void slider(GuiGraphicsExtractor g, OptionInstance<T> o, float x, float y, float w) {
+	private <T> void slider(GuiGraphics g, OptionInstance<T> o, float x, float y, float w) {
 		OptionInstance.SliderableValueSet<T> set = (OptionInstance.SliderableValueSet<T>) o.values();
 		double v = pending.getOrDefault(o, set.toSliderValue(o.get()));
 		float ty = y + 29, fill = (float) (w * v), hv = anim(o.toString() + "#k").update(inside(x - 4, ty - 7, w + 8, 14) || pending.containsKey(o) ? 1 : 0, 0.3f);
@@ -214,7 +214,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		});
 	}
 
-	private <T> void stepper(GuiGraphicsExtractor g, OptionInstance<T> o, float right, float cy) {
+	private <T> void stepper(GuiGraphics g, OptionInstance<T> o, float right, float cy) {
 		String value = text(o, o.get());
 		float sw = Math.max(70, Font2D.MEDIUM.width(value, 7) + 34), sx = right - sw;
 		Render2D.roundRect(g, sx, cy - 9, sw, 18, 9, Theme.ELEVATED);
@@ -236,7 +236,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		return full.startsWith(caption + ": ") ? full.substring(caption.length() + 2) : full;
 	}
 
-	private float link(GuiGraphicsExtractor g, Link link, float x, float y, float w) {
+	private float link(GuiGraphics g, Link link, float x, float y, float w) {
 		float h = 38, t = clipped(x, y, w, h) ? hover(link, x, y, w, h) : 0;
 		Render2D.roundRect(g, x, y, w, h, 9, ARGB.srgbLerp(t, Theme.CARD, Theme.CARD_HOVER));
 		Render2D.border(g, x, y, w, h, 9, ARGB.srgbLerp(t, Theme.BORDER, Render2D.alpha(Theme.ACCENT, 0.35f)));
@@ -245,7 +245,7 @@ public class UtyaOptionsScreen extends UiScreen {
 		Font2D.BOLD.draw(g, link.title, x + 42, y + 14, 8, Theme.TEXT);
 		Font2D.MEDIUM.draw(g, link.sub, x + 42, y + 26, 6.5f, Theme.DIM);
 		Font2D.ICON.icon(g, Icons.ARROW, x + w - 16 + t * 3, y + h / 2, 8.5f, 0, ARGB.srgbLerp(t, Theme.DIM, Theme.ACCENT));
-		area(x, y, w, h, () -> minecraft.gui.setScreen(link.screen.get()));
+		area(x, y, w, h, () -> minecraft.setScreen(link.screen.get()));
 		return h;
 	}
 
@@ -266,7 +266,7 @@ public class UtyaOptionsScreen extends UiScreen {
 
 	@Override
 	public void onClose() {
-		minecraft.gui.setScreen(parent);
+		minecraft.setScreen(parent);
 	}
 
 	@Override

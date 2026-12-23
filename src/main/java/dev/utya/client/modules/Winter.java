@@ -27,7 +27,7 @@ public class Winter extends Module {
 	@Override
 	public void tick() {
 		float now = enabled ? frost.f() : 0;
-		if (now != applied && mc.level != null) mc.levelExtractor.allChanged();
+		if (now != applied && mc.level != null) mc.levelRenderer.allChanged();
 		applied = now;
 		if (!enabled || !snowfall.on() || mc.player == null || Modules.FOCUS.hidesAmbient()) return;
 		Vec3 p = mc.player.position();

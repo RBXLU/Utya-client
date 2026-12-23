@@ -20,7 +20,7 @@ public class Explosions extends Module {
 	}
 
 	public boolean replaces(ClientboundExplodePacket packet) {
-		return enabled && packet.explosionParticle().filter(p -> p == ParticleTypes.EXPLOSION || p == ParticleTypes.EXPLOSION_EMITTER).isPresent();
+		return enabled && (packet.explosionParticle() == ParticleTypes.EXPLOSION || packet.explosionParticle() == ParticleTypes.EXPLOSION_EMITTER);
 	}
 
 	public void explode(Vec3 c, float power) {

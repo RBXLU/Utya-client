@@ -1,0 +1,5 @@
+accessWidener v2 named
+accessible class net/minecraft/client/OptionInstance$CycleableValueSet
+accessible class net/minecraft/client/OptionInstance$SliderableValueSet
+accessible method net/minecraft/client/renderer/GameRenderer getFov (Lnet/minecraft/client/Camera;FZ)F
+accessible field net/minecraft/client/gui/screens/options/OptionsScreen lastScreen Lnet/minecraft/client/gui/screens/Screen;

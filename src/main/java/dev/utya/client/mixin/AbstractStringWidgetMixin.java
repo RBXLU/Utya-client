@@ -5,7 +5,7 @@ import dev.utya.client.util.Font2D;
 import dev.utya.client.util.Theme;
 import dev.utya.client.util.Ui;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractStringWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,10 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractStringWidget.class)
 public abstract class AbstractStringWidgetMixin {
-	@Inject(method = "extractWidgetRenderState", at = @At("HEAD"), cancellable = true)
-	private void utya$render(GuiGraphicsExtractor g, CallbackInfo ci) {
+	@Inject(method = "renderWidget", at = @At("HEAD"), cancellable = true)
+	private void utya$render(GuiGraphics g, int mouseX, int mouseY, float partial, CallbackInfo ci) {
 		if (!((Object) this instanceof StringWidget w) || !Modules.UI.on(Modules.UI.widgets) || w.getMessage().getStyle().getClickEvent() != null) return;
-		Screen screen = Minecraft.getInstance().gui.screen();
+		Screen screen = Minecraft.getInstance().screen;
 		boolean centered = screen != null && Math.abs(w.getX() + w.getWidth() / 2f - screen.width / 2f) < 2;
 		Font2D font = centered ? Font2D.BOLD : Font2D.MEDIUM;
 		float size = centered ? 9 : 8, cy = w.getY() + w.getHeight() / 2f;

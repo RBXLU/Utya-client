@@ -11,7 +11,7 @@ import dev.utya.client.util.Icons;
 import dev.utya.client.util.Lang;
 import dev.utya.client.util.Render2D;
 import dev.utya.client.util.Theme;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public class Hitmarker extends Module {
@@ -37,17 +37,17 @@ public class Hitmarker extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		float t = (System.currentTimeMillis() - hitAt) / duration.f();
 		if (t >= 0 && t < 1 && !Modules.FOCUS.hidesCombat()) draw(g, g.guiWidth() / 2f, g.guiHeight() / 2f, t);
 	}
 
-	public void preview(GuiGraphicsExtractor g, float x, float y, long now) {
+	public void preview(GuiGraphics g, float x, float y, long now) {
 		float t = now % (duration.i() + 450) - 450;
 		draw(g, x, y, Math.max(0, t / duration.f()));
 	}
 
-	private void draw(GuiGraphicsExtractor g, float cx, float cy, float t) {
+	private void draw(GuiGraphics g, float cx, float cy, float t) {
 		int c = Render2D.alpha(theme.on() ? Theme.ACCENT : 0xFF000000 | color.rgb(), 1 - t * t);
 		float ease = t * (2 - t), in = 3 + ease * 2, out = in + size.f(), w = thickness.f();
 		if (style.is("Волна")) {

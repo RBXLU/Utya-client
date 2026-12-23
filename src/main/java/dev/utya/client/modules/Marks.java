@@ -26,7 +26,7 @@ import java.util.Map;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
@@ -34,8 +34,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.argument;
+import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
 
 public class Marks extends Module {
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("utya-marks.json");
@@ -134,11 +134,11 @@ public class Marks extends Module {
 
 	@Override
 	public void tick() {
-		while (key.consumeClick()) if (enabled && mc.gui.screen() == null) place(null);
+		while (key.consumeClick()) if (enabled && mc.screen == null) place(null);
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (!enabled || mc.player == null || mc.level == null) return;
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() / 2f, s = size.f();
 		List<Mark> list = new ArrayList<>(here());

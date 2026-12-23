@@ -11,7 +11,7 @@ import dev.utya.client.util.Theme;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 
 public class KeysWidget extends Widget {
@@ -35,7 +35,7 @@ public class KeysWidget extends Widget {
 	}
 
 	@Override
-	protected void render(GuiGraphicsExtractor g, float w, float h, boolean preview) {
+	protected void render(GuiGraphics g, float w, float h, boolean preview) {
 		var o = mc.options;
 		key(g, o.keyUp, label(o.keyUp), null, K + GAP, 0, K, K);
 		key(g, o.keyLeft, label(o.keyLeft), null, 0, K + GAP, K, K);
@@ -55,7 +55,7 @@ public class KeysWidget extends Widget {
 		return name.length() > 3 ? name.substring(0, 3) : name;
 	}
 
-	private void key(GuiGraphicsExtractor g, KeyMapping key, String label, String sub, float x, float y, float w, float h) {
+	private void key(GuiGraphics g, KeyMapping key, String label, String sub, float x, float y, float w, float h) {
 		boolean down = key.isDown();
 		float t = pressed.computeIfAbsent(key, k -> new Anim(0)).update(down ? 1 : 0, down ? 0.55f : 0.14f), in = t * 0.8f;
 		x += in;

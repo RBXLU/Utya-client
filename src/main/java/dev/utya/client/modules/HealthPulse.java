@@ -5,7 +5,7 @@ import dev.utya.client.module.Module;
 import dev.utya.client.setting.NumSetting;
 import dev.utya.client.util.Icons;
 import dev.utya.client.util.Render2D;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.Mth;
 
 public class HealthPulse extends Module {
@@ -16,7 +16,7 @@ public class HealthPulse extends Module {
 	}
 
 	@Override
-	public void hud(GuiGraphicsExtractor g) {
+	public void hud(GuiGraphics g) {
 		if (mc.player == null || mc.player.isDeadOrDying() || mc.player.getHealth() >= below.f()) return;
 		float danger = 1 - mc.player.getHealth() / below.f(), t = System.currentTimeMillis() % 100_000 / 1000f * (1 + danger * 1.2f);
 		float beat = Mth.square(Math.max(Mth.sin(t * Mth.TWO_PI), 0)), w = g.guiWidth(), h = g.guiHeight(), b = Math.min(w, h) * 0.14f;

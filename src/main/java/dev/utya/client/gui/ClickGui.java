@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.DoubleConsumer;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -74,32 +74,31 @@ public class ClickGui extends Screen {
 
 	@Override
 	protected void init() {
-		minecraft.textInputManager().startTextInput(this);
 		closing = false;
 		open.set(0);
 	}
 
 	@Override
 	public void tick() {
-		if (closing && open.get() < 0.03f) minecraft.gui.setScreen(parent);
+		if (closing && open.get() < 0.03f) minecraft.setScreen(parent);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g) {
-		if (minecraft.level == null) extractPanorama(g);
-		if (open.get() > 0.05f) extractBlurredBackground(g);
+	public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+		if (minecraft.level == null) renderPanorama(g, partial);
+		if (open.get() > 0.05f) renderBlurredBackground(g);
 		g.fill(0, 0, width, height, ARGB.multiplyAlpha(0x8C07080B, open.get()));
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
+	public void render(GuiGraphics g, int mx, int my, float partial) {
 		areas.clear();
 		float t = open.update(closing ? 0 : 1, closing ? 0.3f : 0.18f);
 		int gui = minecraft.getWindow().getGuiScale();
 		int fit = Math.min((int) (minecraft.getWindow().getWidth() * 0.82f / W), (int) (minecraft.getWindow().getHeight() * 0.86f / H));
 		scale = (float) Math.clamp(fit, 1, gui) / gui;
-		mouseX = g.mouseX() / scale;
-		mouseY = g.mouseY() / scale;
+		mouseX = mx / scale;
+		mouseY = my / scale;
 		float vw = width / scale, vh = height / scale, w = Math.min(W, vw - 16), h = Math.min(H, vh - 16);
 		float x = Math.round((vw - w) / 2), y = Math.round((vh - h) / 2), k = 0.96f + 0.04f * t;
 		g.pose().pushMatrix();
@@ -120,7 +119,7 @@ public class ClickGui extends Screen {
 		if (!closing && areas.stream().anyMatch(a -> a.hit(mouseX, mouseY))) g.requestCursor(CursorTypes.POINTING_HAND);
 	}
 
-	private void sidebar(GuiGraphicsExtractor g, float x, float y, float h) {
+	private void sidebar(GuiGraphics g, float x, float y, float h) {
 		Render2D.roundRect(g, x, y, SIDE, h, 14, Theme.SIDEBAR);
 		Render2D.rect(g, x + SIDE - 14, y, 14, h, Theme.SIDEBAR);
 		Render2D.rect(g, x + SIDE, y, 0.5f, h, Theme.BORDER);
@@ -144,7 +143,7 @@ public class ClickGui extends Screen {
 		for (Category c : Category.values()) tab(g, c.title, c.icon, x + 8, tabY(top, c.ordinal() + 1), index == c.ordinal() + 1, on(c), () -> open(c, false));
 		tab(g, "Оформление", Icons.BRUSH, x + 8, tabY(top, pages), index == pages, -1, () -> open(selected, true));
 		profile(g, x + 10, y + h - 82);
-		button(g, x + 10, y + h - 40, SIDE - 20, 24, Icons.MOVE, "Редактор HUD", () -> minecraft.gui.setScreen(new HudEditor(this)));
+		button(g, x + 10, y + h - 40, SIDE - 20, 24, Icons.MOVE, "Редактор HUD", () -> minecraft.setScreen(new HudEditor(this)));
 	}
 
 	private static float tabY(float top, int i) {
@@ -162,7 +161,7 @@ public class ClickGui extends Screen {
 		scrollTarget = 0;
 	}
 
-	private void tab(GuiGraphicsExtractor g, String title, char icon, float x, float y, boolean active, long on, Runnable select) {
+	private void tab(GuiGraphics g, String title, char icon, float x, float y, boolean active, long on, Runnable select) {
 		boolean hover = !active && inside(x, y, SIDE - 16, TAB);
 		float hv = anim(title).update(hover ? 1 : 0, 0.3f), a = anim(title + "#a").update(active ? 1 : 0, 0.25f);
 		Render2D.roundRect(g, x, y, SIDE - 16, TAB, 7, Render2D.alpha(Theme.CARD, hv));
@@ -175,7 +174,7 @@ public class ClickGui extends Screen {
 		areas.add(new Area(x, y, SIDE - 16, TAB, false, select, null));
 	}
 
-	private void profile(GuiGraphicsExtractor g, float x, float y) {
+	private void profile(GuiGraphics g, float x, float y) {
 		float w = SIDE - 20, a = anim("auto").update(Profiles.auto ? 1 : 0, 0.25f), sy = y + 10, sh = 24, cy = sy + sh / 2;
 		boolean copy = inside(x + w - 65, y - 3, 10, 10), paste = inside(x + w - 54, y - 3, 10, 10);
 		float na = Math.clamp((1800 - (System.currentTimeMillis() - noted)) / 300f, 0, 1);
@@ -206,7 +205,7 @@ public class ClickGui extends Screen {
 		areas.add(new Area(x, sy, w, sh, false, () -> cycleProfile(1), () -> cycleProfile(-1)));
 	}
 
-	private void shareIcon(GuiGraphicsExtractor g, char icon, float cx, float cy, boolean hover, Runnable action) {
+	private void shareIcon(GuiGraphics g, char icon, float cx, float cy, boolean hover, Runnable action) {
 		Font2D.ICON.icon(g, icon, cx, cy, 6.5f, 0, hover ? Theme.ACCENT : Theme.DIM);
 		areas.add(new Area(cx - 5, cy - 5, 10, 10, false, action, null));
 	}
@@ -224,7 +223,7 @@ public class ClickGui extends Screen {
 		switchDir = dir;
 	}
 
-	private void button(GuiGraphicsExtractor g, float x, float y, float w, float h, char icon, String text, Runnable action) {
+	private void button(GuiGraphics g, float x, float y, float w, float h, char icon, String text, Runnable action) {
 		float t = anim(text).update(inside(x, y, w, h) ? 1 : 0, 0.3f);
 		Render2D.roundRect(g, x, y, w, h, 8, ARGB.srgbLerp(t, Theme.CARD, Theme.ELEVATED));
 		Render2D.border(g, x, y, w, h, 8, ARGB.srgbLerp(t, Theme.BORDER, Render2D.alpha(Theme.ACCENT, 0.4f)));
@@ -233,7 +232,7 @@ public class ClickGui extends Screen {
 		areas.add(new Area(x, y, w, h, false, action, null));
 	}
 
-	private void header(GuiGraphicsExtractor g, float x, float y, float w, List<Module> shown) {
+	private void header(GuiGraphics g, float x, float y, float w, List<Module> shown) {
 		long on = shown.stream().filter(m -> m.enabled).count();
 		boolean page = looks && query.isEmpty();
 		String title = !query.isEmpty() ? "Поиск" : page ? "Оформление" : selected == null ? "Все модули" : selected.title;
@@ -274,7 +273,7 @@ public class ClickGui extends Screen {
 		return Modules.ALL.stream().filter(m -> (!enabledOnly || m.enabled) && (query.isEmpty() ? selected == null || m.category == selected : m.matches(query))).toList();
 	}
 
-	private void list(GuiGraphicsExtractor g, float x, float y, float w, float h, List<Module> shown) {
+	private void list(GuiGraphics g, float x, float y, float w, float h, List<Module> shown) {
 		listTop = y;
 		listBottom = y + h;
 		String key = query + "|" + selected + "|" + looks + "|" + enabledOnly;
@@ -312,7 +311,7 @@ public class ClickGui extends Screen {
 		}
 	}
 
-	private float page(GuiGraphicsExtractor g, float x, float y, float w) {
+	private float page(GuiGraphics g, float x, float y, float w) {
 		for (int i = 0; i < 3 + Presets.ALL.size(); i++) {
 			float e = Anim.since(listChanged + Math.min(i, 10) * 18L, 340), oy = y + (1 - e) * 12;
 			Render2D.push(e);
@@ -327,7 +326,7 @@ public class ClickGui extends Screen {
 		return y;
 	}
 
-	private float themes(GuiGraphicsExtractor g, float x, float y, float w) {
+	private float themes(GuiGraphics g, float x, float y, float w) {
 		Interface ui = Modules.UI;
 		float ex = anim("custom").update(ui.theme.is("Свой цвет") ? 1 : 0, 0.22f), h = 62 + 32 * ex, step = (w - 20) / Theme.NAMES.length;
 		panel(g, x, y, w, h);
@@ -353,7 +352,7 @@ public class ClickGui extends Screen {
 		return h;
 	}
 
-	private float capes(GuiGraphicsExtractor g, float x, float y, float w) {
+	private float capes(GuiGraphics g, float x, float y, float w) {
 		Cape cape = Modules.CAPE;
 		int n = Cape.TEXTURES.size();
 		float cell = (w - 20) / n, tw = Math.min(cell - 8, 48), th = tw * 1.6f, h = 60 + th;
@@ -378,12 +377,12 @@ public class ClickGui extends Screen {
 		return h;
 	}
 
-	private float label(GuiGraphicsExtractor g, String text, float x, float y) {
+	private float label(GuiGraphics g, String text, float x, float y) {
 		Font2D.BOLD.draw(g, text, x + 4, y + 8, 5.5f, Theme.DIM);
 		return 10;
 	}
 
-	private float preset(GuiGraphicsExtractor g, Presets.Preset p, float x, float y, float w) {
+	private float preset(GuiGraphics g, Presets.Preset p, float x, float y, float w) {
 		if (y >= listBottom || y + ROW <= listTop) return ROW;
 		float hv = anim(p).update(inside(x, y, w, ROW) && mouseY >= listTop && mouseY < listBottom ? 1 : 0, 0.3f);
 		float done = applied == p ? Math.clamp((1500 - (System.currentTimeMillis() - appliedAt)) / 250f, 0, 1) : 0, t = Math.max(hv, done), bx = x + w - 82;
@@ -408,12 +407,12 @@ public class ClickGui extends Screen {
 		return ROW;
 	}
 
-	private void panel(GuiGraphicsExtractor g, float x, float y, float w, float h) {
+	private void panel(GuiGraphics g, float x, float y, float w, float h) {
 		Render2D.roundRect(g, x, y, w, h, 10, Theme.CARD);
 		Render2D.border(g, x, y, w, h, 10, Theme.BORDER);
 	}
 
-	private float card(GuiGraphicsExtractor g, Module m, float x, float y, float w) {
+	private float card(GuiGraphics g, Module m, float x, float y, float w) {
 		float ex = anim(m.id + "#e").update(EXPANDED.contains(m) ? 1 : 0, 0.22f), on = anim(m.id + "#s").update(m.enabled ? 1 : 0, 0.25f);
 		float h = ex > 0.01f ? ROW + settingsHeight(m, w - 28) * ex : ROW;
 		if (y >= listBottom || y + h <= listTop) return h;
@@ -461,7 +460,7 @@ public class ClickGui extends Screen {
 		return m == Modules.CROSSHAIR || m == Modules.HITMARKER;
 	}
 
-	private void preview(GuiGraphicsExtractor g, Module m, float x, float y, float w) {
+	private void preview(GuiGraphics g, Module m, float x, float y, float w) {
 		long now = System.currentTimeMillis();
 		float width = (w - 5) / 2;
 		for (int i = 0; i < 2; i++) {
@@ -481,7 +480,7 @@ public class ClickGui extends Screen {
 		return s instanceof NumSetting || s instanceof ColorSetting ? 30 : 20;
 	}
 
-	private float setting(GuiGraphicsExtractor g, Setting<?> s, float x, float y, float w, boolean active) {
+	private float setting(GuiGraphics g, Setting<?> s, float x, float y, float w, boolean active) {
 		float h = height(s, w);
 		float hv = anim(s).update(active && inside(x - 4, y, w + 8, h) ? 1 : 0, 0.3f);
 		Font2D.MEDIUM.draw(g, s.name, x, y + 10, 7.5f, ARGB.srgbLerp(hv, Theme.MUTED, Theme.TEXT));
@@ -532,7 +531,7 @@ public class ClickGui extends Screen {
 		Modules.HIT_SOUND.preview(mode);
 	}
 
-	private void mode(GuiGraphicsExtractor g, ModeSetting mode, float x, float y, float w, boolean active) {
+	private void mode(GuiGraphics g, ModeSetting mode, float x, float y, float w, boolean active) {
 		if (!segmented(mode, w)) {
 			chips(g, mode, x, y + 21, w, active);
 			return;
@@ -548,7 +547,7 @@ public class ClickGui extends Screen {
 		}
 	}
 
-	private float chips(@Nullable GuiGraphicsExtractor g, ModeSetting mode, float x, float y, float w, boolean active) {
+	private float chips(@Nullable GuiGraphics g, ModeSetting mode, float x, float y, float w, boolean active) {
 		float cx = 0, cy = 0;
 		for (int i = 0; i < mode.modes.size(); i++) {
 			String value = mode.modes.get(i);
@@ -570,10 +569,10 @@ public class ClickGui extends Screen {
 		return cy + CHIP;
 	}
 
-	private void bind(GuiGraphicsExtractor g, Module m, float x, float y, float w, boolean active) {
+	private void bind(GuiGraphics g, Module m, float x, float y, float w, boolean active) {
 		boolean listen = binding == m;
 		Font2D.MEDIUM.draw(g, "Клавиша", x, y + 10, 7.5f, Theme.MUTED);
-		String v = listen ? "Нажми клавишу" : m.key == -1 ? "Нет" : InputConstants.Type.KEYBOARD.getOrCreate(m.key).getDisplayName().getString();
+		String v = listen ? "Нажми клавишу" : m.key == -1 ? "Нет" : InputConstants.Type.KEYSYM.getOrCreate(m.key).getDisplayName().getString();
 		float vw = Font2D.MEDIUM.width(v, 6.5f) + 24, sx = x + w - vw, sy = y + 3;
 		float pulse = listen ? 0.5f + 0.5f * Mth.sin(System.currentTimeMillis() % 100_000 / 150f) : 0;
 		Render2D.roundRect(g, sx, sy, vw, 14, 7, Theme.FIELD);
@@ -583,7 +582,7 @@ public class ClickGui extends Screen {
 		if (active) areas.add(new Area(x - 4, y, w + 8, 20, true, () -> binding = m, () -> m.key = -1));
 	}
 
-	private void toggle(GuiGraphicsExtractor g, float x, float y, float w, float h, float t) {
+	private void toggle(GuiGraphics g, float x, float y, float w, float h, float t) {
 		Render2D.shadow(g, x, y, w, h, h * 0.6f, Render2D.alpha(Theme.ACCENT, t * 0.55f));
 		Render2D.roundRect(g, x, y, w, h, h / 2, ARGB.srgbLerp(t, Theme.OFF, Theme.ACCENT));
 		float r = h / 2 - 2, kx = x + h / 2 + (w - h) * t;
@@ -591,7 +590,7 @@ public class ClickGui extends Screen {
 		Render2D.circle(g, kx, y + h / 2, r, ARGB.srgbLerp(t, 0xFFB4BAC4, 0xFFFFFFFF));
 	}
 
-	private void knob(GuiGraphicsExtractor g, float cx, float cy, float r, int color) {
+	private void knob(GuiGraphics g, float cx, float cy, float r, int color) {
 		Render2D.shadow(g, cx - r, cy - r + 0.8f, r * 2, r * 2, 2, 0x66000000);
 		Render2D.circle(g, cx, cy, r, color);
 	}
@@ -619,7 +618,7 @@ public class ClickGui extends Screen {
 		mouseY = (float) event.y() / scale;
 		for (Area a : areas.reversed()) {
 			if (!a.hit(mouseX, mouseY) || a.inList && (mouseY < listTop || mouseY >= listBottom)) continue;
-			Runnable action = event.isRightMouse() ? a.right : event.isLeftMouse() ? a.left : null;
+			Runnable action = event.button() == 1 ? a.right : event.button() == 0 ? a.left : null;
 			if (action != null) action.run();
 			return true;
 		}

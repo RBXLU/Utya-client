@@ -6,8 +6,7 @@ import dev.utya.client.Modules;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.util.ARGB;
@@ -24,11 +23,11 @@ public final class Ribbons {
 	}
 
 	public static void register() {
-		LevelExtractionEvents.END_EXTRACTION.register(ctx -> {
+		WorldRenderEvents.END_EXTRACTION.register(ctx -> {
 			boolean ambient = !Modules.FOCUS.hidesAmbient() && (Modules.AURA.enabled || Modules.TRAILS.enabled || Modules.JUMP.enabled || Modules.PARADE.enabled);
 			if (Minecraft.getInstance().player == null || !ambient && !Modules.TARGET_ESP.enabled) return;
 			Ribbons frame = new Ribbons(ctx.camera().position());
-			float partial = ctx.deltaTracker().getGameTimeDeltaPartialTick(true);
+			float partial = ctx.tickCounter().getGameTimeDeltaPartialTick(true);
 			if (ambient) {
 				Modules.AURA.extract(frame, partial);
 				Modules.TRAILS.extract(frame, partial);
@@ -36,11 +35,11 @@ public final class Ribbons {
 				Modules.PARADE.extract(frame, partial);
 			}
 			Modules.TARGET_ESP.extract(frame, partial);
-			if (!frame.lines.isEmpty() || !frame.ducks.isEmpty()) ctx.levelState().setData(KEY, frame);
+			if (!frame.lines.isEmpty() || !frame.ducks.isEmpty()) ctx.worldState().setData(KEY, frame);
 		});
-		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> {
-			Ribbons frame = ctx.levelState().getData(KEY);
-			if (frame != null) ctx.submitNodeCollector().submitCustomGeometry(ctx.poseStack(), RenderTypes.debugQuads(), frame::render);
+		WorldRenderEvents.BEFORE_ENTITIES.register(ctx -> {
+			Ribbons frame = ctx.worldState().getData(KEY);
+			if (frame != null) ctx.commandQueue().submitCustomGeometry(ctx.matrices(), RenderTypes.debugQuads(), frame::render);
 		});
 	}
 

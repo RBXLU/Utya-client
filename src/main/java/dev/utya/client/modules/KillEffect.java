@@ -15,7 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -61,7 +61,7 @@ public class KillEffect extends Module {
 		int rgb = rainbow.on() ? Fx.rainbow(0) : color.rgb();
 		switch (style.get()) {
 			case "Молния" -> {
-				LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(mc.level, EntitySpawnReason.TRIGGERED);
+				LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(mc.level, EntitySpawnReason.TRIGGERED);
 				if (bolt == null) return;
 				bolt.setId(bolts++);
 				bolt.snapTo(p);

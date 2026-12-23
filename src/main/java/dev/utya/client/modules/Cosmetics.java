@@ -18,6 +18,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -25,7 +26,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.player.Player;
 
 public class Cosmetics extends Module {
@@ -63,7 +63,7 @@ public class Cosmetics extends Module {
 		@Override
 		public void submit(PoseStack pose, SubmitNodeCollector out, int light, AvatarRenderState state, float yRot, float xRot) {
 			int i = state.isInvisible || mc.level == null || !(mc.level.getEntity(state.id) instanceof Player p) ? -1 : Modules.COSMETICS.of(p.getUUID());
-			if (i >= 0) out.submitModel(models.get(i), state, pose, RenderTypes.entityCutout(TEXTURE), i == 1 ? LightCoordsUtil.FULL_BRIGHT : light, LivingEntityRenderer.getOverlayCoords(state, 0), state.outlineColor);
+			if (i >= 0) out.submitModel(models.get(i), state, pose, RenderTypes.entityCutoutNoCull(TEXTURE), i == 1 ? LightTexture.FULL_BRIGHT : light, LivingEntityRenderer.getOverlayCoords(state, 0), state.outlineColor, null);
 		}
 	}
 
