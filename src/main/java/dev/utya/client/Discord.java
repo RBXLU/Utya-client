@@ -26,15 +26,15 @@ import net.minecraft.util.Util;
 import org.jspecify.annotations.Nullable;
 
 public final class Discord {
-	private static final String APP = System.getProperty("utya.discord", ""), SITE = "https://utya.hypede.xyz";
-	private static final String ICON = "https://raw.githubusercontent.com/RBXLU/Utya-client/main/src/main/resources/assets/utya/textures/gui/utya_cool.png";
+	private static final String APP = "1585313771772055657", SITE = "https://utya.hypede.xyz";
+	private static final String ICON = "https://raw.githubusercontent.com/RBXLU/Utya-client/main/src/main/resources/assets/utya/icon.png";
 	private static final long START = System.currentTimeMillis();
 	private static volatile @Nullable JsonObject activity;
 	private static String problem = "";
 	private static int ticks;
 
 	public static void start() {
-		if (!APP.isEmpty()) Thread.ofPlatform().daemon().name("Utya Discord").start(Discord::run);
+		Thread.ofPlatform().daemon().name("Utya Discord").start(Discord::run);
 	}
 
 	public static void tick(Minecraft mc) {
