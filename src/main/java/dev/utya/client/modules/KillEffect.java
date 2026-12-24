@@ -6,9 +6,13 @@ import dev.utya.client.module.Module;
 import dev.utya.client.setting.BoolSetting;
 import dev.utya.client.setting.ColorSetting;
 import dev.utya.client.setting.ModeSetting;
+import dev.utya.client.util.Drone;
 import dev.utya.client.util.Fx;
 import dev.utya.client.util.Icons;
+import dev.utya.client.util.Ribbons;
 import dev.utya.client.util.Target;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,10 +26,11 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public class KillEffect extends Module {
-	private final ModeSetting style = add(new ModeSetting("Эффект", "Молния", "Души", "Взрыв"));
+	private final ModeSetting style = add(new ModeSetting("Эффект", "Молния", "Души", "Взрыв", "Герань"));
 	private final ColorSetting color = add(new ColorSetting("Цвет", 0.13f));
 	private final BoolSetting rainbow = add(new BoolSetting("Радуга", false));
 	private final BoolSetting sound = add(new BoolSetting("Звук", true));
+	private final List<Drone> drones = new ArrayList<>();
 	private final RandomSource random = RandomSource.create();
 	private @Nullable LivingEntity tracked;
 	private Vec3 last = Vec3.ZERO;
@@ -33,11 +38,13 @@ public class KillEffect extends Module {
 	private int bolts = Integer.MIN_VALUE;
 
 	public KillEffect() {
-		super("Эффект убийства", "Молния, души или взрыв частиц, когда побеждаешь игрока или моба", Category.COMBAT, Icons.STORM);
+		super("Эффект убийства", "Молния, души, взрыв частиц или дрон, когда побеждаешь игрока или моба", Category.COMBAT, Icons.STORM);
 	}
 
 	@Override
 	public void tick() {
+		if (mc.level == null) drones.clear();
+		else if (!mc.isPaused()) drones.removeIf(this::fly);
 		LivingEntity t = Target.fight();
 		if (t != tracked) {
 			tracked = t;
@@ -52,6 +59,18 @@ public class KillEffect extends Module {
 		if (tracked == null || done || mc.player == null || !Target.fresh()) return;
 		int victim = text.indexOf(tracked.getName().getString()), killer = text.indexOf(mc.player.getName().getString());
 		if (victim >= 0 && killer > victim) play(last);
+	}
+
+	private boolean fly(Drone drone) {
+		if (!drone.fly()) return false;
+		Vec3 p = new Vec3(drone.getX(), drone.getY(), drone.getZ());
+		Modules.EXPLOSIONS.explode(p, 2.5f);
+		sound(p, SoundEvents.GENERIC_EXPLODE.value(), 2, 1);
+		return true;
+	}
+
+	public void extract(Ribbons frame, float partial) {
+		for (Drone drone : drones) drone.extract(frame, partial);
 	}
 
 	private void play(Vec3 p) {
@@ -79,6 +98,11 @@ public class KillEffect extends Module {
 				}
 				Fx.spawn(Fx.Shape.RING, p.x, p.y + 0.05, p.z, rgb, 1.2f, 26).flat();
 				sound(p, SoundEvents.SOUL_ESCAPE.value(), 2, 0.8f);
+			}
+			case "Герань" -> {
+				Drone drone = new Drone(mc.player.getYRot(), p.add(0, 0.3, 0), rgb);
+				drones.add(drone);
+				if (sound.on()) mc.getSoundManager().play(drone);
 			}
 			default -> {
 				for (int i = 0; i < 40; i++) {

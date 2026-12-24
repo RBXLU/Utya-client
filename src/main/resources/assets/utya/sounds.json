@@ -4,6 +4,14 @@
       "utya:quack"
     ]
   },
+  "drone": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop_aggressive",
+        "type": "event"
+      }
+    ]
+  },
   "drop": {
     "sounds": [
       "utya:drop"

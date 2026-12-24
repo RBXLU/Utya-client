@@ -393,7 +393,7 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Физика предметов	Item physics	Фізика предметів	Item-Physik	Física de objetos	Física dos itens	Fizyka przedmiotów
 Выброшенные предметы кувыркаются в падении и лежат на земле плашмя	Dropped items tumble as they fall and lie flat on the ground	Викинуті предмети перекидаються в падінні й лежать на землі пласко	Fallengelassene Items überschlagen sich im Fall und liegen flach auf dem Boden	Los objetos tirados giran al caer y quedan planos en el suelo	Itens jogados giram ao cair e ficam deitados no chão	Wyrzucone przedmioty koziołkują w locie i leżą płasko na ziemi
 Эффект убийства	Kill effect	Ефект вбивства	Kill-Effekt	Efecto de muerte	Efeito de abate	Efekt zabójstwa
-Молния, души или взрыв частиц, когда побеждаешь игрока или моба	Lightning, souls or a burst of particles when you defeat a player or mob	Блискавка, душі або вибух частинок, коли перемагаєш гравця чи моба	Blitz, Seelen oder ein Partikelausbruch, wenn du einen Spieler oder Mob besiegst	Rayo, almas o una explosión de partículas cuando derrotas a un jugador o mob	Raio, almas ou uma explosão de partículas quando você derrota um jogador ou mob	Piorun, dusze lub wybuch cząsteczek, gdy pokonasz gracza lub moba
+Молния, души, взрыв частиц или дрон, когда побеждаешь игрока или моба	Lightning, souls, a burst of particles or a drone when you defeat a player or mob	Блискавка, душі, вибух частинок або дрон, коли перемагаєш гравця чи моба	Blitz, Seelen, Partikelausbruch oder Drohne, wenn du einen Spieler oder Mob besiegst	Rayo, almas, una explosión de partículas o un dron cuando derrotas a un jugador o mob	Raio, almas, uma explosão de partículas ou um drone quando você derrota um jogador ou mob	Piorun, dusze, wybuch cząsteczek lub dron, gdy pokonasz gracza lub moba
 Список модулей	Module list	Список модулів	Modulliste	Lista de módulos	Lista de módulos	Lista modułów
 Включённые модули столбиком с плавным появлением	Enabled modules in a column that slide in smoothly	Увімкнені модулі стовпчиком із плавною появою	Aktive Module als Spalte, die sanft einblenden	Módulos activos en columna con aparición suave	Módulos ativos em coluna com entrada suave	Włączone moduły w kolumnie z płynnym pojawianiem się
 Цвет по здоровью	Color by health	Колір за здоров'ям	Farbe nach Leben	Color según la vida	Cor pela vida	Kolor według zdrowia
@@ -403,6 +403,7 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Полоска	Stripe	Смужка	Streifen	Franja	Faixa	Pasek
 Души	Souls	Душі	Seelen	Almas	Almas	Dusze
 Маркер	Marker	Маркер	Markierung	Marcador	Marcador	Znacznik
+Герань	Geran	Герань	Geran	Geran	Geran	Gerań
 Молния	Lightning	Блискавка	Blitz	Rayo	Raio	Piorun
 Взрыв	Burst	Вибух	Explosion	Explosión	Explosão	Wybuch
 Белый	White	Білий	Weiß	Blanco	Branco	Biały
