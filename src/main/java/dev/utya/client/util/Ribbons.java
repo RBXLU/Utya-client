@@ -5,18 +5,22 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.utya.client.Modules;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.Vec3;
 
 public final class Ribbons {
+	private static final Identifier WHITE = Identifier.fromNamespaceAndPath("utya", "textures/white.png");
 	private static final RenderStateDataKey<Ribbons> KEY = RenderStateDataKey.create();
 	private final List<RibbonStrip> lines = new ArrayList<>();
 	private final Vec3 eye;
 	private final List<DuckMesh> ducks = new ArrayList<>();
+	private final List<BiConsumer<PoseStack.Pose, VertexConsumer>> solids = new ArrayList<>();
 
 	private Ribbons(Vec3 eye) {
 		this.eye = eye;
@@ -25,7 +29,7 @@ public final class Ribbons {
 	public static void register() {
 		WorldRenderEvents.END_EXTRACTION.register(ctx -> {
 			boolean ambient = !Modules.FOCUS.hidesAmbient() && (Modules.AURA.enabled || Modules.TRAILS.enabled || Modules.JUMP.enabled || Modules.PARADE.enabled);
-			if (Minecraft.getInstance().player == null || !ambient && !Modules.TARGET_ESP.enabled) return;
+			if (Minecraft.getInstance().player == null || !ambient && !Modules.TARGET_ESP.enabled && !Modules.KILL_EFFECT.enabled) return;
 			Ribbons frame = new Ribbons(ctx.camera().position());
 			float partial = ctx.tickCounter().getGameTimeDeltaPartialTick(true);
 			if (ambient) {
@@ -35,11 +39,14 @@ public final class Ribbons {
 				Modules.PARADE.extract(frame, partial);
 			}
 			Modules.TARGET_ESP.extract(frame, partial);
-			if (!frame.lines.isEmpty() || !frame.ducks.isEmpty()) ctx.worldState().setData(KEY, frame);
+			Modules.KILL_EFFECT.extract(frame, partial);
+			if (!frame.lines.isEmpty() || !frame.ducks.isEmpty() || !frame.solids.isEmpty()) ctx.worldState().setData(KEY, frame);
 		});
 		WorldRenderEvents.BEFORE_ENTITIES.register(ctx -> {
 			Ribbons frame = ctx.worldState().getData(KEY);
-			if (frame != null) ctx.commandQueue().submitCustomGeometry(ctx.matrices(), RenderTypes.debugQuads(), frame::render);
+			if (frame == null) return;
+			ctx.commandQueue().submitCustomGeometry(ctx.matrices(), RenderTypes.debugQuads(), frame::render);
+			for (var solid : frame.solids) ctx.commandQueue().submitCustomGeometry(ctx.matrices(), RenderTypes.entityCutoutNoCull(WHITE), solid::accept);
 		});
 	}
 
@@ -49,6 +56,10 @@ public final class Ribbons {
 
 	public void duck(DuckMesh duck) {
 		ducks.add(duck);
+	}
+
+	public void solid(BiConsumer<PoseStack.Pose, VertexConsumer> solid) {
+		solids.add(solid);
 	}
 
 	public void begin(int capacity) {

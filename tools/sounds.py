@@ -6,7 +6,8 @@ import subprocess
 
 assets = Path(__file__).resolve().parents[1] / "src/main/resources/assets/utya"
 rate = 48000
-sounds = {"quack": {"sounds": ["utya:quack"]}}
+sounds = {"quack": {"sounds": ["utya:quack"]},
+          "drone": {"sounds": [{"name": "minecraft:entity.bee.loop_aggressive", "type": "event"}]}}
 
 
 def render(name, duration, notes):
