@@ -5,6 +5,7 @@
 	"client": [
 		"AbstractButtonMixin",
 		"AbstractClientPlayerMixin",
+		"AbstractContainerScreenAccessor",
 		"AbstractContainerScreenMixin",
 		"AbstractScrollAreaMixin",
 		"AbstractSelectionListMixin",

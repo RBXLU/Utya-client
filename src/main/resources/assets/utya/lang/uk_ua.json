@@ -2,8 +2,9 @@
 	"key.category.utya.main": "Utya Client",
 	"key.utya.menu": "Відкрити меню",
 	"key.utya.zoom": "Зум (утримувати)",
-	"key.utya.mark": "Поставити мітку",
+	"key.utya.mark": "Мітка (утримувати для вибору)",
 	"key.utya.freelook": "Вільний огляд (утримувати)",
 	"key.utya.lock": "Заблокувати слот",
-	"key.utya.phrases": "Швидка фраза (утримувати для вибору)"
+	"key.utya.phrases": "Швидка фраза (утримувати для вибору)",
+	"key.utya.team": "Чат команди"
 }

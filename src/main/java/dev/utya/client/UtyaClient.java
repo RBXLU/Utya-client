@@ -11,7 +11,9 @@ import dev.utya.client.modules.FreeLook;
 import dev.utya.client.modules.Marks;
 import dev.utya.client.modules.Phrases;
 import dev.utya.client.modules.SlotLock;
+import dev.utya.client.modules.Squad;
 import dev.utya.client.modules.Zoom;
+import dev.utya.client.music.Media;
 import dev.utya.client.util.Ribbons;
 import dev.utya.client.util.Rules;
 import dev.utya.client.util.Target;
@@ -27,6 +29,8 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.KeyMapping;
@@ -51,6 +55,7 @@ public class UtyaClient implements ClientModInitializer {
 		Ribbons.register();
 		Rules.register();
 		Discord.start();
+		Media.start();
 		KeyMapping.Category category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(ID, "main"));
 		menu = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.menu", InputConstants.KEY_RSHIFT, category));
 		Zoom.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.zoom", InputConstants.KEY_C, category));
@@ -58,6 +63,7 @@ public class UtyaClient implements ClientModInitializer {
 		FreeLook.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.freelook", InputConstants.KEY_LALT, category));
 		SlotLock.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.lock", InputConstants.KEY_K, category));
 		Phrases.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.phrases", InputConstants.KEY_H, category));
+		Squad.key = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.utya.team", InputConstants.KEY_Y, category));
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher.register(Modules.MARKS.command()));
 
 		ClientTickEvents.END_CLIENT_TICK.register(UtyaClient::tick);
@@ -66,6 +72,12 @@ public class UtyaClient implements ClientModInitializer {
 			if (overlay) return;
 			Modules.ISLANDS.onChat(message.getString());
 			Modules.KILL_EFFECT.onChat(message.getString());
+		});
+		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
+			ScreenEvents.afterRender(screen).register((s, g, x, y, delta) -> {
+				if (Modules.PLAYER.over() && !mc.options.hideGui) Modules.PLAYER.draw(g, false);
+			});
+			ScreenMouseEvents.allowMouseClick(screen).register((s, event) -> !Modules.PLAYER.click(event));
 		});
 		AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
 			if (level.isClientSide() && entity instanceof LivingEntity) {
@@ -89,11 +101,12 @@ public class UtyaClient implements ClientModInitializer {
 			boolean editor = Minecraft.getInstance().screen instanceof HudEditor;
 			for (Module m : Modules.ALL) {
 				if (m instanceof Widget w) {
-					if (!editor && w != Modules.ISLAND) w.draw(g, false);
+					if (!editor && w != Modules.ISLAND && !(w == Modules.PLAYER && Modules.PLAYER.over())) w.draw(g, false);
 				} else if (m.enabled) m.hud(g);
 			}
 			if (!editor) Modules.ISLAND.draw(g, false);
-			Modules.PHRASES.wheel(g);
+			Modules.PHRASES.wheel.draw(g, "");
+			Modules.MARKS.wheel(g);
 			Toasts.render(g);
 		});
 	}
@@ -108,6 +121,8 @@ public class UtyaClient implements ClientModInitializer {
 		Profiles.tick(mc);
 		Online.tick(mc);
 		Discord.tick(mc);
+		Hub.tick();
+		Modules.PLAYER.share();
 		while (menu.consumeClick()) if (mc.screen == null) mc.setScreen(new ClickGui(null));
 		if (mc.screen != null) return;
 		for (Module m : Modules.ALL) {

@@ -2,8 +2,9 @@
 	"key.category.utya.main": "Utya Client",
 	"key.utya.menu": "Abrir menu",
 	"key.utya.zoom": "Zoom (segurar)",
-	"key.utya.mark": "Colocar marcador",
+	"key.utya.mark": "Marca (segurar para escolher)",
 	"key.utya.freelook": "Visão livre (segurar)",
 	"key.utya.lock": "Travar slot",
-	"key.utya.phrases": "Frase rápida (segurar para escolher)"
+	"key.utya.phrases": "Frase rápida (segurar para escolher)",
+	"key.utya.team": "Chat da equipe"
 }

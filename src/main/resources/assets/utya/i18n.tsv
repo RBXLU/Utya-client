@@ -439,9 +439,7 @@ WASD, кнопки мыши и пробел с подсветкой нажати
 Плавный таб	Smooth tab list	Плавний таб	Sanfte Tab-Liste	Tabulador suave	Tab suave	Płynny tab
 Хотбар в стиле клиента	Client-style hotbar	Хотбар у стилі клієнта	Hotbar im Client-Stil	Barra rápida con estilo del cliente	Hotbar no estilo do cliente	Hotbar w stylu klienta
 Метки	Waypoints	Мітки	Wegpunkte	Marcadores	Marcadores	Znaczniki
-Свои точки в мире с названием и расстоянием. B ставит метку, /mark управляет ими	Your own points in the world with a name and distance. B places a waypoint, /mark manages them	Свої точки у світі з назвою та відстанню. B ставить мітку, /mark керує ними	Eigene Punkte in der Welt mit Name und Entfernung. B setzt einen Wegpunkt, /mark verwaltet sie	Tus propios puntos en el mundo con nombre y distancia. B coloca un marcador, /mark los gestiona	Seus próprios pontos no mundo com nome e distância. B coloca um marcador, /mark gerencia	Własne punkty w świecie z nazwą i odległością. B stawia znacznik, /mark nimi zarządza
 Расстояние	Distance	Відстань	Entfernung	Distancia	Distância	Odległość
-Метка %d	Waypoint %d	Мітка %d	Wegpunkt %d	Marcador %d	Marcador %d	Znacznik %d
 Метка поставлена	Waypoint placed	Мітку поставлено	Wegpunkt gesetzt	Marcador colocado	Marcador colocado	Znacznik postawiony
 Метка удалена	Waypoint removed	Мітку видалено	Wegpunkt entfernt	Marcador eliminado	Marcador removido	Znacznik usunięty
 Метки удалены	Waypoints removed	Мітки видалено	Wegpunkte entfernt	Marcadores eliminados	Marcadores removidos	Znaczniki usunięte
@@ -598,3 +596,82 @@ Bed Wars	Bed Wars	Bed Wars	Bed Wars	Bed Wars	Bed Wars	Bed Wars
 Правила FunTime	FunTime rules	Правила FunTime	FunTime-Regeln	Reglas de FunTime	Regras do FunTime	Zasady FunTime
 Метка цели, подсветка игроков, перезарядки и автоинструмент здесь выключены	Target marker, player glow, cooldowns and auto tool are off here	Мітка цілі, підсвітка гравців, перезарядки й автоінструмент тут вимкнені	Zielmarkierung, Spielerleuchten, Abklingzeiten und Auto-Werkzeug sind hier aus	Marcador de objetivo, brillo de jugadores, recargas y herramienta automática están desactivados aquí	Marcador de alvo, brilho dos jogadores, recargas e ferramenta automática ficam desligados aqui	Znacznik celu, podświetlenie graczy, odnowienia i auto narzędzie są tu wyłączone
 Подсветка цели	Target glow	Підсвітка цілі	Ziel leuchtet	Brillo del objetivo	Brilho do alvo	Podświetlenie celu
+Плеер	Player	Плеєр	Player	Reproductor	Player	Odtwarzacz
+Песня с компьютера: обложка, название и время. Чтобы переключать, открой чат и наведи на плеер	The song playing on your computer: cover, title and time. To switch tracks, open the chat and hover the player	Пісня з комп'ютера: обкладинка, назва й час. Щоб перемикати, відкрий чат і наведи на плеєр	Der Song von deinem Computer: Cover, Titel und Zeit. Zum Umschalten Chat öffnen und auf den Player zeigen	La canción de tu ordenador: portada, título y tiempo. Para cambiarla, abre el chat y pasa el ratón por el reproductor	A música do seu computador: capa, título e tempo. Para trocar, abra o chat e passe o mouse no player	Utwór z komputera: okładka, tytuł i czas. Aby przełączać, otwórz czat i najedź na odtwarzacz
+Кому видно песню	Who sees the song	Кому видно пісню	Wer sieht den Song	Quién ve la canción	Quem vê a música	Kto widzi utwór
+Всем	Everyone	Усім	Alle	Todos	Todos	Wszyscy
+Команде	Team	Команді	Team	Equipo	Equipe	Drużyna
+Никому	Nobody	Нікому	Niemand	Nadie	Ninguém	Nikt
+Твою песню видят другие	Others can see your song	Твою пісню бачать інші	Andere sehen deinen Song	Otros ven tu canción	Outros veem sua música	Inni widzą twój utwór
+Поменять можно в меню: Виджеты → Плеер	You can change this in the menu: Widgets → Player	Змінити можна в меню: Віджети → Плеєр	Ändern im Menü: Widgets → Player	Puedes cambiarlo en el menú: Widgets → Reproductor	Dá para mudar no menu: Widgets → Player	Możesz to zmienić w menu: Widżety → Odtwarzacz
+Музыка над головой	Music above heads	Музика над головою	Musik über dem Kopf	Música sobre la cabeza	Música sobre a cabeça	Muzyka nad głową
+Что слушают игроки с Utya Client рядом с тобой: обложка, название и исполнитель	What nearby players with Utya Client are listening to: cover, title and artist	Що слухають гравці з Utya Client поруч із тобою: обкладинка, назва й виконавець	Was Spieler mit Utya Client in deiner Nähe hören: Cover, Titel und Künstler	Lo que escuchan los jugadores cercanos con Utya Client: portada, título y artista	O que os jogadores próximos com Utya Client estão ouvindo: capa, título e artista	Czego słuchają gracze z Utya Client w pobliżu: okładka, tytuł i wykonawca
+Команда	Team	Команда	Team	Equipo	Equipe	Drużyna
+Общие метки и чат с друзьями. Создать команду или вступить можно в разделе «Команда» слева	Shared waypoints and chat with friends. Create or join a team in the “Team” section on the left	Спільні мітки й чат із друзями. Створити команду або вступити можна в розділі «Команда» ліворуч	Gemeinsame Wegpunkte und Chat mit Freunden. Team erstellen oder beitreten: links im Bereich „Team“	Marcadores compartidos y chat con amigos. Crea un equipo o únete en la sección «Equipo» de la izquierda	Marcadores em comum e chat com amigos. Crie uma equipe ou entre em uma na seção “Equipe” à esquerda	Wspólne znaczniki i czat ze znajomymi. Załóż drużynę lub dołącz w sekcji „Drużyna” po lewej
+Чат команды в игре	Team chat in game	Чат команди в грі	Team-Chat im Spiel	Chat del equipo en el juego	Chat da equipe no jogo	Czat drużyny w grze
+Звук сообщений	Message sound	Звук повідомлень	Nachrichtenton	Sonido de mensajes	Som das mensagens	Dźwięk wiadomości
+Команды пока нет	No team yet	Команди поки немає	Noch kein Team	Aún no tienes equipo	Ainda sem equipe	Na razie brak drużyny
+Создай её в меню, в разделе «Команда»	Create one in the menu, in the “Team” section	Створи її в меню, у розділі «Команда»	Erstelle eins im Menü im Bereich „Team“	Créalo en el menú, en la sección «Equipo»	Crie uma no menu, na seção “Equipe”	Załóż ją w menu, w sekcji „Drużyna”
+%s теперь в команде	%s is now on the team	%s тепер у команді	%s ist jetzt im Team	%s ya está en el equipo	%s agora está na equipe	%s jest teraz w drużynie
+%s больше не в команде	%s is no longer on the team	%s більше не в команді	%s ist nicht mehr im Team	%s ya no está en el equipo	%s não está mais na equipe	%s nie jest już w drużynie
+%s зовёт в команду	%s invites you to a team	%s кличе в команду	%s lädt dich ins Team ein	%s te invita a su equipo	%s chama você para a equipe	%s zaprasza do drużyny
+«%s». Ответить можно в меню, в разделе «Команда»	“%s”. Answer in the menu, in the “Team” section	«%s». Відповісти можна в меню, у розділі «Команда»	„%s“. Antworte im Menü im Bereich „Team“	«%s». Responde en el menú, en la sección «Equipo»	“%s”. Responda no menu, na seção “Equipe”	„%s”. Odpowiedz w menu, w sekcji „Drużyna”
+Название слишком короткое	The name is too short	Назва надто коротка	Der Name ist zu kurz	El nombre es demasiado corto	O nome é curto demais	Nazwa jest za krótka
+Сначала выйди из своей команды	Leave your team first	Спершу вийди зі своєї команди	Verlass zuerst dein Team	Primero sal de tu equipo	Saia da sua equipe primeiro	Najpierw opuść swoją drużynę
+Такое название уже занято	This name is already taken	Така назва вже зайнята	Dieser Name ist schon vergeben	Ese nombre ya está en uso	Esse nome já está em uso	Ta nazwa jest już zajęta
+Это может только глава команды	Only the team leader can do this	Це може лише глава команди	Das kann nur der Teamleiter	Solo puede hacerlo el líder del equipo	Só o líder da equipe pode fazer isso	Może to zrobić tylko lider drużyny
+Проверь ник	Check the name	Перевір нік	Prüf den Namen	Revisa el nombre	Confira o nick	Sprawdź nick
+Этот игрок уже в команде	This player is already on the team	Цей гравець уже в команді	Dieser Spieler ist schon im Team	Ese jugador ya está en el equipo	Esse jogador já está na equipe	Ten gracz jest już w drużynie
+Игрок отказался. Позвать снова можно через день	The player declined. You can invite them again in a day	Гравець відмовився. Покликати знову можна через день	Der Spieler hat abgelehnt. Neue Einladung in einem Tag möglich	El jugador ha rechazado. Podrás invitarlo de nuevo en un día	O jogador recusou. Dá para convidar de novo em um dia	Gracz odmówił. Ponownie zaprosisz go za dzień
+В команде нет мест	The team is full	У команді немає місць	Das Team ist voll	El equipo está lleno	A equipe está cheia	W drużynie nie ma miejsc
+Эта команда больше не зовёт тебя	This team no longer invites you	Ця команда більше не кличе тебе	Dieses Team lädt dich nicht mehr ein	Este equipo ya no te invita	Esta equipe não chama mais você	Ta drużyna już cię nie zaprasza
+Тебя исключили из этой команды	You were removed from this team	Тебе вилучили з цієї команди	Du wurdest aus diesem Team entfernt	Te han expulsado de este equipo	Você foi removido desta equipe	Usunięto cię z tej drużyny
+Слишком часто. Подожди немного	Too often. Wait a moment	Надто часто. Зачекай трохи	Zu oft. Warte kurz	Demasiado seguido. Espera un poco	Rápido demais. Espere um pouco	Za często. Poczekaj chwilę
+участник|участника|участников	member|members	учасник|учасники|учасників	Mitglied|Mitglieder	miembro|miembros	membro|membros	członek|członków|członków
+Общие метки, свой чат и музыка друзей	Shared waypoints, your own chat and friends' music	Спільні мітки, свій чат і музика друзів	Gemeinsame Wegpunkte, eigener Chat und Musik der Freunde	Marcadores compartidos, chat propio y la música de tus amigos	Marcadores em comum, chat próprio e a música dos amigos	Wspólne znaczniki, własny czat i muzyka znajomych
+Публичная	Public	Публічна	Öffentlich	Público	Pública	Publiczna
+Закрытая	Private	Закрита	Privat	Privado	Privada	Zamknięta
+%d в сети	%d online	%d у мережі	%d online	%d en línea	%d online	%d online
+Команды выключены	Teams are off	Команди вимкнено	Teams sind aus	Los equipos están desactivados	As equipes estão desligadas	Drużyny są wyłączone
+Включи модуль «Команда» в утилитах	Turn on the “Team” module in Utilities	Увімкни модуль «Команда» в утилітах	Schalte das Modul „Team“ bei den Werkzeugen ein	Activa el módulo «Equipo» en Utilidades	Ligue o módulo “Equipe” em Utilitários	Włącz moduł „Drużyna” w narzędziach
+Ник %s занят	The name %s is taken	Нік %s зайнятий	Der Name %s ist vergeben	El nombre %s está ocupado	O nick %s está em uso	Nick %s jest zajęty
+Он принадлежит лицензионному аккаунту	It belongs to a licensed account	Він належить ліцензійному акаунту	Er gehört zu einem lizenzierten Konto	Pertenece a una cuenta con licencia	Ele pertence a uma conta original	Należy do licencjonowanego konta
+Он освободится, если владелец не зайдёт ещё %d дн.	It frees up if the owner stays away for %d more days	Він звільниться, якщо власник не зайде ще %d дн.	Er wird frei, wenn der Besitzer noch %d Tage wegbleibt	Quedará libre si el dueño no entra en %d días más	Ele será liberado se o dono não entrar por mais %d dias	Zwolni się, jeśli właściciel nie wejdzie jeszcze przez %d dni
+Подключаюсь к серверу команд	Connecting to the team server	Підключаюся до сервера команд	Verbinde mit dem Team-Server	Conectando con el servidor de equipos	Conectando ao servidor de equipes	Łączę z serwerem drużyn
+Нет связи с сервером команд	No connection to the team server	Немає зв’язку із сервером команд	Keine Verbindung zum Team-Server	Sin conexión con el servidor de equipos	Sem conexão com o servidor de equipes	Brak połączenia z serwerem drużyn
+Если это надолго, проверь интернет	If this takes long, check your internet	Якщо це надовго, перевір інтернет	Falls es lange dauert, prüf dein Internet	Si tarda mucho, revisa tu conexión	Se demorar, confira sua internet	Jeśli to trwa długo, sprawdź internet
+ПРИГЛАШЕНИЯ	INVITES	ЗАПРОШЕННЯ	EINLADUNGEN	INVITACIONES	CONVITES	ZAPROSZENIA
+Приглашение от %s	Invite from %s	Запрошення від %s	Einladung von %s	Invitación de %s	Convite de %s	Zaproszenie od %s
+Вступить	Join	Вступити	Beitreten	Unirse	Entrar	Dołącz
+Своя команда	Your own team	Своя команда	Eigenes Team	Tu propio equipo	Sua própria equipe	Własna drużyna
+Зайти сможет любой игрок с Utya Client	Any player with Utya Client can join	Зайти зможе будь-який гравець з Utya Client	Jeder Spieler mit Utya Client kann beitreten	Podrá entrar cualquier jugador con Utya Client	Qualquer jogador com Utya Client pode entrar	Dołączy każdy gracz z Utya Client
+Зайдут только те, кого ты позовёшь	Only those you invite can join	Зайдуть лише ті, кого ти покличеш	Nur wen du einlädst, kann beitreten	Solo entrarán los que invites	Só entra quem você convidar	Dołączą tylko zaproszeni
+Название	Name	Назва	Name	Nombre	Nome	Nazwa
+Создать	Create	Створити	Erstellen	Crear	Criar	Utwórz
+ПУБЛИЧНЫЕ КОМАНДЫ	PUBLIC TEAMS	ПУБЛІЧНІ КОМАНДИ	ÖFFENTLICHE TEAMS	EQUIPOS PÚBLICOS	EQUIPES PÚBLICAS	PUBLICZNE DRUŻYNY
+Найти	Find	Знайти	Suchen	Buscar	Buscar	Szukaj
+Публичных команд пока нет. Создай первую	No public teams yet. Create the first one	Публічних команд поки немає. Створи першу	Noch keine öffentlichen Teams. Erstelle das erste	Aún no hay equipos públicos. Crea el primero	Ainda não há equipes públicas. Crie a primeira	Na razie brak publicznych drużyn. Załóż pierwszą
+Такой команды нет	No such team	Такої команди немає	Kein solches Team	No existe ese equipo	Essa equipe não existe	Nie ma takiej drużyny
+Зайти	Join	Зайти	Beitreten	Entrar	Entrar	Wejdź
+Ник друга	Friend's name	Нік друга	Name des Freundes	Nombre de tu amigo	Nick do amigo	Nick znajomego
+Точно выйти?	Really leave?	Точно вийти?	Wirklich verlassen?	¿Seguro?	Sair mesmo?	Na pewno?
+Выйти	Leave	Вийти	Verlassen	Salir	Sair	Opuść
+Напиши первым	Say something first	Напиши першим	Schreib als Erster	Escribe el primero	Escreva primeiro	Napisz jako pierwszy
+Сообщение команде	Message the team	Повідомлення команді	Nachricht ans Team	Mensaje al equipo	Mensagem para a equipe	Wiadomość do drużyny
+Пишешь команде	Writing to the team	Пишеш команді	Du schreibst dem Team	Escribes al equipo	Escrevendo para a equipe	Piszesz do drużyny
+Пишешь всем	Writing to everyone	Пишеш усім	Du schreibst allen	Escribes a todos	Escrevendo para todos	Piszesz do wszystkich
+Точки в мире, которые видно с любого расстояния. Нажми B, чтобы поставить, или удерживай, чтобы выбрать вид. Управлять ими можно командой /mark	Spots in the world you can see from any distance. Press B to place one or hold it to choose a kind. Manage them with /mark	Точки у світі, які видно з будь-якої відстані. Натисни B, щоб поставити, або утримуй, щоб вибрати вид. Керувати ними можна командою /mark	Punkte in der Welt, aus jeder Entfernung sichtbar. B drücken zum Setzen oder halten, um die Art zu wählen. Verwalten mit /mark	Puntos del mundo visibles a cualquier distancia. Pulsa B para poner uno o mantenla para elegir el tipo. Se gestionan con /mark	Pontos no mundo visíveis de qualquer distância. Aperte B para colocar ou segure para escolher o tipo. Gerencie com /mark	Punkty w świecie widoczne z każdej odległości. Naciśnij B, aby postawić, lub przytrzymaj, aby wybrać rodzaj. Zarządzasz nimi komendą /mark
+Метка	Waypoint	Мітка	Wegpunkt	Marcador	Marcador	Znacznik
+Дом	Home	Дім	Zuhause	Casa	Casa	Dom
+Враг	Enemy	Ворог	Gegner	Enemigo	Inimigo	Wróg
+Лут	Loot	Лут	Beute	Botín	Loot	Łup
+Опасно	Danger	Небезпечно	Gefahr	Peligro	Perigo	Niebezpiecznie
+Сбор	Meet here	Збір	Treffpunkt	Reunión	Reunião	Zbiórka
+Убрать	Remove	Прибрати	Entfernen	Quitar	Remover	Usuń
+Ставить	Place	Ставити	Setzen	Colocar	Colocar	Stawiaj
+Под прицелом	At the crosshair	Під прицілом	Am Fadenkreuz	En la mira	Na mira	Pod celownikiem
+Под ногами	At your feet	Під ногами	Zu deinen Füßen	A tus pies	Nos seus pés	Pod nogami
+Показывать команде	Show to the team	Показувати команді	Dem Team zeigen	Mostrar al equipo	Mostrar à equipe	Pokazuj drużynie
+Метку видит команда	The team sees the waypoint	Мітку бачить команда	Das Team sieht den Wegpunkt	El equipo ve el marcador	A equipe vê o marcador	Drużyna widzi znacznik
+Увидит вся команда  ·  колёсико меняет	The whole team will see it  ·  scroll to change	Побачить уся команда  ·  коліщатко змінює	Das ganze Team sieht ihn  ·  Mausrad ändert das	Lo verá todo el equipo  ·  la rueda lo cambia	A equipe toda vai ver  ·  a rodinha muda	Zobaczy cała drużyna  ·  kółko zmienia
+Увидишь только ты  ·  колёсико меняет	Only you will see it  ·  scroll to change	Побачиш лише ти  ·  коліщатко змінює	Nur du siehst ihn  ·  Mausrad ändert das	Solo lo verás tú  ·  la rueda lo cambia	Só você vai ver  ·  a rodinha muda	Zobaczysz tylko ty  ·  kółko zmienia

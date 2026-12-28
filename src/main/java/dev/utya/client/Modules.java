@@ -45,6 +45,7 @@ import dev.utya.client.modules.KillEffect;
 import dev.utya.client.modules.LowArmor;
 import dev.utya.client.modules.LowFire;
 import dev.utya.client.modules.Marks;
+import dev.utya.client.modules.MusicTags;
 import dev.utya.client.modules.NameProtect;
 import dev.utya.client.modules.NameTags;
 import dev.utya.client.modules.Phrases;
@@ -53,6 +54,7 @@ import dev.utya.client.modules.Removals;
 import dev.utya.client.modules.SelfName;
 import dev.utya.client.modules.SkyColor;
 import dev.utya.client.modules.SlotLock;
+import dev.utya.client.modules.Squad;
 import dev.utya.client.modules.StepArrows;
 import dev.utya.client.modules.TargetEsp;
 import dev.utya.client.modules.TeamHighlight;
@@ -78,6 +80,7 @@ import dev.utya.client.widgets.IslandWidget;
 import dev.utya.client.widgets.KeysWidget;
 import dev.utya.client.widgets.LastLifeWidget;
 import dev.utya.client.widgets.ModuleListWidget;
+import dev.utya.client.widgets.PlayerWidget;
 import dev.utya.client.widgets.ResourcesWidget;
 import dev.utya.client.widgets.TargetWidget;
 import dev.utya.client.widgets.TimerWidget;
@@ -106,12 +109,14 @@ public final class Modules {
 	public static final AutoEat AUTO_EAT = new AutoEat();
 	public static final FreeLook FREE_LOOK = new FreeLook();
 	public static final Phrases PHRASES = new Phrases();
+	public static final Squad SQUAD = new Squad();
 	public static final Trajectories TRAJECTORIES = new Trajectories();
 	public static final SlotLock SLOT_LOCK = new SlotLock();
 	public static final DiscordStatus DISCORD = new DiscordStatus();
 	public static final Removals REMOVALS = new Removals();
 	public static final NameProtect NAME_PROTECT = new NameProtect();
 	public static final NameTags NAME_TAGS = new NameTags();
+	public static final MusicTags MUSIC = new MusicTags();
 	public static final HealthPulse HEALTH_PULSE = new HealthPulse();
 	public static final LowArmor LOW_ARMOR = new LowArmor();
 	public static final DamageNumbers DAMAGE_NUMBERS = new DamageNumbers();
@@ -159,15 +164,16 @@ public final class Modules {
 	public static final EffectsWidget EFFECTS = new EffectsWidget();
 	public static final CompassWidget COMPASS = new CompassWidget();
 	public static final IslandWidget ISLAND = new IslandWidget();
+	public static final PlayerWidget PLAYER = new PlayerWidget();
 	public static final TargetWidget TARGET = new TargetWidget();
 	public static final BreakWidget BREAK = new BreakWidget();
 	public static final ModuleListWidget MODULE_LIST = new ModuleListWidget();
 	public static final CooldownsWidget COOLDOWNS = new CooldownsWidget();
 	public static final InventoryWidget INVENTORY = new InventoryWidget();
 
-	public static final List<Widget> WIDGETS = List.of(ISLAND, TARGET, INFO, KEYS, RESOURCES, BANK, LAST_LIFE, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, FRAMES, TIMER, MODULE_LIST);
+	public static final List<Widget> WIDGETS = List.of(ISLAND, PLAYER, TARGET, INFO, KEYS, RESOURCES, BANK, LAST_LIFE, BEDS, ARMOR, EFFECTS, COMPASS, BREAK, COOLDOWNS, INVENTORY, FRAMES, TIMER, MODULE_LIST);
 
 	public static final List<Module> ALL = Stream.concat(Stream.of(ISLANDS, TEAM, FOCUS, HIT_ANIMATION, HIT_SOUND, TOGGLE_SOUNDS, HIT_PARTICLES, HITMARKER, HIT_COLOR, TARGET_ESP, KILL_EFFECT, DAMAGE_NUMBERS,
-		ADAPTIVE, BLOCK_ALERT, BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, PHRASES, DISCORD, REMOVALS, NAME_PROTECT, NAME_TAGS, HEALTH_PULSE, LOW_ARMOR,
+		ADAPTIVE, BLOCK_ALERT, BAG_ALERT, ITEM_WEAR, AUTO_SPRINT, AUTO_TOOL, AUTO_EAT, FREE_LOOK, TRAJECTORIES, SLOT_LOCK, SQUAD, PHRASES, DISCORD, REMOVALS, NAME_PROTECT, NAME_TAGS, MUSIC, HEALTH_PULSE, LOW_ARMOR,
 		ASPECT, HAND, CAPE, COSMETICS, CHINA_HAT, BADGE, COMPANION, PARADE, SELF_NAME, AURA, TRAILS, JUMP, STEP_ARROWS, ITEM_PHYSICS, FULLBRIGHT, ZOOM, CROSSHAIR, OUTLINE, HITBOXES, LOW_FIRE, UI, UI_ANIM, CHAT, TIME, WEATHER, SKY, AMBIENT, WINTER, FALLING_LEAVES, RAIN_RIPPLES, EXPLOSIONS, DEATH, MARKS), WIDGETS.stream()).toList();
 }
