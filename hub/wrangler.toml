@@ -1,0 +1,21 @@
+name = "utya-hub"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "utya.hypede.xyz/hub", zone_name = "hypede.xyz" }]
+
+[vars]
+SESSION = "https://sessionserver.mojang.com/session/minecraft/hasJoined"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "2701"
+simple = { limit = 20, period = 60 }

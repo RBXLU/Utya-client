@@ -33,6 +33,7 @@ abstract class EntityRendererMixin {
 
 	@Inject(method = "submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;I)V", at = @At("HEAD"), cancellable = true)
 	private void utya$nameTags(EntityRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera, int offset, CallbackInfo ci) {
+		Modules.MUSIC.capture(state);
 		if (Modules.NAME_TAGS.capture(state)) ci.cancel();
 	}
 }

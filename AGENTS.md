@@ -44,14 +44,16 @@
 - `module/` — `Module`, `Widget`, `Category`;
 - `modules/` — модули;
 - `widgets/` — виджеты HUD;
-- `setting/` — `BoolSetting`, `NumSetting`, `ModeSetting`, `ColorSetting`;
+- `setting/` — `BoolSetting`, `NumSetting`, `ModeSetting`, `ColorSetting`, `TextSetting`;
 - `gui/` — меню (`ClickGui`), редактор HUD, свои экраны;
 - `mixin/` — миксины, список в `src/main/resources/utya.mixins.json`;
 - `util/` — `Render2D` (2D-рисование), `Font2D` (шрифт Inter и иконки), `Fx` (частицы), `Target` (текущая цель в бою), `Rules`, `Lang`, `Toasts`, `Icons`;
+- `music/` — музыка из системы: MPRIS на Linux, SMTC на Windows;
+- `Hub.java` — связь с сервером команд;
 - `Modules.java` — все модули;
 - `Config.java`, `Profiles.java`, `Presets.java` — сохранение, профили и готовые конфиги.
 
-`server/` — Cloudflare Worker для меток игроков. Не трогай его и не деплой без разрешения владельца.
+`server/` — Cloudflare Worker для метки Utya и косметики, `hub/` — Worker для команд, общих меток, чата и музыки. Не трогай их и не деплой без разрешения владельца.
 
 ## Как добавить модуль
 

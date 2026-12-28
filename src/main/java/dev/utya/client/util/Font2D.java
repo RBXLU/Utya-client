@@ -5,12 +5,14 @@ import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import dev.utya.client.UtyaClient;
+import it.unimi.dsi.fastutil.ints.Int2BooleanOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2FloatOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.font.providers.FreeTypeUtil;
@@ -33,6 +35,7 @@ public enum Font2D {
 	private final float cap;
 	private final Int2FloatOpenHashMap advances = new Int2FloatOpenHashMap();
 	private final Int2ObjectOpenHashMap<Atlas> atlases = new Int2ObjectOpenHashMap<>();
+	private final Int2BooleanOpenHashMap foreign = new Int2BooleanOpenHashMap();
 	private @Nullable FT_Face face;
 	private @Nullable ByteBuffer data;
 	private int pixels;
@@ -59,7 +62,8 @@ public enum Font2D {
 		int base = Math.round(Render2D.py(cy) + cap * atlas.px / 2);
 		for (int i = 0; i < text.length(); i += Character.charCount(text.codePointAt(i))) {
 			int cp = text.codePointAt(i);
-			atlas.get(cp).blit(g, atlas, Math.round(pen), base, c);
+			if (foreign(cp)) vanilla(g, cp, pen, base, size * k / 8, c);
+			else atlas.get(cp).blit(g, atlas, Math.round(pen), base, c);
 			pen += advance(cp) * size * k;
 		}
 		Render2D.exit(g);
@@ -96,12 +100,27 @@ public enum Font2D {
 		return atlases.computeIfAbsent(Math.max(1, Math.round(pixelSize)), Atlas::new);
 	}
 
+	private boolean foreign(int cp) {
+		return this != ICON && foreign.computeIfAbsent(cp, c -> FreeType.FT_Get_Char_Index(face(), c) == 0 && switch (Character.getType(c)) {
+			case Character.CONTROL, Character.FORMAT, Character.PRIVATE_USE, Character.NON_SPACING_MARK, Character.ENCLOSING_MARK -> false;
+			default -> true;
+		});
+	}
+
+	private static void vanilla(GuiGraphicsExtractor g, int cp, float x, int base, float scale, int color) {
+		g.pose().pushMatrix();
+		g.pose().translate(x, base - 7 * scale);
+		g.pose().scale(scale, scale);
+		g.text(Minecraft.getInstance().font, Character.toString(cp), 0, 0, color, false);
+		g.pose().popMatrix();
+	}
+
 	private float advance(int cp) {
 		float a = advances.getOrDefault(cp, -1f);
 		if (a < 0) {
 			FT_Face f = face();
 			int index = FreeType.FT_Get_Char_Index(f, cp);
-			a = index != 0 && FreeType.FT_Load_Glyph(f, index, FreeType.FT_LOAD_NO_SCALE) == 0 ? f.glyph().advance().x() / (float) f.units_per_EM() : 0;
+			a = index != 0 && FreeType.FT_Load_Glyph(f, index, FreeType.FT_LOAD_NO_SCALE) == 0 ? f.glyph().advance().x() / (float) f.units_per_EM() : foreign(cp) ? Minecraft.getInstance().font.width(Character.toString(cp)) / 8f : 0;
 			advances.put(cp, a);
 		}
 		return a;

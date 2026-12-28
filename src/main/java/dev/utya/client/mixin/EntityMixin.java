@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class EntityMixin {
 	@Inject(method = "turn", at = @At("HEAD"), cancellable = true)
 	private void utya$turn(double dx, double dy, CallbackInfo ci) {
-		if ((Object) this == Minecraft.getInstance().player && (Modules.PHRASES.turn(dx, dy) || Modules.FREE_LOOK.turn(dx, dy))) ci.cancel();
+		if ((Object) this == Minecraft.getInstance().player && (Modules.PHRASES.wheel.turn(dx, dy) || Modules.MARKS.turn(dx, dy) || Modules.FREE_LOOK.turn(dx, dy))) ci.cancel();
 	}
 }
