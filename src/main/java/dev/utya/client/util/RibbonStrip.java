@@ -2,6 +2,7 @@ package dev.utya.client.util;
 
 public final class RibbonStrip {
 	private static final int STEP = 4;
+	private static final float[] WIDTHS = {1, -1, 0.22f, -0.22f};
 	private final float[] points;
 	private final int[] colors;
 	private int size;
@@ -23,7 +24,7 @@ public final class RibbonStrip {
 	}
 
 	public interface Sink {
-		void vertex(float x, float y, float z, int color);
+		void vertex(float x, float y, float z, float u, int color);
 	}
 
 	public void draw(Sink sink) {
@@ -47,17 +48,12 @@ public final class RibbonStrip {
 				nz *= k;
 			}
 			if (i > 0 && (colors[2 * i - 2] >>> 24 | colors[2 * i] >>> 24) != 0) {
-				int edgeA = colors[2 * i - 1], edgeB = colors[2 * i + 1];
-				for (int sign = -1; sign <= 1; sign += 2) {
-					float inner = sign * 0.22f;
-					sink.vertex(points[a], points[a + 1], points[a + 2], colors[2 * i - 2]);
-					emit(sink, a, sx, sy, sz, inner, edgeA);
-					emit(sink, b, nx, ny, nz, inner, edgeB);
-					sink.vertex(points[b], points[b + 1], points[b + 2], colors[2 * i]);
-					emit(sink, a, sx, sy, sz, inner, edgeA);
-					emit(sink, a, sx, sy, sz, sign, edgeA & 0xFFFFFF);
-					emit(sink, b, nx, ny, nz, sign, edgeB & 0xFFFFFF);
-					emit(sink, b, nx, ny, nz, inner, edgeB);
+				for (float k : WIDTHS) {
+					int layer = Math.abs(k) == 1 ? 1 : 0;
+					emit(sink, a, sx, sy, sz, -k, 0, colors[2 * i - 2 + layer]);
+					emit(sink, a, sx, sy, sz, k, 1, colors[2 * i - 2 + layer]);
+					emit(sink, b, nx, ny, nz, k, 1, colors[2 * i + layer]);
+					emit(sink, b, nx, ny, nz, -k, 0, colors[2 * i + layer]);
 				}
 			}
 			sx = nx;
@@ -66,7 +62,7 @@ public final class RibbonStrip {
 		}
 	}
 
-	private void emit(Sink sink, int i, float x, float y, float z, float k, int color) {
-		sink.vertex(points[i] + x * k, points[i + 1] + y * k, points[i + 2] + z * k, color);
+	private void emit(Sink sink, int i, float x, float y, float z, float k, float u, int color) {
+		sink.vertex(points[i] + x * k, points[i + 1] + y * k, points[i + 2] + z * k, u, color);
 	}
 }
